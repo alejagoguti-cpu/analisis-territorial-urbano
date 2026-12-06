@@ -11,7 +11,7 @@
   const DEFAULT_MSG = 'Pasa el cursor o toca un reto, una política o una de las tres copas para seguir su recorrido en el modelo.';
 
   const CAN = {
-    ms: { name: 'Integración multiescalar', sub: 'Regional · Distrital · Local', col: '#5fe0b0', x: 215, anchorY: 380,
+    ms: { name: 'Integración multiescalar', sub: 'Regional · Distrital · Local', col: '#5fe0b0', x: 215, anchorY: 385,
       desc: 'Conecta la estructura ecológica regional con el Distrito y las 33 Unidades de Planeamiento Local (UPL).' },
     mv: { name: 'Red de movilidad descarbonizada', sub: 'Metro · trenes · cables · peatón', col: '#6ea8ff', x: CX, anchorY: 380,
       desc: 'Red estructurante de 5 líneas de metro, 2 trenes regionales, cables aéreos y corredores peatonales.' },
@@ -152,161 +152,28 @@
     });
   });
 
-  // ── COPA 1: integración multiescalar (3 placas) ──
-  {
-    const g = el('g', { class: 'mt-can', 'data-k': 'ms' }, gCan);
-    tag(g, ['ms']);
-    const levels = [
-      { y: 130, n: 'Regional', s: 'Estructura ecológica' },
-      { y: 215, n: 'Distrital', s: 'Sistemas estructurantes' },
-      { y: 300, n: 'Local', s: '33 UPL' },
-    ];
-    levels.forEach((L, li) => {
-      const f = plate(CAN.ms.x + 52, L.y, 118, 42);
-      const lg = el('g', { class: 'mt-level' }, g);
-      // espesor
-      const [lx, ly] = f(0, 1), [bx, by] = f(1, 1), [rx, ry] = f(1, 0);
-      el('polygon', { points: `${lx},${ly} ${bx},${by} ${bx},${by + 9} ${lx},${ly + 9}`, fill: '#0a0f38', stroke: 'rgba(95,224,176,.25)' }, lg);
-      el('polygon', { points: `${bx},${by} ${rx},${ry} ${rx},${ry + 9} ${bx},${by + 9}`, fill: '#0d1446', stroke: 'rgba(95,224,176,.25)' }, lg);
-      el('polygon', { points: poly(f, [[0, 0], [1, 0], [1, 1], [0, 1]]), fill: 'url(#mt-plate)', stroke: 'rgba(95,224,176,.55)', 'stroke-width': 1.2, class: 'mt-plate' }, lg);
-      if (li === 0) {
-        el('path', { d: smooth(f, [[0.05, 0.2], [0.3, 0.35], [0.45, 0.3], [0.6, 0.55], [0.8, 0.6], [0.98, 0.85]]), stroke: '#7cc4ff', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round', class: 'mt-river' }, lg);
-        [[0.15, 0.7], [0.25, 0.8], [0.7, 0.2], [0.82, 0.3], [0.4, 0.75], [0.6, 0.15], [0.9, 0.45]].forEach(([u, v]) => {
-          const [x, y] = f(u, v);
-          el('circle', { cx: x, cy: y - 4, r: 4.5, fill: '#3fbf8a', opacity: .9 }, lg);
-          el('line', { x1: x, y1: y - 1, x2: x, y2: y + 3, stroke: '#2a8a64' }, lg);
-        });
-      } else if (li === 1) {
-        [[[0, 0.5], [1, 0.5]], [[0.5, 0], [0.5, 1]], [[0.15, 0], [0.9, 1]]].forEach((seg, si) =>
-          el('path', { d: pathOf(f, seg), stroke: ['#ff8f7a', '#ffb547', '#9b8cff'][si], 'stroke-width': 2.4, fill: 'none', opacity: .85 }, lg));
-        for (let k = 0; k < 9; k++) {
-          const u = 0.12 + (k % 3) * 0.32, v = 0.12 + Math.floor(k / 3) * 0.32;
-          if (Math.abs(u - 0.5) < 0.1 || Math.abs(v - 0.5) < 0.1) continue;
-          const [x, y] = f(u, v);
-          el('rect', { x: x - 4, y: y - 14, width: 8, height: 14, fill: 'rgba(170,195,255,.5)', rx: 1 }, lg);
-        }
-      } else {
-        for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) {
-          const u = 0.08 + a * 0.24, v = 0.08 + b * 0.24;
-          el('polygon', { points: poly(f, [[u, v], [u + 0.15, v], [u + 0.15, v + 0.15], [u, v + 0.15]]), fill: (a + b) % 3 === 0 ? 'rgba(95,224,176,.45)' : 'rgba(170,195,255,.28)' }, lg);
-        }
-      }
-      txt(L.n, { x: 22, y: L.y - 4, class: 'mt-lv-n' }, g);
-      txt(L.s, { x: 22, y: L.y + 12, class: 'mt-lv-s' }, g);
-      if (li < 2) el('line', { x1: CAN.ms.x + 52, y1: L.y + 50, x2: CAN.ms.x + 52, y2: L.y + 45, class: 'mt-dash' }, g);
+  // ── COPAS: lentes con mapa real de Bogotá ──
+  const LENS = {
+    ms: { layers: ['suelo', 'eep', 'humedal', 'rios', 'upl'], leg: (S) => `EEP ${Math.round(S.eep)} km² · ${S.humedales} humedales · ${S.upl} UPL` },
+    mv: { layers: ['suelo', 'tm', 'ferrea', 'metro', 'cable'], leg: (S) => `Metro ${Math.round(S.metroKm)} km · férrea ${Math.round(S.ferreaKm)} km · ${S.cableN} cables · TM ${Math.round(S.tmKm)} km` },
+    cu: { layers: ['suelo', 'upl', 'cuidado'], leg: (S) => `${S.cuidado} manzanas · ${S.cuidadoExist} existentes · ${S.cuidado - S.cuidadoExist} proyectadas` },
+  };
+  const LR = 138, LY = 212;
+  Object.entries(LENS).forEach(([key, L]) => {
+    const c = CAN[key]; const cx = key === 'ms' ? c.x + 30 : c.x;
+    const g = el('g', { class: 'mt-can', 'data-k': key }, gCan);
+    tag(g, [key]);
+    const cp = el('clipPath', { id: 'mt-clip-' + key }, defs); el('circle', { cx, cy: LY, r: LR }, cp);
+    el('circle', { cx, cy: LY, r: LR + 10, fill: c.col, opacity: .08, filter: 'url(#mt-glow)' }, g);
+    el('circle', { cx, cy: LY, r: LR, fill: '#070b26' }, g);
+    const img = el('image', { x: cx - LR, y: LY - LR, width: LR * 2, height: LR * 2, 'clip-path': `url(#mt-clip-${key})`, preserveAspectRatio: 'xMidYMid slice' }, g);
+    el('circle', { cx, cy: LY, r: LR, fill: 'none', stroke: c.col, 'stroke-opacity': .6, 'stroke-width': 1.4, class: 'mt-plate' }, g);
+    const lg = txt('', { x: cx, y: LY + LR + 22, 'text-anchor': 'middle', class: 'mt-in' }, g);
+    if (window.renderLente) window.renderLente(L.layers, (d, bbox) => { const b = bbox(d.capas.suelo, (s) => s.k === 1); return { cx: b.cx, cy: b.cy, w: Math.max(b.w, b.h) * 1.02 }; }).then((url) => {
+      img.setAttribute('href', url);
+      window.MapaBogota.load().then((d) => { lg.textContent = L.leg(d.stats); });
     });
-  }
-
-  // ── COPA 2: red de movilidad (placa urbana con líneas) ──
-  {
-    const g = el('g', { class: 'mt-can', 'data-k': 'mv' }, gCan);
-    tag(g, ['mv']);
-    const f = plate(CX, 225, 190, 96);
-    const [lx, ly] = f(0, 1), [bx, by] = f(1, 1), [rx, ry] = f(1, 0);
-    el('polygon', { points: `${lx},${ly} ${bx},${by} ${bx},${by + 12} ${lx},${ly + 12}`, fill: '#0a0f38', stroke: 'rgba(110,168,255,.3)' }, g);
-    el('polygon', { points: `${bx},${by} ${rx},${ry} ${rx},${ry + 12} ${bx},${by + 12}`, fill: '#0d1446', stroke: 'rgba(110,168,255,.3)' }, g);
-    el('polygon', { points: poly(f, [[0, 0], [1, 0], [1, 1], [0, 1]]), fill: 'url(#mt-plate)', stroke: 'rgba(110,168,255,.6)', 'stroke-width': 1.2, class: 'mt-plate' }, g);
-    // retícula
-    for (let k = 1; k < 8; k++) {
-      el('path', { d: pathOf(f, [[k / 8, 0], [k / 8, 1]]), stroke: 'rgba(170,195,255,.08)' }, g);
-      el('path', { d: pathOf(f, [[0, k / 8], [1, k / 8]]), stroke: 'rgba(170,195,255,.08)' }, g);
-    }
-    // peatonal
-    const ped = [[[0.05, 0.7], [0.3, 0.62], [0.45, 0.85], [0.7, 0.8], [0.95, 0.95]], [[0.6, 0.05], [0.66, 0.3], [0.85, 0.42], [0.95, 0.6]]];
-    ped.forEach((p) => el('path', { d: smooth(f, p), stroke: '#5fe0b0', 'stroke-width': 1.6, fill: 'none', 'stroke-dasharray': '1 5', 'stroke-linecap': 'round' }, g));
-    // edificios
-    const bld = [];
-    for (let k = 0; k < 22; k++) {
-      const u = 0.08 + ((k * 37) % 84) / 100, v = 0.08 + ((k * 53) % 84) / 100;
-      bld.push([u, v, 10 + ((k * 29) % 34)]);
-    }
-    bld.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
-    // metro: 5 líneas
-    const metro = [
-      { c: '#ffb547', p: [[0.0, 0.3], [0.35, 0.32], [0.55, 0.45], [1.0, 0.5]] },
-      { c: '#ff6b5a', p: [[0.2, 0.0], [0.25, 0.4], [0.4, 0.6], [0.45, 1.0]] },
-      { c: '#6ea8ff', p: [[0.0, 0.62], [0.4, 0.55], [0.7, 0.35], [1.0, 0.2]] },
-      { c: '#9b8cff', p: [[0.55, 0.0], [0.5, 0.35], [0.62, 0.7], [0.8, 1.0]] },
-      { c: '#5fe0b0', p: [[0.0, 0.92], [0.3, 0.8], [0.62, 0.7], [1.0, 0.75]] },
-    ];
-    metro.forEach((m, i) => {
-      const d = smooth(f, m.p);
-      el('path', { d, stroke: m.c, 'stroke-width': 7, fill: 'none', opacity: .18, 'stroke-linecap': 'round' }, g);
-      el('path', { d, stroke: m.c, 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round' }, g);
-      const tr = el('circle', { r: 3.4, fill: '#fff', filter: 'url(#mt-glow)' }, g);
-      el('animateMotion', { dur: `${5 + i * 0.9}s`, repeatCount: 'indefinite', path: d, begin: `${i * 0.7}s` }, tr);
-    });
-    // 2 trenes regionales
-    [[[-0.0, 0.08], [1.0, 0.12]], [[0.0, 0.45], [1.0, 0.98]]].forEach((p, i) => {
-      const d = pathOf(f, p);
-      el('path', { d, stroke: '#e6ecff', 'stroke-width': 1.6, fill: 'none', 'stroke-dasharray': '8 4', opacity: .75 }, g);
-      const t = el('rect', { x: -7, y: -2.5, width: 14, height: 5, rx: 2, fill: '#e6ecff' }, g);
-      el('animateMotion', { dur: `${8 + i * 2}s`, repeatCount: 'indefinite', path: d, rotate: 'auto' }, t);
-    });
-    // edificios (encima de líneas, prismas de vidrio)
-    bld.forEach(([u, v, hgt], k) => {
-      if (k % 2) return;
-      const [x, y] = f(u, v);
-      const w = 6;
-      el('polygon', { points: `${x - w},${y} ${x},${y + 3.5} ${x},${y + 3.5 - hgt} ${x - w},${y - hgt}`, fill: 'rgba(80,110,230,.55)' }, g);
-      el('polygon', { points: `${x},${y + 3.5} ${x + w},${y} ${x + w},${y - hgt} ${x},${y + 3.5 - hgt}`, fill: 'rgba(120,150,255,.65)' }, g);
-      el('polygon', { points: `${x - w},${y - hgt} ${x},${y - hgt - 3.5} ${x + w},${y - hgt} ${x},${y + 3.5 - hgt}`, fill: 'rgba(200,215,255,.8)' }, g);
-    });
-    // cable aéreo
-    const [c1x, c1y] = f(0.72, 0.02), [c2x, c2y] = f(0.98, 0.3);
-    const cd = `M${c1x} ${c1y - 46} Q${(c1x + c2x) / 2} ${(c1y + c2y) / 2 - 30} ${c2x} ${c2y - 46}`;
-    el('line', { x1: c1x, y1: c1y, x2: c1x, y2: c1y - 46, stroke: 'rgba(230,236,255,.6)' }, g);
-    el('line', { x1: c2x, y1: c2y, x2: c2x, y2: c2y - 46, stroke: 'rgba(230,236,255,.6)' }, g);
-    el('path', { d: cd, stroke: 'rgba(230,236,255,.8)', fill: 'none', 'stroke-width': 1.2 }, g);
-    for (let i = 0; i < 2; i++) {
-      const gd = el('rect', { x: -4, y: 0, width: 8, height: 8, rx: 2, fill: '#ff8f7a' }, g);
-      el('animateMotion', { dur: '6s', repeatCount: 'indefinite', path: cd, begin: `${i * 3}s` }, gd);
-    }
-    // leyenda
-    const leg = [['#ffb547', '5 líneas de metro', 'line'], ['#e6ecff', '2 trenes regionales', 'dash'], ['#ff8f7a', 'cables aéreos', 'box'], ['#5fe0b0', 'peatonal', 'dot']];
-    let lxp = CX - 205;
-    leg.forEach(([c, s2, kind]) => {
-      if (kind === 'line') el('line', { x1: lxp, y1: 362, x2: lxp + 16, y2: 362, stroke: c, 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
-      if (kind === 'dash') el('line', { x1: lxp, y1: 362, x2: lxp + 16, y2: 362, stroke: c, 'stroke-width': 1.6, 'stroke-dasharray': '5 3' }, g);
-      if (kind === 'box') el('rect', { x: lxp + 4, y: 358, width: 8, height: 8, rx: 2, fill: c }, g);
-      if (kind === 'dot') el('line', { x1: lxp, y1: 362, x2: lxp + 16, y2: 362, stroke: c, 'stroke-width': 2, 'stroke-dasharray': '1 4', 'stroke-linecap': 'round' }, g);
-      const t = txt(s2, { x: lxp + 22, y: 366, class: 'mt-in' }, g);
-      lxp += 30 + s2.length * 6.4;
-    });
-  }
-
-  // ── COPA 3: sistema del cuidado (red de manzanas) ──
-  {
-    const g = el('g', { class: 'mt-can', 'data-k': 'cu' }, gCan);
-    tag(g, ['cu']);
-    const cx = CAN.cu.x, cy = 225;
-    el('ellipse', { cx, cy: cy + 10, rx: 175, ry: 92, fill: 'rgba(255,143,122,.06)', stroke: 'rgba(255,143,122,.25)', 'stroke-dasharray': '2 6' }, g);
-    const sats = [];
-    for (let i = 0; i < 7; i++) {
-      const a = (i / 7) * Math.PI * 2 - Math.PI / 2;
-      sats.push([cx + Math.cos(a) * 140, cy + 10 + Math.sin(a) * 72]);
-    }
-    sats.forEach(([x, y], i) => {
-      const nx = sats[(i + 1) % sats.length];
-      el('line', { x1: x, y1: y, x2: nx[0], y2: nx[1], stroke: 'rgba(255,181,71,.35)', 'stroke-width': 1.2 }, g);
-      const d = `M${cx} ${cy + 10} L${x} ${y}`;
-      el('path', { d, stroke: 'rgba(255,143,122,.55)', 'stroke-width': 1.6 }, g);
-      const p = el('circle', { r: 2.4, fill: '#ffd2c8' }, g);
-      el('animateMotion', { dur: '2.6s', repeatCount: 'indefinite', path: d, begin: `${i * 0.37}s` }, p);
-    });
-    const satIc = ['heart', 'house', 'tree', 'hands', 'scale', 'chart', 'leaf'];
-    sats.forEach(([x, y], i) => {
-      const f = plate(x, y + 8, 26, 12);
-      el('polygon', { points: poly(f, [[0, 0], [1, 0], [1, 1], [0, 1]]), fill: 'rgba(255,181,71,.18)', stroke: 'rgba(255,181,71,.5)' }, g);
-      el('circle', { cx: x, cy: y - 6, r: 13, fill: '#1a1440', stroke: '#ff8f7a', 'stroke-width': 1.3 }, g);
-      el('path', { d: IC[satIc[i]], transform: `translate(${x - 7},${y - 13}) scale(.58)`, fill: 'none', stroke: '#ffd2c8', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
-    });
-    const hf = plate(cx, cy + 22, 48, 22);
-    el('polygon', { points: poly(hf, [[0, 0], [1, 0], [1, 1], [0, 1]]), fill: 'rgba(255,143,122,.25)', stroke: '#ff8f7a' }, g);
-    el('circle', { cx, cy: cy + 4, r: 24, fill: '#2a1840', stroke: '#ff8f7a', 'stroke-width': 1.6, filter: 'url(#mt-glow)' }, g);
-    el('path', { d: IC.heart, transform: `translate(${cx - 12},${cy - 8}) scale(1)`, fill: 'rgba(255,143,122,.35)', stroke: '#ffe2dc', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, g);
-    txt('Manzana del cuidado', { x: cx, y: cy + 58, 'text-anchor': 'middle', class: 'mt-in' }, g);
-  }
+  });
 
   // títulos de copas
   Object.entries(CAN).forEach(([key, c]) => {

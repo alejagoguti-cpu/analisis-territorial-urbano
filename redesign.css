@@ -453,3 +453,21 @@ table.data-table tbody th { background: transparent; }
   .duo, .trio { grid-template-columns: 1fr; }
   .duo .lead + .lead { padding-left: 0; border-left: 0; }
 }
+
+/* ── Mapas reales ── */
+.hero-map { position: relative; margin: 0; width: 100%; aspect-ratio: 1 / 1.02; max-width: 620px; justify-self: center;
+  border-radius: 28px; overflow: hidden; background: radial-gradient(circle at 50% 40%, rgba(40, 60, 170, .25), rgba(5, 8, 30, .6) 70%);
+  border: 1px solid var(--glass-edge); box-shadow: var(--glass-hi), 0 40px 100px -40px rgba(0, 0, 0, .9), 0 0 80px -30px rgba(61, 107, 255, .5); }
+.hero-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hm-chips { position: absolute; top: 14px; left: 14px; right: 50px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
+.hm-chips button { font: 600 12px var(--font); color: var(--text-2); background: rgba(8, 12, 44, .7); border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 12px; cursor: pointer; backdrop-filter: blur(8px); transition: all .25s; }
+.hm-chips button:hover { color: #fff; border-color: rgba(170, 190, 255, .5); }
+.hm-chips button.on { color: #fff; background: linear-gradient(135deg, var(--blue-2), var(--indigo)); border-color: transparent; box-shadow: 0 6px 20px -6px rgba(80, 100, 255, .8); }
+.hm-stat { position: absolute; left: 14px; right: 14px; bottom: 44px; z-index: 2; padding: 14px 16px; border-radius: 16px; background: rgba(8, 12, 44, .78); border: 1px solid var(--glass-edge); backdrop-filter: blur(12px); display: grid; gap: 2px; }
+.hm-stat b { font-size: 28px; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+.hm-stat span { font-size: 13px; color: var(--text-2); line-height: 1.45; }
+.hm-stat small { font-size: 11px; color: #a9bcff; margin-top: 4px; }
+.hm-stat.flash b { animation: hm-in .6s cubic-bezier(.2,.8,.2,1); }
+@keyframes hm-in { from { opacity: 0; transform: translateY(8px); } }
+.map-canvas { display: block; width: 100%; height: 440px; cursor: crosshair; }
+@media (max-width: 560px) { .map-canvas { height: 340px; } .hm-stat b { font-size: 22px; } .hm-chips button { padding: 6px 10px; font-size: 11px; } }

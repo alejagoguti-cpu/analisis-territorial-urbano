@@ -53,26 +53,17 @@
         <div class="hm-item"><b>CLD+ABM</b><span>Simulación en vivo</span></div>
       </div>
       </div>
-      <figure class="orbit" id="orbit" aria-label="Seis capas del sistema sociotécnico alrededor del territorio">
-        <svg class="orbit-rings" viewBox="0 0 600 600" aria-hidden="true">
-          <defs>
-            <radialGradient id="ocore" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3d6bff" stop-opacity=".55"/><stop offset=".6" stop-color="#1a2a8a" stop-opacity=".25"/><stop offset="1" stop-color="#05081f" stop-opacity="0"/></radialGradient>
-            <linearGradient id="oarc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa2ff" stop-opacity="0"/><stop offset=".5" stop-color="#7aa2ff" stop-opacity=".9"/><stop offset="1" stop-color="#7aa2ff" stop-opacity="0"/></linearGradient>
-          </defs>
-          <circle cx="300" cy="300" r="290" fill="url(#ocore)"/>
-          <circle cx="300" cy="300" r="250" class="ring r3"/>
-          <circle cx="300" cy="300" r="190" class="ring r2"/>
-          <circle cx="300" cy="300" r="120" class="ring r1"/>
-          <g class="spin s1"><circle cx="300" cy="300" r="250" class="arcline" stroke="url(#oarc)" stroke-dasharray="260 1311"/></g>
-          <g class="spin s2"><circle cx="300" cy="300" r="190" class="arcline" stroke="url(#oarc)" stroke-dasharray="180 1014"/></g>
-          <g class="links" id="orbit-links"></g>
-        </svg>
-        <div class="orbit-core">
-          <span class="core-kicker">Territorio</span>
-          <strong>Sistema<br>sociotécnico</strong>
-          <span class="core-sub" id="orbit-sub">6 capas acopladas</span>
+      <figure class="hero-map">
+        <canvas id="hero-map" aria-label="Mapa de Bogotá con capas reales del POT"></canvas>
+        <div class="hm-chips" id="hm-chips">
+          <button type="button" data-k="agua">Agua y EEP</button>
+          <button type="button" data-k="suelo">Suelo</button>
+          <button type="button" data-k="movilidad">Movilidad</button>
+          <button type="button" data-k="riesgo">Inundación</button>
+          <button type="button" data-k="upl">UPL</button>
+          <button type="button" data-k="cuidado">Cuidado</button>
         </div>
-        <div class="orbit-nodes" id="orbit-nodes"></div>
+        <figcaption class="hm-stat"><b id="hm-big">—</b><span id="hm-lab">Cargando capas del POT…</span><small id="hm-src"></small></figcaption>
       </figure>
       </div>
     </section>
@@ -323,14 +314,15 @@
       </div>
 
       <div class="stage-box">
-        <canvas id="scale-canvas" class="crisp-canvas" width="1180" height="400"></canvas>
+        <canvas id="scale-map" class="map-canvas" aria-label="Amenaza de inundación real del POT a distintas escalas"></canvas>
       </div>
       <div class="hud-bar">
         <div style="display:flex; gap:16px; flex-wrap:wrap;">
-          <span class="leg"><span class="dot" style="background:#38bdf8;"></span>Cauce</span>
-          <span class="leg"><span class="dot" style="background:#f59e0b;"></span>Amenaza POMCA 1:25k</span>
-          <span class="leg"><span class="dot" style="background:#2dd4bf;"></span>Riesgo Mitigable 1:2k</span>
-          <span class="leg"><span class="dot" style="background:#ff5a36;"></span>No Mitigable</span>
+          <span class="leg"><span class="dot" style="background:#5fb3ff;"></span>Ríos (OSM)</span>
+          <span class="leg"><span class="dot" style="background:#3fbf8a;"></span>Estructura Ecológica Principal</span>
+          <span class="leg"><span class="dot" style="background:#ffd25a;"></span>Amenaza inundación cat. 1</span>
+          <span class="leg"><span class="dot" style="background:#ff9646;"></span>cat. 2</span>
+          <span class="leg"><span class="dot" style="background:#ff5a50;"></span>cat. 3</span>
         </div>
         <span id="lens-readout" style="color:#fff;">ESCALA 1:25.000 · POMCA (CAR)</span>
       </div>
@@ -694,6 +686,8 @@
   <script src="app.js"></script>
   <script src="simulators.js"></script>
   <script src="redesign.js"></script>
+  <script src="mapa.js"></script>
+  <script src="escenas-mapa.js"></script>
   <script src="mot-tree.js"></script>
 </body>
 </html>
