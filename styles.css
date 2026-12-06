@@ -716,10 +716,123 @@ dialog.lightbox {
 dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.9); }
 dialog.lightbox img { max-width: 100%; max-height: 82vh; display: block; }
 
-footer {
-  position: relative; z-index: 10; border-top: 1px solid var(--line);
-  padding: 32px 24px 96px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); background: #000;
+/* ── Footer Arquitectónico Profesional ── */
+footer.site-footer {
+  position: relative;
+  z-index: 10;
+  background: #030407;
+  border-top: 1px solid var(--line-2);
+  padding: 72px clamp(20px, 4.5vw, 64px) 104px;
+  text-align: left;
+  font-family: 'Manrope', system-ui, sans-serif;
 }
+
+.footer-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.45fr) repeat(3, minmax(160px, 1fr));
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 960px) { .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; } }
+@media (max-width: 580px) { .footer-grid { grid-template-columns: 1fr; } }
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+.footer-desc {
+  color: var(--text-2);
+  font-size: 13.5px;
+  max-width: 38ch;
+  margin: 0 0 18px;
+  font-weight: 300;
+}
+
+.footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  background: rgba(45, 212, 191, 0.06);
+  padding: 5px 10px;
+  border-radius: 3px;
+}
+.footer-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 8px var(--teal);
+}
+
+.footer-col h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 0 16px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.footer-col a,
+.footer-col li {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--cyan); }
+
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.footer-top-link {
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid var(--line-2);
+  padding: 7px 12px;
+  border-radius: 3px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 0.2s, color 0.2s;
+}
+.footer-top-link:hover { border-color: var(--cyan); color: var(--cyan); }
 
 @media (prefers-reduced-motion: reduce) {
   section.scene { opacity: 1 !important; transform: none !important; transition: none !important; }
