@@ -369,7 +369,7 @@
     selectedId = null;
     searchQ = '';
     activeLayers = view === 'panel'
-      ? ['suelo', 'eep', 'rios', 'metro', 'cuidado']
+      ? ['suelo', 'upl', 'eep']
       : [...SUBS[view].defaultLayers];
     history.replaceState(null, '', view === 'panel' ? '#panel' : `#${view}`);
     map?.set(activeLayers, cityView);
@@ -393,7 +393,7 @@
     geo = d;
     SUBS = buildSubs(d);
     cityView = computeCityView(d);
-    activeLayers = view === 'panel' ? ['suelo', 'eep', 'rios', 'metro', 'cuidado'] : [...SUBS[view].defaultLayers];
+    activeLayers = view === 'panel' ? ['suelo', 'upl', 'eep'] : [...SUBS[view].defaultLayers];
 
     const hoverOut = document.getElementById('nx-hover-out');
     hoverOut.textContent = 'Pasa el cursor sobre el mapa para inspeccionar geometrías oficiales del POT 555';
