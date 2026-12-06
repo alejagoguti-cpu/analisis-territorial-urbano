@@ -136,10 +136,10 @@
       const x = cl.c * cw, y = cl.r * ch; const d = dyn[i];
       if (cl.k) {
         const flooded = lvl > 0 && cl.k >= 3 - Math.floor(lvl * 3) && !(d === SUDS);
-        ctx.fillStyle = flooded ? `rgba(90,170,255,${0.35 + 0.35 * lvl})` : ['', 'rgba(255,210,90,.10)', 'rgba(255,150,70,.14)', 'rgba(255,90,80,.18)'][cl.k];
+        ctx.fillStyle = flooded ? `rgba(95, 212, 176,${0.35 + 0.35 * lvl})` : ['', 'rgba(255,210,90,.10)', 'rgba(255,150,70,.14)', 'rgba(255,90,80,.18)'][cl.k];
         ctx.fillRect(x, y, cw, ch);
       }
-      if (d === FORMAL) { ctx.fillStyle = 'rgba(169,194,255,.85)'; ctx.fillRect(x + .6, y + .6, cw - 1.2, ch - 1.2); }
+      if (d === FORMAL) { ctx.fillStyle = 'rgba(229, 249, 175,.85)'; ctx.fillRect(x + .6, y + .6, cw - 1.2, ch - 1.2); }
       else if (d === INFORMAL) { ctx.fillStyle = 'rgba(255,107,90,.9)'; ctx.fillRect(x + .6, y + .6, cw - 1.2, ch - 1.2); }
       else if (d === SUDS) { ctx.fillStyle = 'rgba(95,224,176,.75)'; ctx.fillRect(x + .6, y + .6, cw - 1.2, ch - 1.2); }
     });
@@ -147,7 +147,7 @@
     if (storm > 0 && river.length) {
       let L = 0; for (let i = 1; i < river.length; i++) L += Math.hypot(river[i][0] - river[i - 1][0], river[i][1] - river[i - 1][1]);
       const sp = mode === 'mec' ? 900 : 520; const t = now / 1000;
-      ctx.fillStyle = 'rgba(170,215,255,.9)';
+      ctx.fillStyle = 'rgba(229, 249, 176,.9)';
       for (let k = 0; k < 40; k++) { const s = (t * sp + k * L / 40) % L; const [x, y] = px(...along(river, s)); ctx.beginPath(); ctx.arc(x, y, 2.4 + storm * 2.5, 0, 7); ctx.fill(); }
     }
     // manzanas del cuidado reales

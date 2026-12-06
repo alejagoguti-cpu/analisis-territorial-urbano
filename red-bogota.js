@@ -36,7 +36,7 @@
     SCALE = Math.min(W / 700, H / 720) * 0.76;
     ox = wx(C.lon) - W / 2 / SCALE; oy = wy(C.lat) - H / 2 / SCALE;
     sat = document.createElement('canvas'); sat.width = W * dpr; sat.height = H * dpr; sc = sat.getContext('2d'); sc.scale(dpr, dpr);
-    sc.fillStyle = '#0b171c'; sc.fillRect(0, 0, W, H);
+    sc.fillStyle = '#171c0b'; sc.fillRect(0, 0, W, H);
     const t0x = Math.floor(ox / TS), t1x = Math.floor((ox + W / SCALE) / TS), t0y = Math.floor(oy / TS), t1y = Math.floor((oy + H / SCALE) / TS);
     let pend = (t1x - t0x + 1) * (t1y - t0y + 1); const mySat = sc;
     for (let x = t0x; x <= t1x; x++) for (let y = t0y; y <= t1y; y++) {
@@ -166,7 +166,7 @@
       ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.setLineDash([]);
       D.capas.suelo.filter((s) => s.k === 1).forEach((s) => s.g.forEach((r) => { ctx.beginPath(); r.forEach((p, i) => { const [x, y] = fromBog(p[0], p[1]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath(); ctx.stroke(); }));
     }
-    const grad = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .7); grad.addColorStop(0, 'rgba(10,22,27,0)'); grad.addColorStop(1, 'rgba(10,22,27,.75)');
+    const grad = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .7); grad.addColorStop(0, 'rgba(22, 27, 10,0)'); grad.addColorStop(1, 'rgba(22, 27, 10,.75)');
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
 
     const E = edges(), M = metrics(E), deg = M.deg, t = now / 1000; lastM = M;
@@ -195,14 +195,14 @@
       n.rr = (n.rr || target) + (target - (n.rr || target)) * 0.12; const r = n.rr; const iso = g === 0;
       const col = CAT[n.cat]; const on = !sel || sel === n.id || E.some(([a, b]) => (a === sel && b === n.id) || (b === sel && a === n.id));
       ctx.globalAlpha = iso ? .55 : (on ? 1 : .35);
-      ctx.fillStyle = 'rgba(12,26,32,.9)'; ctx.strokeStyle = iso ? 'rgba(220,235,225,.5)' : col; if (iso) ctx.setLineDash([4, 4]); ctx.lineWidth = 2.2; ctx.shadowColor = col; ctx.shadowBlur = (hover === n.id || sel === n.id) ? 30 : 16;
+      ctx.fillStyle = 'rgba(27, 32, 12,.9)'; ctx.strokeStyle = iso ? 'rgba(220,235,225,.5)' : col; if (iso) ctx.setLineDash([4, 4]); ctx.lineWidth = 2.2; ctx.shadowColor = col; ctx.shadowBlur = (hover === n.id || sel === n.id) ? 30 : 16;
       ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0; ctx.setLineDash([]);
       ctx.save(); ctx.translate(x - r * .5, y - r * .5); ctx.scale(r / 24, r / 24); ctx.strokeStyle = col; ctx.lineWidth = 1.7; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(new Path2D(IC[n.id])); ctx.restore();
       // etiqueta en cápsula
       ctx.font = '600 13px Montserrat, sans-serif'; const lab = iso ? n.t + ' · sin conexión' : n.t; const tw = ctx.measureText(lab).width + 22; n.lw = tw;
       let lx = x + r + 6, ly = y - 13; if (n.id === 'hab') { lx = x - tw / 2; ly = y + r + 6; }
       if (lx + tw > W - 10 || (n.id !== 'hab' && x < W * 0.42)) lx = x - r - 6 - tw;
-      { ctx.fillStyle = 'rgba(12,26,32,.88)'; ctx.strokeStyle = 'rgba(230,240,232,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(lx, ly, tw, 26, 13) : ctx.rect(lx, ly, tw, 26); ctx.fill(); ctx.stroke(); }
+      { ctx.fillStyle = 'rgba(27, 32, 12,.88)'; ctx.strokeStyle = 'rgba(230,240,232,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(lx, ly, tw, 26, 13) : ctx.rect(lx, ly, tw, 26); ctx.fill(); ctx.stroke(); }
       ctx.fillStyle = '#f2f6f3'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(lab, lx + 11, ly + 13);
       n.r = r; ctx.globalAlpha = 1;
     });
@@ -210,7 +210,7 @@
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     const mt = [`${M.n} nodos`, `${M.m} vínculos`, `densidad ${M.dens.toFixed(2).replace('.', ',')}`, `${M.comps} componente${M.comps === 1 ? '' : 's'}`];
     ctx.font = '600 11.5px Montserrat, sans-serif'; const mw = mt.reduce((a, q) => a + ctx.measureText(q).width + 24, 12);
-    ctx.fillStyle = 'rgba(12,26,32,.85)'; ctx.strokeStyle = M.comps > 1 ? '#ff6b5a' : 'rgba(212,242,92,.4)'; ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(27, 32, 12,.85)'; ctx.strokeStyle = M.comps > 1 ? '#ff6b5a' : 'rgba(212,242,92,.4)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(14, 14, mw, 30, 15) : ctx.rect(14, 14, mw, 30); ctx.fill(); ctx.stroke();
     let mx2 = 26; mt.forEach((q, i) => { ctx.fillStyle = i === 3 && M.comps > 1 ? '#ff9a8c' : '#e8f0ea'; ctx.fillText(q, mx2, 34); mx2 += ctx.measureText(q).width + 24; });
     // norte

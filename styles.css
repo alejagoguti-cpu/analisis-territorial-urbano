@@ -6,28 +6,28 @@
 
 :root {
   --bg: #000000;
-  --text: #f5f7fa;
-  --text-2: rgba(245, 247, 250, 0.72);
-  --muted: rgba(245, 247, 250, 0.44);
+  --text: #f5faf8;
+  --text-2: rgba(245, 250, 248, 0.72);
+  --muted: rgba(245, 250, 248, 0.44);
   --line: rgba(255, 255, 255, 0.10);
   --line-2: rgba(255, 255, 255, 0.22);
 
-  --cyan: #38bdf8;
+  --cyan: #c1f040;
   --teal: #2dd4bf;
   --coral: #ff5a36;
   --amber: #f59e0b;
-  --violet: #60a5fa;
+  --violet: #cef367;
   --brand-color: var(--cyan);
 
   color-scheme: dark;
   accent-color: var(--cyan);
-  scrollbar-color: #1f2937 #000000;
+  scrollbar-color: #1f372b #000000;
 }
 
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track { background: #000; }
-  ::-webkit-scrollbar-thumb { background: #1f2937; }
+  ::-webkit-scrollbar-thumb { background: #1f372b; }
 }
 
 @supports not (accent-color: auto) {
@@ -118,7 +118,7 @@ body[data-scene="sim-complejo"] #stage-vignette {
 .brand-mark {
   width: 9px; height: 9px; border-radius: 2px;
   background: linear-gradient(135deg, var(--cyan), var(--teal));
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+  box-shadow: 0 0 12px rgba(193, 240, 64, 0.65);
 }
 
 .nav-links {
@@ -148,8 +148,8 @@ body[data-scene="sim-complejo"] #stage-vignette {
 
 .nav-cta {
   display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(56, 189, 248, 0.12); color: var(--cyan);
-  border: 1px solid rgba(56, 189, 248, 0.45); text-decoration: none;
+  background: rgba(193, 240, 64, 0.12); color: var(--cyan);
+  border: 1px solid rgba(193, 240, 64, 0.45); text-decoration: none;
   font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
   letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 14px; border-radius: 3px;
   transition: all 0.2s; white-space: nowrap;
@@ -165,7 +165,7 @@ body[data-scene="sim-complejo"] #stage-vignette {
 #layer-dock {
   position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 70;
   display: flex; align-items: center; gap: 4px; padding: 5px 7px;
-  background: rgba(5, 8, 13, 0.85); backdrop-filter: blur(14px);
+  background: rgba(11, 13, 5, 0.85); backdrop-filter: blur(14px);
   border: 1px solid var(--line-2); border-radius: 4px; max-width: calc(100vw - 24px); overflow-x: auto;
 }
 .dock-label {
@@ -263,8 +263,8 @@ h2 strong { font-weight: 600; color: var(--cyan); }
 }
 .iso-card {
   position: relative; width: 204px; height: 304px; margin: 0 -22px; border-radius: 12px;
-  background: linear-gradient(170deg, rgba(14, 19, 28, 0.92) 0%, rgba(3, 5, 8, 0.98) 100%);
-  border: 1px solid color-mix(in srgb, var(--c, #38bdf8) 38%, rgba(255, 255, 255, 0.08));
+  background: linear-gradient(170deg, rgba(14, 28, 21, 0.92) 0%, rgba(7, 8, 3, 0.98) 100%);
+  border: 1px solid color-mix(in srgb, var(--c, #c1f040) 38%, rgba(255, 255, 255, 0.08));
   padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
   cursor: pointer; transform: translateY(var(--ty, 0px)) rotate(var(--rot, 0deg));
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s, border-color 0.35s, filter 0.35s;
@@ -272,21 +272,21 @@ h2 strong { font-weight: 600; color: var(--cyan); }
 }
 .iso-card::before {
   content: ''; position: absolute; inset: 0;
-  background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--c, #38bdf8) 22%, transparent), transparent 72%);
+  background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--c, #c1f040) 22%, transparent), transparent 72%);
   opacity: 0.4; transition: opacity 0.35s; pointer-events: none;
 }
 .iso-card:hover, .iso-card.lifted {
   transform: translateY(-48px) rotate(0deg) scale(1.1); z-index: 30;
-  border-color: var(--c, #38bdf8);
-  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.95), 0 0 42px color-mix(in srgb, var(--c, #38bdf8) 44%, transparent);
+  border-color: var(--c, #c1f040);
+  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.95), 0 0 42px color-mix(in srgb, var(--c, #c1f040) 44%, transparent);
 }
 .iso-card:hover::before, .iso-card.lifted::before { opacity: 1; }
 .card-fan:hover .iso-card:not(:hover):not(.lifted) { filter: brightness(0.55); }
-.iso-card-top { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: color-mix(in srgb, var(--c, #38bdf8) 85%, #fff); position: relative; z-index: 2; }
+.iso-card-top { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: color-mix(in srgb, var(--c, #c1f040) 85%, #fff); position: relative; z-index: 2; }
 .iso-card-art { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; }
 .iso-card-art svg { width: 158px; height: 138px; overflow: visible; transition: transform 0.4s; }
 .iso-card:hover .iso-card-art svg { transform: translateY(-4px) scale(1.06); }
-.iso-card-foot { position: relative; z-index: 2; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: color-mix(in srgb, var(--c, #38bdf8) 92%, #fff); line-height: 1.15; }
+.iso-card-foot { position: relative; z-index: 2; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: color-mix(in srgb, var(--c, #c1f040) 92%, #fff); line-height: 1.15; }
 .iso-card-foot .mirror { display: block; transform: scaleY(-1); opacity: 0.22; margin-top: 2px; user-select: none; }
 
 .deck-legend {
@@ -307,7 +307,7 @@ h2 strong { font-weight: 600; color: var(--cyan); }
 
 /* ── Visual Stage Frameless (Sin cajas pesadas, solo hilo 1px) ── */
 .stage-box {
-  background: rgba(3, 5, 9, 0.85);
+  background: rgba(7, 9, 3, 0.85);
   border-top: 1px solid var(--line-2);
   border-bottom: 1px solid var(--line);
   position: relative;
@@ -403,7 +403,7 @@ canvas.crisp-canvas, svg.crisp-svg { display: block; width: 100%; height: auto; 
   padding: 8px 10px; font-family: inherit; font-size: 13px;
 }
 .field:focus { outline: none; border-bottom-color: var(--cyan); }
-select.field option { background: #070a10; color: #fff; }
+select.field option { background: #0e1007; color: #fff; }
 
 .table-wrapper {
   overflow: auto; max-inline-size: 100%; max-block-size: min(480px, 68vh);
@@ -419,7 +419,7 @@ table.data-table th, table.data-table td { padding: 14px 12px; text-align: left;
 table.data-table thead th { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); cursor: pointer; white-space: nowrap; }
 table.data-table tbody th { position: sticky; inset-inline-start: 0; z-index: 1; background: #000; color: #fff; font-weight: 600; min-width: 155px; }
 table.data-table tbody tr { cursor: pointer; transition: background 0.15s; }
-table.data-table tbody tr:hover td, table.data-table tbody tr:hover th { background: rgba(56, 189, 248, 0.06); }
+table.data-table tbody tr:hover td, table.data-table tbody tr:hover th { background: rgba(193, 240, 64, 0.06); }
 
 .sev { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; }
 .sev::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
@@ -461,12 +461,12 @@ table.data-table tbody tr:hover td, table.data-table tbody tr:hover th { backgro
 dialog.reader {
   margin: 0 0 0 auto;
   height: 100vh; max-height: 100vh; width: min(740px, 96vw); max-width: 96vw;
-  background: #05070b; color: var(--text); border: 0; border-left: 1px solid var(--line-2);
+  background: #090b05; color: var(--text); border: 0; border-left: 1px solid var(--line-2);
   padding: 0; overflow: hidden;
 }
 dialog.reader::backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); }
 .reader-head {
-  position: sticky; top: 0; background: #05070b; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; background: #090b05; border-bottom: 1px solid var(--line);
   padding: 18px 26px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
 }
 .reader-body {
@@ -479,14 +479,14 @@ dialog.reader::backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur
 .reader-body ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 
 dialog.lightbox {
-  max-width: 94vw; max-height: 92vh; padding: 14px; background: #05070b; color: #fff; border: 1px solid var(--line-2); border-radius: 4px;
+  max-width: 94vw; max-height: 92vh; padding: 14px; background: #090b05; color: #fff; border: 1px solid var(--line-2); border-radius: 4px;
 }
 dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.92); }
 dialog.lightbox img { max-width: 100%; max-height: 82vh; display: block; }
 
 /* ── Footer Arquitectónico Profesional ── */
 footer.site-footer {
-  position: relative; z-index: 10; background: #020305;
+  position: relative; z-index: 10; background: #040502;
   border-top: 1px solid var(--line-2); padding: 68px clamp(20px, 4.5vw, 60px) 104px;
 }
 .footer-inner { max-width: 1380px; margin: 0 auto; }

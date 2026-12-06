@@ -32,14 +32,14 @@
   };
 
   const LAYER_META = {
-    suelo: { label: 'Suelo POT', col: '#74b9ff' },
+    suelo: { label: 'Suelo POT', col: '#d5f57e' },
     eep: { label: 'Estructura Ecológica', col: '#38d9a9' },
-    humedal: { label: 'Humedales', col: '#22d3ee' },
-    rios: { label: 'Red Hídrica', col: '#60a5fa' },
+    humedal: { label: 'Humedales', col: '#b7ed23' },
+    rios: { label: 'Red Hídrica', col: '#cef367' },
     inund: { label: 'Amenaza Inundación', col: '#ff6b5a' },
-    upl: { label: '32 UPL', col: '#cbd5e1' },
-    metro: { label: 'Red Metro', col: '#74b9ff' },
-    tm: { label: 'TransMilenio', col: '#93c5fd' },
+    upl: { label: '32 UPL', col: '#cbe1d6' },
+    metro: { label: 'Red Metro', col: '#d5f57e' },
+    tm: { label: 'TransMilenio', col: '#def799' },
     ferrea: { label: 'Red Férrea', col: '#f59e0b' },
     cable: { label: 'Cables Aéreos', col: '#fbbf24' },
     cuidado: { label: 'Manzanas Cuidado', col: '#ff8f7a' }
@@ -128,7 +128,7 @@
 
     const gSuelo = L.layerGroup();
     C.suelo.forEach((s) => {
-      const col = s.k === 1 ? '#74b9ff' : s.k === 2 ? '#f59e0b' : '#38d9a9';
+      const col = s.k === 1 ? '#d5f57e' : s.k === 2 ? '#f59e0b' : '#38d9a9';
       s.g.forEach((r) => L.polygon(r.map(toLL), { renderer, color: col, weight: 0.8, opacity: 0.45, fillColor: col, fillOpacity: s.k === 2 ? 0.25 : 0.08 }).addTo(gSuelo));
     });
 
@@ -137,13 +137,13 @@
 
     const gHum = L.layerGroup();
     C.humedal.forEach((f) => f.g.forEach((r) => {
-      const p = L.polygon(r.map(toLL), { renderer, color: '#22d3ee', weight: 1.4, fillColor: '#22d3ee', fillOpacity: 0.45 }).addTo(gHum);
+      const p = L.polygon(r.map(toLL), { renderer, color: '#b7ed23', weight: 1.4, fillColor: '#b7ed23', fillOpacity: 0.45 }).addTo(gHum);
       if (f.n) p.bindTooltip(`Humedal · ${f.n}`, { className: 'nx-tip', sticky: true });
     }));
 
     const gRios = L.layerGroup();
     C.rios.forEach((f) => f.g.forEach((l) => {
-      const pl = L.polyline(l.map(toLL), { renderer, color: '#60a5fa', weight: 2.2, opacity: 0.88 }).addTo(gRios);
+      const pl = L.polyline(l.map(toLL), { renderer, color: '#cef367', weight: 2.2, opacity: 0.88 }).addTo(gRios);
       if (f.n) pl.bindTooltip(`Río · ${f.n}`, { className: 'nx-tip', sticky: true });
     }));
 
@@ -153,18 +153,18 @@
 
     const gUpl = L.layerGroup();
     C.upl.forEach((u) => u.g.forEach((r) => {
-      const p = L.polygon(r.map(toLL), { renderer, color: 'rgba(203, 213, 225, 0.55)', weight: 1.1, fillOpacity: 0.02 }).addTo(gUpl);
+      const p = L.polygon(r.map(toLL), { renderer, color: 'rgba(203, 225, 214, 0.55)', weight: 1.1, fillOpacity: 0.02 }).addTo(gUpl);
       if (u.n) p.bindTooltip(`UPL · ${u.n} (${fmt(u.area / 1e6, 1)} km²)`, { className: 'nx-tip', sticky: true });
     }));
 
     const gMetro = L.layerGroup();
     C.metro.forEach((m) => m.g.forEach((l) => {
-      const pl = L.polyline(l.map(toLL), { renderer, color: m.col || '#74b9ff', weight: 3.4, opacity: 0.95 }).addTo(gMetro);
+      const pl = L.polyline(l.map(toLL), { renderer, color: m.col || '#d5f57e', weight: 3.4, opacity: 0.95 }).addTo(gMetro);
       if (m.n) pl.bindTooltip(`${m.n} (${fmt(m.len / 1000, 1)} km)`, { className: 'nx-tip', sticky: true });
     }));
 
     const gTm = L.layerGroup();
-    C.tm.forEach((t) => t.g.forEach((l) => L.polyline(l.map(toLL), { renderer, color: '#93c5fd', weight: 1.6, opacity: 0.55 }).addTo(gTm)));
+    C.tm.forEach((t) => t.g.forEach((l) => L.polyline(l.map(toLL), { renderer, color: '#def799', weight: 1.6, opacity: 0.55 }).addTo(gTm)));
 
     const gFerrea = L.layerGroup();
     C.ferrea.forEach((f) => f.g.forEach((l) => L.polyline(l.map(toLL), { renderer, color: '#f59e0b', weight: 2.6, dashArray: '6 5', opacity: 0.9 }).addTo(gFerrea)));
@@ -204,12 +204,12 @@
         kpis: [
           { v: `${fmt(S.eep, 1)} km²`, l: 'EEP oficial', c: '#38d9a9' },
           { v: `${fmt(S.inund, 1)} km²`, l: 'Amenaza', c: '#ff6b5a' },
-          { v: `${S.humedales} · ${S.rios}`, l: 'Hum. / Ríos', c: '#74b9ff' }
+          { v: `${S.humedales} · ${S.rios}`, l: 'Hum. / Ríos', c: '#d5f57e' }
         ],
         bars: [
           { l: 'Estructura Ecológica', v: `${fmt(S.eep, 1)} km²`, pct: 100, col: '#38d9a9' },
           { l: 'Amenaza Inundación', v: `${fmt(S.inund, 1)} km²`, pct: Math.min(100, (S.inund / S.eep) * 100), col: '#ff6b5a' },
-          { l: 'Humedales POT', v: `${S.humedales} hum.`, pct: 64, col: '#74b9ff' }
+          { l: 'Humedales POT', v: `${S.humedales} hum.`, pct: 64, col: '#d5f57e' }
         ],
         priority: 'Cruzar la mancha real de amenaza por inundación con bordes urbanos y exigir estudios 1:2.000 (Decreto 1077/15).',
         rows: [...C.rios]
@@ -223,13 +223,13 @@
         defaultLayers: ['suelo', 'upl', 'eep'],
         availableLayers: ['suelo', 'upl', 'eep', 'inund', 'rios', 'cuidado'],
         kpis: [
-          { v: `${fmt(S.urbano, 1)} km²`, l: 'Urbano', c: '#74b9ff' },
+          { v: `${fmt(S.urbano, 1)} km²`, l: 'Urbano', c: '#d5f57e' },
           { v: `${fmt(S.expansion, 1)} km²`, l: 'Expansión', c: '#f59e0b' },
           { v: `${S.upl} UPL`, l: 'Unidades', c: '#38d9a9' }
         ],
         bars: [
           { l: 'Estructura Ecológica', v: `${fmt(S.eep, 1)} km²`, pct: 100, col: '#38d9a9' },
-          { l: 'Suelo Urbano', v: `${fmt(S.urbano, 1)} km²`, pct: (S.urbano / S.eep) * 100, col: '#74b9ff' },
+          { l: 'Suelo Urbano', v: `${fmt(S.urbano, 1)} km²`, pct: (S.urbano / S.eep) * 100, col: '#d5f57e' },
           { l: 'Suelo Expansión', v: `${fmt(S.expansion, 1)} km²`, pct: Math.max(10, (S.expansion / S.eep) * 100), col: '#f59e0b' }
         ],
         priority: 'Contrastar densidad por UPL con zonas de amenaza por inundación y proximidad a transporte y cuidado.',
@@ -243,14 +243,14 @@
         defaultLayers: ['metro', 'tm', 'ferrea', 'cable'],
         availableLayers: ['metro', 'tm', 'ferrea', 'cable', 'suelo', 'upl'],
         kpis: [
-          { v: `${fmt(S.metroKm, 1)} km`, l: `Metro (${S.metroN})`, c: '#74b9ff' },
-          { v: `${fmt(S.tmKm, 1)} km`, l: 'TransMilenio', c: '#93c5fd' },
+          { v: `${fmt(S.metroKm, 1)} km`, l: `Metro (${S.metroN})`, c: '#d5f57e' },
+          { v: `${fmt(S.tmKm, 1)} km`, l: 'TransMilenio', c: '#def799' },
           { v: `${fmt(S.ferreaKm, 1)} km`, l: `Férrea (${S.cableN} cab.)`, c: '#f59e0b' }
         ],
         bars: [
-          { l: 'Troncales TransMilenio', v: `${fmt(S.tmKm, 1)} km`, pct: 100, col: '#74b9ff' },
-          { l: 'Red Metro Proyectada', v: `${fmt(S.metroKm, 1)} km`, pct: (S.metroKm / S.tmKm) * 100, col: '#4da3ff' },
-          { l: 'Red Férrea Regional', v: `${fmt(S.ferreaKm, 1)} km`, pct: (S.ferreaKm / S.tmKm) * 100, col: '#93c5fd' },
+          { l: 'Troncales TransMilenio', v: `${fmt(S.tmKm, 1)} km`, pct: 100, col: '#d5f57e' },
+          { l: 'Red Metro Proyectada', v: `${fmt(S.metroKm, 1)} km`, pct: (S.metroKm / S.tmKm) * 100, col: '#c9f25a' },
+          { l: 'Red Férrea Regional', v: `${fmt(S.ferreaKm, 1)} km`, pct: (S.ferreaKm / S.tmKm) * 100, col: '#def799' },
           { l: 'Cables Aéreos', v: `${fmt(S.cableKm, 1)} km`, pct: Math.max(12, (S.cableKm / S.tmKm) * 100), col: '#f59e0b' }
         ],
         priority: 'Integrar corredores férreos y cables con movilidad activa para reducir tiempos en bordes periféricos.',
@@ -267,11 +267,11 @@
         kpis: [
           { v: `${S.cuidado}`, l: 'Manzanas', c: '#ff8f7a' },
           { v: `${S.cuidadoExist}`, l: 'Activas', c: '#38d9a9' },
-          { v: `${S.cuidado - S.cuidadoExist}`, l: 'Proyectadas', c: '#74b9ff' }
+          { v: `${S.cuidado - S.cuidadoExist}`, l: 'Proyectadas', c: '#d5f57e' }
         ],
         bars: [
           { l: 'Manzanas Existentes', v: `${S.cuidadoExist} nodos`, pct: (S.cuidadoExist / S.cuidado) * 100, col: '#38d9a9' },
-          { l: 'Proyectadas POT 555', v: `${S.cuidado - S.cuidadoExist} nodos`, pct: ((S.cuidado - S.cuidadoExist) / S.cuidado) * 100, col: '#74b9ff' },
+          { l: 'Proyectadas POT 555', v: `${S.cuidado - S.cuidadoExist} nodos`, pct: ((S.cuidado - S.cuidadoExist) / S.cuidado) * 100, col: '#d5f57e' },
           { l: 'Cobertura UPL', v: `${S.upl} UPL`, pct: 95, col: '#f59e0b' }
         ],
         priority: 'Priorizar Manzanas del Cuidado proyectadas en UPL periféricas con mayor brecha de accesibilidad.',

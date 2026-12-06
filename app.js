@@ -109,21 +109,21 @@
 
     // 5 nodos EXCLUSIVOS del Sistema Real (red orgánica viva)
     const realNodes = [
-      { id: 'agua', label: 'Cuenca y Agua', sub: 'Biofísico', color: '#38bdf8', rx: 210, ry: 155, info: 'Cuenca y Agua: hidrología variable y rondas naturales en evolución continua.' },
+      { id: 'agua', label: 'Cuenca y Agua', sub: 'Biofísico', color: '#c1f040', rx: 210, ry: 155, info: 'Cuenca y Agua: hidrología variable y rondas naturales en evolución continua.' },
       { id: 'eco', label: 'Ecosistemas', sub: 'Biofísico', color: '#2dd4bf', rx: 370, ry: 310, info: 'Ecosistemas: estructura ecológica y recarga hídrica que amortiguan crecientes.' },
-      { id: 'hab', label: 'Habitantes (Dopfer)', sub: 'Reglas adaptativas', color: '#60a5fa', rx: 600, ry: 145, info: 'Homo sapiens oeconomicus (Dopfer): ciudadanos creadores y usuarios de reglas adaptativas.' },
-      { id: 'auto', label: 'Autoconstrucción', sub: 'Dinámica social', color: '#60a5fa', rx: 785, ry: 305, info: 'Autoconstrucción: respuesta real del sistema social para satisfacer vivienda y acceso.' },
+      { id: 'hab', label: 'Habitantes (Dopfer)', sub: 'Reglas adaptativas', color: '#cef367', rx: 600, ry: 145, info: 'Homo sapiens oeconomicus (Dopfer): ciudadanos creadores y usuarios de reglas adaptativas.' },
+      { id: 'auto', label: 'Autoconstrucción', sub: 'Dinámica social', color: '#cef367', rx: 785, ry: 305, info: 'Autoconstrucción: respuesta real del sistema social para satisfacer vivienda y acceso.' },
       { id: 'cult', label: 'Cultura y Prácticas', sub: 'Geels & Kemp', color: '#2dd4bf', rx: 970, ry: 165, info: 'Innovación Multinivel (Geels & Kemp): co-evolución entre tecnología, prácticas sociales y territorio.' }
     ];
     realNodes.forEach((n) => { n.x = n.rx; n.y = n.ry; n.phase = Math.random() * Math.PI * 2; });
 
     // 5 nodos EXCLUSIVOS del Modelo Diseñado (retícula simbólica ortogonal)
     const modelNodes = [
-      { id: 'hec', label: 'HEC-RAS / SWMM', sub: 'Modelo Hidráulico', color: '#38bdf8', gx: 220, gy: 135, pair: 'agua', alert: 'RONDA RÍGIDA VS. BARRIOS', info: 'Simulación hidráulica 1D/2D diseñada para delimitar manchas de inundación y rondas.' },
-      { id: 'geo', label: 'Estabilidad / CA', sub: 'Modelo Geotécnico', color: '#38bdf8', gx: 405, gy: 295, pair: 'eco', alert: 'BRECHA ESCALA 1:2.000', info: 'Modelos de susceptibilidad y autómatas celulares para calificar amenaza.' },
-      { id: 'pot', label: 'Zonificación POT', sub: 'Ackoff & Kroes', color: '#38bdf8', gx: 590, gy: 135, pair: 'hab', alert: 'INCUMPLIMIENTO NORMATIVO', info: 'Estatuto de usos del suelo: construcción simbólica diseñada para orientar el territorio.' },
-      { id: 'od', label: 'Matriz Origen-Destino', sub: 'Modelo Tráfico', color: '#38bdf8', gx: 775, gy: 295, pair: 'auto', alert: 'CONGESTIÓN NO PREVISTA', info: 'Modelo formal de flujo vehicular que simplifica movilidad activa y transporte informal.' },
-      { id: 'dec', label: 'Decreto Reglamentario', sub: 'Artefacto Legal', color: '#38bdf8', gx: 960, gy: 135, pair: 'cult', alert: 'RECHAZO SOCIAL', info: 'Regla formal prescrita desde arriba (top-down) para condicionar el comportamiento urbano.' }
+      { id: 'hec', label: 'HEC-RAS / SWMM', sub: 'Modelo Hidráulico', color: '#c1f040', gx: 220, gy: 135, pair: 'agua', alert: 'RONDA RÍGIDA VS. BARRIOS', info: 'Simulación hidráulica 1D/2D diseñada para delimitar manchas de inundación y rondas.' },
+      { id: 'geo', label: 'Estabilidad / CA', sub: 'Modelo Geotécnico', color: '#c1f040', gx: 405, gy: 295, pair: 'eco', alert: 'BRECHA ESCALA 1:2.000', info: 'Modelos de susceptibilidad y autómatas celulares para calificar amenaza.' },
+      { id: 'pot', label: 'Zonificación POT', sub: 'Ackoff & Kroes', color: '#c1f040', gx: 590, gy: 135, pair: 'hab', alert: 'INCUMPLIMIENTO NORMATIVO', info: 'Estatuto de usos del suelo: construcción simbólica diseñada para orientar el territorio.' },
+      { id: 'od', label: 'Matriz Origen-Destino', sub: 'Modelo Tráfico', color: '#c1f040', gx: 775, gy: 295, pair: 'auto', alert: 'CONGESTIÓN NO PREVISTA', info: 'Modelo formal de flujo vehicular que simplifica movilidad activa y transporte informal.' },
+      { id: 'dec', label: 'Decreto Reglamentario', sub: 'Artefacto Legal', color: '#c1f040', gx: 960, gy: 135, pair: 'cult', alert: 'RECHAZO SOCIAL', info: 'Regla formal prescrita desde arriba (top-down) para condicionar el comportamiento urbano.' }
     ];
 
     const realLinks = [['agua', 'eco'], ['agua', 'hab'], ['eco', 'hab'], ['eco', 'auto'], ['hab', 'auto'], ['hab', 'cult'], ['auto', 'cult']];
@@ -144,7 +144,7 @@
         nodeCallout.textContent = 'Vista exclusiva del Sistema Real: pasa o haz clic sobre un nodo vivo para inspeccionarlo.';
       } else if (mode === 'model') {
         modeBadge.textContent = 'MODELO DISEÑADO · ARTEFACTOS SIMBÓLICOS (ACKOFF · KROES)';
-        modeBadge.style.color = '#38bdf8';
+        modeBadge.style.color = '#c1f040';
         nodeCallout.textContent = 'Vista exclusiva del Modelo Diseñado: artefactos técnicos y normativos en retícula rígida.';
       } else {
         modeBadge.textContent = 'DESACOPLE (MISMATCH) · BRECHA MODELO VS. SISTEMA REAL';
@@ -228,10 +228,10 @@
           ectx.globalAlpha = hi ? 0.14 : 0.04;
           ectx.beginPath(); ectx.arc(n.x, n.y, activeId === n.id ? 28 : 20, 0, Math.PI * 2); ectx.fillStyle = n.color; ectx.fill();
           ectx.globalAlpha = hi ? 1 : 0.3;
-          ectx.fillStyle = '#080c2a'; ectx.strokeStyle = n.color; ectx.lineWidth = activeId === n.id ? 2.5 : 1.6;
+          ectx.fillStyle = '#1e240e'; ectx.strokeStyle = n.color; ectx.lineWidth = activeId === n.id ? 2.5 : 1.6;
           ectx.beginPath(); ectx.arc(n.x, n.y, 12, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
           ectx.fillStyle = n.color; ectx.beginPath(); ectx.arc(n.x, n.y, 4, 0, Math.PI * 2); ectx.fill();
-          ectx.fillStyle = '#f5f7fa'; ectx.font = '600 12.5px Manrope, sans-serif'; ectx.textAlign = 'center';
+          ectx.fillStyle = '#f5faf8'; ectx.font = '600 12.5px Manrope, sans-serif'; ectx.textAlign = 'center';
           ectx.fillText(n.label, n.x, n.y + 30);
           ectx.fillStyle = 'rgba(255,255,255,0.48)'; ectx.font = '500 9.5px "JetBrains Mono", monospace';
           ectx.fillText(n.sub.toUpperCase(), n.x, n.y + 44);
@@ -245,7 +245,7 @@
           const hi = !activeId || activeId === aId || activeId === bId;
           ectx.save();
           ectx.beginPath(); ectx.moveTo(a.gx, a.gy); ectx.lineTo(b.gx, a.gy); ectx.lineTo(b.gx, b.gy);
-          ectx.strokeStyle = '#38bdf8'; ectx.globalAlpha = hi ? 0.55 : 0.12; ectx.lineWidth = hi ? 1.5 : 1; ectx.stroke();
+          ectx.strokeStyle = '#c1f040'; ectx.globalAlpha = hi ? 0.55 : 0.12; ectx.lineWidth = hi ? 1.5 : 1; ectx.stroke();
           ectx.restore();
         });
         modelSignals.forEach((s) => {
@@ -253,18 +253,18 @@
           const a = modelNodes.find((n) => n.id === s.a), b = modelNodes.find((n) => n.id === s.b), t = s.t;
           const px = t < 0.5 ? a.gx + (b.gx - a.gx) * (t * 2) : b.gx;
           const py = t < 0.5 ? a.gy : a.gy + (b.gy - a.gy) * ((t - 0.5) * 2);
-          ectx.beginPath(); ectx.arc(px, py, 2.8, 0, Math.PI * 2); ectx.fillStyle = '#38bdf8'; ectx.fill();
+          ectx.beginPath(); ectx.arc(px, py, 2.8, 0, Math.PI * 2); ectx.fillStyle = '#c1f040'; ectx.fill();
         });
         modelNodes.forEach((n) => {
           const hi = !activeId || activeId === n.id;
           ectx.save();
           ectx.globalAlpha = hi ? 1 : 0.3;
-          ectx.fillStyle = '#080c2a'; ectx.strokeStyle = '#38bdf8'; ectx.lineWidth = activeId === n.id ? 2.4 : 1.5;
+          ectx.fillStyle = '#1e240e'; ectx.strokeStyle = '#c1f040'; ectx.lineWidth = activeId === n.id ? 2.4 : 1.5;
           ectx.fillRect(n.gx - 12, n.gy - 12, 24, 24); ectx.strokeRect(n.gx - 12, n.gy - 12, 24, 24);
-          ectx.fillStyle = '#38bdf8'; ectx.fillRect(n.gx - 3.5, n.gy - 3.5, 7, 7);
-          ectx.fillStyle = '#f5f7fa'; ectx.font = '600 12.5px Manrope, sans-serif'; ectx.textAlign = 'center';
+          ectx.fillStyle = '#c1f040'; ectx.fillRect(n.gx - 3.5, n.gy - 3.5, 7, 7);
+          ectx.fillStyle = '#f5faf8'; ectx.font = '600 12.5px Manrope, sans-serif'; ectx.textAlign = 'center';
           ectx.fillText(n.label, n.gx, n.gy + 30);
-          ectx.fillStyle = 'rgba(56,189,248,0.68)'; ectx.font = '500 9.5px "JetBrains Mono", monospace';
+          ectx.fillStyle = 'rgba(193, 240, 64,0.68)'; ectx.font = '500 9.5px "JetBrains Mono", monospace';
           ectx.fillText(n.sub.toUpperCase(), n.gx, n.gy + 44);
           ectx.restore();
         });
@@ -281,14 +281,14 @@
           ectx.strokeStyle = `rgba(255, 90, 54, ${0.35 + rig * 0.6})`;
           ectx.lineWidth = 1.8; ectx.setLineDash([4, 4]); ectx.stroke(); ectx.setLineDash([]);
 
-          ectx.fillStyle = '#080c2a'; ectx.strokeStyle = '#38bdf8'; ectx.lineWidth = 1.5;
+          ectx.fillStyle = '#1e240e'; ectx.strokeStyle = '#c1f040'; ectx.lineWidth = 1.5;
           ectx.fillRect(m.gx - 9, my - 9, 18, 18); ectx.strokeRect(m.gx - 9, my - 9, 18, 18);
-          ectx.fillStyle = '#38bdf8'; ectx.font = '600 10px "JetBrains Mono", monospace'; ectx.textAlign = 'center';
+          ectx.fillStyle = '#c1f040'; ectx.font = '600 10px "JetBrains Mono", monospace'; ectx.textAlign = 'center';
           ectx.fillText(m.label, m.gx, my - 15);
 
-          ectx.fillStyle = '#080c2a'; ectx.strokeStyle = r.color; ectx.lineWidth = 1.5;
+          ectx.fillStyle = '#1e240e'; ectx.strokeStyle = r.color; ectx.lineWidth = 1.5;
           ectx.beginPath(); ectx.arc(r.x, ry, 9, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
-          ectx.fillStyle = '#f5f7fa'; ectx.font = '600 10.5px Manrope, sans-serif';
+          ectx.fillStyle = '#f5faf8'; ectx.font = '600 10.5px Manrope, sans-serif';
           ectx.fillText(r.label, r.x, ry + 22);
 
           const midX = (m.gx + r.x) / 2, midY = (my + ry) / 2;
@@ -326,18 +326,18 @@
     let motTick = 0;
 
     const sources = [
-      { id: 'aportes', label: '37.9K APORTES', sub: 'Cabildos abiertos', y: 64, col: '#38bdf8', to: ['multi', 'mov', 'cuidado'], desc: '37.909 aportes ciudadanos y propuestas comunitarias que sustentan la legitimidad democrática del POT.' },
+      { id: 'aportes', label: '37.9K APORTES', sub: 'Cabildos abiertos', y: 64, col: '#c1f040', to: ['multi', 'mov', 'cuidado'], desc: '37.909 aportes ciudadanos y propuestas comunitarias que sustentan la legitimidad democrática del POT.' },
       { id: 'pomca', label: 'POMCA CUENCA', sub: 'Determinante 1:25k', y: 118, col: '#2dd4bf', to: ['multi'], desc: 'Estructura ecológica regional y determinantes hídricas de cuenca incorporadas al modelo.' },
       { id: 'resil', label: 'RESILIENCIA', sub: 'Reto ambiental', y: 172, col: '#34d399', to: ['multi', 'mov'], desc: 'Adaptación climática, reverdecimiento urbano y protección de rondas hídricas.' },
-      { id: 'habitat', label: 'HÁBITAT', sub: 'Suelo sostenible', y: 226, col: '#60a5fa', to: ['multi', 'cuidado'], desc: 'Vivienda digna, densificación equilibrada y mejoramiento integral de barrios.' },
-      { id: 'genero', label: 'EQUIDAD GÉNERO', sub: 'Política cuidado', y: 280, col: '#60a5fa', to: ['cuidado'], desc: 'Reducción de la sobrecarga de trabajo de cuidado no remunerado mediante proximidad.' },
+      { id: 'habitat', label: 'HÁBITAT', sub: 'Suelo sostenible', y: 226, col: '#cef367', to: ['multi', 'cuidado'], desc: 'Vivienda digna, densificación equilibrada y mejoramiento integral de barrios.' },
+      { id: 'genero', label: 'EQUIDAD GÉNERO', sub: 'Política cuidado', y: 280, col: '#cef367', to: ['cuidado'], desc: 'Reducción de la sobrecarga de trabajo de cuidado no remunerado mediante proximidad.' },
       { id: 'econ', label: 'REACTIVACIÓN', sub: 'Reto económico', y: 334, col: '#f59e0b', to: ['mov', 'multi'], desc: 'Productividad regional conectada mediante corredores férreos y logísticos.' },
       { id: 'gob', label: 'GOBERNANZA', sub: 'Región + UPL', y: 388, col: '#ff5a36', to: ['multi', 'cuidado'], desc: 'Articulación institucional entre región metropolitana, distrito y 33 Unidades de Planeamiento Local.' }
     ];
 
     const outputs = [
       { id: 'multi', label: 'INTEGRACIÓN MULTIESCALAR', kpi: '3 ESCALAS', sub: 'Regional → Distrital → 33 UPL', x: 1030, y: 108, col: '#2dd4bf', desc: 'Coherencia territorial entre estructura ecológica regional, escala distrital y unidades locales (UPL).' },
-      { id: 'mov', label: 'MOVILIDAD DESCARBONIZADA', kpi: '5 METRO', sub: '2 Trenes · Cables · Peatonal', x: 1030, y: 235, col: '#38bdf8', desc: 'Red activa y férrea: 5 líneas de metro, 2 trenes regionales, cables aéreos y corredores peatonales.' },
+      { id: 'mov', label: 'MOVILIDAD DESCARBONIZADA', kpi: '5 METRO', sub: '2 Trenes · Cables · Peatonal', x: 1030, y: 235, col: '#c1f040', desc: 'Red activa y férrea: 5 líneas de metro, 2 trenes regionales, cables aéreos y corredores peatonales.' },
       { id: 'cuidado', label: 'SISTEMA DEL CUIDADO', kpi: 'EQUIDAD', sub: 'Manzanas · Servicios Sociales', x: 1030, y: 362, col: '#ff5a36', desc: 'Territorialización de equipamientos sociales accesibles para reducir brechas de cuidado y exclusión.' }
     ];
 
@@ -362,7 +362,7 @@
       for (let k = 0; k < count; k++) {
         coreDots.push({
           ring, rad, angle: (k / count) * Math.PI * 2,
-          col: ring === 1 ? '#ff5a36' : ring === 2 ? '#f59e0b' : ring === 3 ? '#2dd4bf' : '#38bdf8'
+          col: ring === 1 ? '#ff5a36' : ring === 2 ? '#f59e0b' : ring === 3 ? '#2dd4bf' : '#c1f040'
         });
       }
     }
@@ -422,7 +422,7 @@
         mctx.beginPath(); mctx.arc(SRC_X, s.y, 4, 0, Math.PI * 2); mctx.fill();
 
         mctx.textAlign = 'right';
-        mctx.fillStyle = '#f5f7fa';
+        mctx.fillStyle = '#f5faf8';
         mctx.font = '700 10.5px "JetBrains Mono", monospace';
         mctx.fillText(s.label, SRC_X - 14, s.y - 2);
         mctx.fillStyle = 'rgba(255,255,255,0.45)';
@@ -463,7 +463,7 @@
 
         // Output Node Emblem
         mctx.globalAlpha = active ? 1 : 0.3;
-        mctx.fillStyle = '#080c2a';
+        mctx.fillStyle = '#1e240e';
         mctx.strokeStyle = o.col;
         mctx.lineWidth = 2;
         mctx.beginPath(); mctx.arc(o.x - 24, o.y, 13, 0, Math.PI * 2); mctx.fill(); mctx.stroke();
@@ -518,7 +518,7 @@
       mctx.beginPath(); mctx.arc(0, 0, 88, motTick, motTick + Math.PI * 1.15);
       mctx.strokeStyle = '#2dd4bf'; mctx.lineWidth = 2; mctx.stroke();
       mctx.beginPath(); mctx.arc(0, 0, 96, -motTick * 0.7, -motTick * 0.7 + Math.PI * 0.85);
-      mctx.strokeStyle = '#38bdf8'; mctx.lineWidth = 1.4; mctx.stroke();
+      mctx.strokeStyle = '#c1f040'; mctx.lineWidth = 1.4; mctx.stroke();
 
       // Rotating dot mandala
       coreDots.forEach((d) => {
@@ -638,11 +638,11 @@
   // Stakeholder SVG
   const stakeholders = [
     { name: 'CAR (Ambiental)', x: 82, y: 84, color: '#2dd4bf', role: 'Alto Poder · Alto Interés', detail: 'Formula POMCA (1:25.000). Palanca: cofinanciación técnica para estudios 1:2.000.' },
-    { name: 'Alcaldía / POT', x: 86, y: 69, color: '#38bdf8', role: 'Alto Poder · Articulador', detail: 'Adopta el POT y licencia. Palanca: presupuesto prioritario para SUDS y estudios detallados.' },
+    { name: 'Alcaldía / POT', x: 86, y: 69, color: '#c1f040', role: 'Alto Poder · Articulador', detail: 'Adopta el POT y licencia. Palanca: presupuesto prioritario para SUDS y estudios detallados.' },
     { name: 'Constructores', x: 74, y: 54, color: '#f59e0b', role: 'Alto Poder · Interés Medio', detail: 'Impulsan oferta formal. Palanca: cargas urbanísticas vinculadas a drenaje sostenible.' },
     { name: 'Comunidades', x: 24, y: 88, color: '#ff5a36', role: 'Bajo Poder · Máximo Interés', detail: 'Sufren inundaciones y exclusión. Palanca: cabildos abiertos y reasentamiento concertado.' },
-    { name: 'Consejo de Cuenca', x: 42, y: 74, color: '#60a5fa', role: 'Poder Moderado · Alto Interés', detail: 'Vigilancia socioambiental. Palanca: mediación participativa (Voinov & Bousquet).' },
-    { name: 'Academia', x: 35, y: 40, color: '#94a3b8', role: 'Soporte Técnico', detail: 'Aporta modelación hidráulica, CLD y simulaciones ABM independientes.' }
+    { name: 'Consejo de Cuenca', x: 42, y: 74, color: '#cef367', role: 'Poder Moderado · Alto Interés', detail: 'Vigilancia socioambiental. Palanca: mediación participativa (Voinov & Bousquet).' },
+    { name: 'Academia', x: 35, y: 40, color: '#94b8a6', role: 'Soporte Técnico', detail: 'Aporta modelación hidráulica, CLD y simulaciones ABM independientes.' }
   ];
 
   const stSvg = document.getElementById('stakeholder-svg');
@@ -660,7 +660,7 @@
         <g class="st-node" data-idx="${idx}" style="cursor:pointer;">
           <circle cx="${cx}" cy="${cy}" r="11" fill="${s.color}" fill-opacity="0.16" stroke="${s.color}" stroke-width="1.2"/>
           <circle cx="${cx}" cy="${cy}" r="3.5" fill="${s.color}"/>
-          <text x="${cx}" y="${cy - 15}" text-anchor="middle" fill="#f5f7fa" font-size="10.5" font-weight="600">${s.name}</text>
+          <text x="${cx}" y="${cy - 15}" text-anchor="middle" fill="#f5faf8" font-size="10.5" font-weight="600">${s.name}</text>
         </g>`;
     }).join('')}
   `;

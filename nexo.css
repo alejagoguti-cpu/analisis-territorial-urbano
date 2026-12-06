@@ -5,27 +5,27 @@
    ========================================================================== */
 
 :root {
-  --bg: #080c14;
-  --glass: rgba(13, 19, 32, 0.62);
-  --glass-strong: rgba(12, 18, 30, 0.76);
+  --bg: #111408;
+  --glass: rgba(27, 32, 13, 0.62);
+  --glass-strong: rgba(25, 30, 12, 0.76);
   --glass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.52);
 
-  --text: #f3f6fc;
-  --text-2: rgba(232, 239, 252, 0.78);
-  --muted: rgba(190, 204, 228, 0.56);
+  --text: #fafcf3;
+  --text-2: rgba(247, 252, 232, 0.78);
+  --muted: rgba(218, 228, 190, 0.56);
   --line: rgba(255, 255, 255, 0.10);
   --line-2: rgba(255, 255, 255, 0.20);
 
-  --sky: #74b9ff;
-  --sky-2: #4da3ff;
+  --sky: #d5f57e;
+  --sky-2: #c9f25a;
   --teal: #38d9a9;
   --amber: #f59e0b;
   --coral: #ff6b5a;
 
   color-scheme: dark;
-  scrollbar-color: rgba(116, 185, 255, 0.35) transparent;
+  scrollbar-color: rgba(213, 245, 126, 0.35) transparent;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -50,23 +50,23 @@ html, body {
   width: 100vw;
   height: 100vh;
   z-index: 1;
-  background: #090d16;
+  background: #131609;
 }
-.leaflet-container { background: #090d16; font-family: inherit; }
+.leaflet-container { background: #131609; font-family: inherit; }
 body.bm-dark .leaflet-tile-pane {
   filter: invert(100%) hue-rotate(190deg) brightness(82%) contrast(94%) saturate(55%);
 }
 .leaflet-control-attribution {
-  background: rgba(10, 14, 24, 0.65) !important;
-  color: rgba(220, 230, 248, 0.55) !important;
+  background: rgba(20, 24, 10, 0.65) !important;
+  color: rgba(241, 248, 220, 0.55) !important;
   font-size: 9.5px !important;
   backdrop-filter: blur(8px);
 }
 .leaflet-control-attribution a { color: var(--sky) !important; }
 .leaflet-tooltip.nx-tip {
-  background: rgba(12, 18, 30, 0.88);
+  background: rgba(25, 30, 12, 0.88);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(116, 185, 255, 0.45);
+  border: 1px solid rgba(213, 245, 126, 0.45);
   color: #fff;
   border-radius: 8px;
   padding: 5px 10px;
@@ -121,8 +121,8 @@ body.bm-dark .leaflet-tile-pane {
 }
 .nx-top-nav button:hover, .nx-top-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
 .nx-top-nav button.active {
-  background: var(--sky); color: #07101e; font-weight: 700;
-  box-shadow: 0 6px 20px rgba(116, 185, 255, 0.45);
+  background: var(--sky); color: #161b0a; font-weight: 700;
+  box-shadow: 0 6px 20px rgba(213, 245, 126, 0.45);
 }
 @media (max-width: 960px) { .nx-top-nav { display: none; } }
 
@@ -133,11 +133,11 @@ body.bm-dark .leaflet-tile-pane {
   color: var(--text-2); display: grid; place-items: center; cursor: pointer;
   text-decoration: none; transition: all 0.18s;
 }
-.nx-ic-btn:hover { border-color: var(--sky); color: #fff; background: rgba(116, 185, 255, 0.18); }
+.nx-ic-btn:hover { border-color: var(--sky); color: #fff; background: rgba(213, 245, 126, 0.18); }
 .nx-avatar {
   width: 34px; height: 34px; border-radius: 50%;
-  background: linear-gradient(135deg, rgba(116, 185, 255, 0.35), rgba(56, 217, 169, 0.25));
-  border: 1px solid rgba(116, 185, 255, 0.45); color: #fff;
+  background: linear-gradient(135deg, rgba(213, 245, 126, 0.35), rgba(56, 217, 169, 0.25));
+  border: 1px solid rgba(213, 245, 126, 0.45); color: #fff;
   font-size: 11px; font-weight: 700; display: grid; place-items: center;
 }
 
@@ -164,8 +164,8 @@ body.bm-dark .leaflet-tile-pane {
 .nx-rbtn svg { width: 18px; height: 18px; }
 .nx-rbtn:hover { color: #fff; background: rgba(255, 255, 255, 0.09); }
 .nx-rbtn.active {
-  color: #07101e; background: var(--sky); border-color: var(--sky);
-  box-shadow: 0 6px 18px rgba(116, 185, 255, 0.45);
+  color: #161b0a; background: var(--sky); border-color: var(--sky);
+  box-shadow: 0 6px 18px rgba(213, 245, 126, 0.45);
 }
 
 /* ── Panel Flotante de Capas con Checkboxes (Izquierda) ── */
@@ -206,7 +206,7 @@ body.bm-dark .leaflet-tile-pane {
   color: var(--text-2); font-family: 'JetBrains Mono', monospace; font-size: 10px;
   padding: 6px 8px; border-radius: 8px; cursor: pointer; transition: all 0.16s;
 }
-.nx-bm-btn.on { background: rgba(116, 185, 255, 0.22); border-color: var(--sky); color: #fff; font-weight: 700; }
+.nx-bm-btn.on { background: rgba(213, 245, 126, 0.22); border-color: var(--sky); color: #fff; font-weight: 700; }
 
 /* ── Barra Inferior Flotante de Píldoras + Zoom ── */
 .nx-bottom-dock {
@@ -232,8 +232,8 @@ body.bm-dark .leaflet-tile-pane {
 }
 .nx-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--lc, var(--sky)); }
 .nx-pill:hover { border-color: var(--sky); color: #fff; }
-.nx-pill.on { background: var(--sky); border-color: var(--sky); color: #07101e; }
-.nx-pill.on i { background: #07101e; }
+.nx-pill.on { background: var(--sky); border-color: var(--sky); color: #161b0a; }
+.nx-pill.on i { background: #161b0a; }
 
 .nx-zsep { width: 1px; height: 18px; background: var(--line-2); flex: none; }
 .nx-zbtn {
@@ -241,7 +241,7 @@ body.bm-dark .leaflet-tile-pane {
   background: rgba(255, 255, 255, 0.06); color: #fff; font-size: 14px;
   cursor: pointer; display: grid; place-items: center; flex: none;
 }
-.nx-zbtn:hover { background: var(--sky); color: #07101e; border-color: var(--sky); }
+.nx-zbtn:hover { background: var(--sky); color: #161b0a; border-color: var(--sky); }
 
 /* ── Tarjeta Inspectora Derecha Glassmorphism (392px) ── */
 .nx-inspector {
@@ -263,13 +263,13 @@ body.insp-closed .nx-bottom-dock { max-width: calc(100vw - 100px); }
 
 .nx-insp-banner {
   padding: 18px 20px;
-  background: radial-gradient(120% 100% at 95% 0%, rgba(116, 185, 255, 0.24), transparent 62%);
+  background: radial-gradient(120% 100% at 95% 0%, rgba(213, 245, 126, 0.24), transparent 62%);
   border-bottom: 1px solid var(--line);
   display: flex; align-items: flex-start; gap: 14px;
 }
 .nx-insp-ic {
   width: 44px; height: 44px; border-radius: 12px;
-  background: rgba(116, 185, 255, 0.16); border: 1px solid rgba(116, 185, 255, 0.35);
+  background: rgba(213, 245, 126, 0.16); border: 1px solid rgba(213, 245, 126, 0.35);
   color: var(--sky); display: grid; place-items: center; flex: none;
 }
 .nx-insp-banner h2 { margin: 0 0 3px; font-size: 19px; font-weight: 700; color: #fff; }
@@ -301,7 +301,7 @@ body.insp-closed .nx-bottom-dock { max-width: calc(100vw - 100px); }
 }
 .nx-prio-ic {
   width: 34px; height: 34px; border-radius: 50%;
-  background: rgba(116, 185, 255, 0.16); color: var(--sky);
+  background: rgba(213, 245, 126, 0.16); color: var(--sky);
   display: grid; place-items: center; flex: none;
 }
 .nx-prio-box small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; color: #fff; margin-bottom: 2px; }
@@ -329,7 +329,7 @@ body.insp-closed .nx-bottom-dock { max-width: calc(100vw - 100px); }
   background: rgba(255, 255, 255, 0.04); cursor: pointer; transition: all 0.16s;
 }
 .nx-item:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--line-2); }
-.nx-item.on { background: rgba(116, 185, 255, 0.22); border-color: var(--sky); }
+.nx-item.on { background: rgba(213, 245, 126, 0.22); border-color: var(--sky); }
 .nx-item-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .nx-item-ic { color: var(--sky); flex: none; display: grid; place-items: center; }
 .nx-item strong { display: block; font-size: 12.5px; color: #fff; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

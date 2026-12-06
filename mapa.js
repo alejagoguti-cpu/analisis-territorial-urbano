@@ -41,15 +41,15 @@
       u.cx = x; u.cy = y; u.area = ringArea(r);
     });
     // metro: colores por línea
-    const MC = ['#ffb547', '#ff6b5a', '#3d8bff', '#5fe0b0', '#ffe066', '#7fe7ff', '#ff9e6b'];
+    const MC = ['#ffb547', '#ff6b5a', '#c4f04c', '#5fe0b0', '#ffe066', '#d8f589', '#ff9e6b'];
     C.metro.forEach((m, i) => { m.col = /Línea metro 1/.test(m.n) ? '#ffb547' : MC[(i + 1) % MC.length]; m.len = m.g.reduce((a, l) => a + lineLen(l), 0); });
   }
 
   const STYLE = {
     rural: 'rgba(60, 110, 90, 0.22)', urbano: 'rgba(212, 242, 92, 0.05)', urbanoEdge: 'rgba(212, 242, 92, 0.45)', expansion: 'rgba(255, 181, 71, 0.16)',
-    eep: 'rgba(63, 191, 138, 0.30)', eepEdge: 'rgba(95, 224, 176, 0.55)', humedal: 'rgba(95, 212, 230, 0.55)',
-    rio: '#5fb3ff', inund: ['', 'rgba(255, 210, 90, 0.45)', 'rgba(255, 150, 70, 0.55)', 'rgba(255, 90, 80, 0.62)'],
-    upl: 'rgba(220, 240, 200, 0.32)', tm: 'rgba(230, 236, 255, 0.55)', ferrea: '#e6ecff', cable: '#ff8f7a', cuidado: '#ff8f7a',
+    eep: 'rgba(63, 191, 138, 0.30)', eepEdge: 'rgba(95, 224, 176, 0.55)', humedal: 'rgba(95, 212, 176, 0.55)',
+    rio: '#5fd4b0', inund: ['', 'rgba(255, 210, 90, 0.45)', 'rgba(255, 150, 70, 0.55)', 'rgba(255, 90, 80, 0.62)'],
+    upl: 'rgba(220, 240, 200, 0.32)', tm: 'rgba(247, 253, 232, 0.55)', ferrea: '#f7fde8', cable: '#ff8f7a', cuidado: '#ff8f7a',
   };
 
   class Mapa {
@@ -141,7 +141,7 @@
       // suelo
       if (A('suelo') > 0.01) {
         c.globalAlpha = A('suelo');
-        for (const s of d.suelo) { const sl = this.isSel('suelo', s); c.globalAlpha = A('suelo') * (sl === false ? 0.3 : 1); this.path(s.g, true); c.fillStyle = sl ? (s.k === 1 ? 'rgba(120,150,255,.32)' : s.k === 2 ? 'rgba(255,181,71,.5)' : 'rgba(60,140,110,.45)') : (s.k === 1 ? STYLE.urbano : s.k === 2 ? STYLE.expansion : STYLE.rural); c.fill('evenodd'); if (s.k === 1 || sl) { c.strokeStyle = sl ? '#fff' : STYLE.urbanoEdge; c.lineWidth = sl ? 1.6 : 1; c.stroke(); } }
+        for (const s of d.suelo) { const sl = this.isSel('suelo', s); c.globalAlpha = A('suelo') * (sl === false ? 0.3 : 1); this.path(s.g, true); c.fillStyle = sl ? (s.k === 1 ? 'rgba(214, 245, 130,.32)' : s.k === 2 ? 'rgba(255,181,71,.5)' : 'rgba(60,140,110,.45)') : (s.k === 1 ? STYLE.urbano : s.k === 2 ? STYLE.expansion : STYLE.rural); c.fill('evenodd'); if (s.k === 1 || sl) { c.strokeStyle = sl ? '#fff' : STYLE.urbanoEdge; c.lineWidth = sl ? 1.6 : 1; c.stroke(); } }
       }
       // EEP
       if (A('eep') > 0.01) {
@@ -163,16 +163,16 @@
       if (A('upl') > 0.01) {
         c.globalAlpha = A('upl');
         c.strokeStyle = STYLE.upl; c.lineWidth = 1;
-        for (const u of d.upl) { const sl = this.isSel('upl', u); this.path(u.g, true); if (sl || (this.hover && this.hover.t && this.hover.t.endsWith(u.n))) { c.fillStyle = sl ? 'rgba(110,150,255,.32)' : 'rgba(110,150,255,.16)'; c.fill(); } c.strokeStyle = sl ? '#fff' : STYLE.upl; c.lineWidth = sl ? 2 : 1; c.stroke(); }
+        for (const u of d.upl) { const sl = this.isSel('upl', u); this.path(u.g, true); if (sl || (this.hover && this.hover.t && this.hover.t.endsWith(u.n))) { c.fillStyle = sl ? 'rgba(211, 244, 121,.32)' : 'rgba(211, 244, 121,.16)'; c.fill(); } c.strokeStyle = sl ? '#fff' : STYLE.upl; c.lineWidth = sl ? 2 : 1; c.stroke(); }
         if (this.labels && px > 0.018) {
           c.font = '600 11px "Plus Jakarta Sans", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-          for (const u of d.upl) { if (u.area * px * px < 2600) continue; const [x, y] = this.toPx(u.cx, u.cy); c.fillStyle = 'rgba(220,228,255,.62)'; c.fillText(u.n, x, y); }
+          for (const u of d.upl) { if (u.area * px * px < 2600) continue; const [x, y] = this.toPx(u.cx, u.cy); c.fillStyle = 'rgba(244, 252, 223,.62)'; c.fillText(u.n, x, y); }
         }
       }
       // ríos
       if (A('rios') > 0.01) {
         c.globalAlpha = A('rios'); c.lineCap = 'round'; c.lineJoin = 'round';
-        for (const r of d.rios) { const sl = this.isSel('rios', r); const main = /Bogotá|Tunjuel|Fucha|Salitre|Juan Amarillo|Torca/.test(r.n); c.globalAlpha = A('rios') * (sl === false ? 0.3 : 1); this.path(r.g, false); c.strokeStyle = sl ? 'rgba(140,200,255,.45)' : 'rgba(95,179,255,.25)'; c.lineWidth = sl ? 12 : main ? 6 : 3; c.stroke(); c.strokeStyle = sl ? '#cfe6ff' : STYLE.rio; c.lineWidth = sl ? 3.2 : main ? 2 : 1; c.stroke(); }
+        for (const r of d.rios) { const sl = this.isSel('rios', r); const main = /Bogotá|Tunjuel|Fucha|Salitre|Juan Amarillo|Torca/.test(r.n); c.globalAlpha = A('rios') * (sl === false ? 0.3 : 1); this.path(r.g, false); c.strokeStyle = sl ? 'rgba(140, 230, 200,.45)' : 'rgba(95, 212, 176,.25)'; c.lineWidth = sl ? 12 : main ? 6 : 3; c.stroke(); c.strokeStyle = sl ? '#d6fff0' : STYLE.rio; c.lineWidth = sl ? 3.2 : main ? 2 : 1; c.stroke(); }
         c.globalAlpha = A('rios');
       }
       // TransMilenio troncales
@@ -230,11 +230,11 @@
         const { px: hx, py: hy, t: tt, s } = this.hover;
         c.font = '700 12.5px "Plus Jakarta Sans", sans-serif'; const w1 = c.measureText(tt).width; c.font = '500 11.5px "Plus Jakarta Sans", sans-serif'; const w2 = c.measureText(s).width;
         const w = Math.max(w1, w2) + 22, h = 44; let bx = hx + 14, by = hy - h - 10; if (bx + w > this.W - 8) bx = hx - w - 14; if (by < 8) by = hy + 14;
-        c.fillStyle = 'rgba(8, 12, 44, .92)'; c.strokeStyle = 'rgba(150, 175, 255, .35)'; c.lineWidth = 1;
+        c.fillStyle = 'rgba(31, 38, 14, .92)'; c.strokeStyle = 'rgba(223, 247, 158, .35)'; c.lineWidth = 1;
         c.beginPath(); c.roundRect ? c.roundRect(bx, by, w, h, 10) : c.rect(bx, by, w, h); c.fill(); c.stroke();
         c.textAlign = 'left'; c.textBaseline = 'alphabetic';
         c.fillStyle = '#fff'; c.font = '700 12.5px "Plus Jakarta Sans", sans-serif'; c.fillText(tt, bx + 11, by + 18);
-        c.fillStyle = 'rgba(200,210,255,.75)'; c.font = '500 11.5px "Plus Jakarta Sans", sans-serif'; c.fillText(s, bx + 11, by + 34);
+        c.fillStyle = 'rgba(238, 251, 204,.75)'; c.font = '500 11.5px "Plus Jakarta Sans", sans-serif'; c.fillText(s, bx + 11, by + 34);
       }
     }
     drawHud(px) {
@@ -243,19 +243,19 @@
       const target = 110 / px; const pow = Math.pow(10, Math.floor(Math.log10(target)));
       const step = [1, 2, 5, 10].map((m) => m * pow).find((v) => v >= target * 0.6) || pow * 10;
       const bw = step * px; const x0 = 18, y0 = this.H - 22;
-      c.fillStyle = 'rgba(220,228,255,.85)'; c.fillRect(x0, y0, bw / 2, 3); c.fillStyle = 'rgba(220,228,255,.3)'; c.fillRect(x0 + bw / 2, y0, bw / 2, 3);
-      c.strokeStyle = 'rgba(220,228,255,.6)'; c.lineWidth = 1; c.strokeRect(x0, y0, bw, 3);
-      c.font = '600 10.5px "Plus Jakarta Sans", sans-serif'; c.textAlign = 'left'; c.fillStyle = 'rgba(220,228,255,.8)';
+      c.fillStyle = 'rgba(244, 252, 223,.85)'; c.fillRect(x0, y0, bw / 2, 3); c.fillStyle = 'rgba(244, 252, 223,.3)'; c.fillRect(x0 + bw / 2, y0, bw / 2, 3);
+      c.strokeStyle = 'rgba(244, 252, 223,.6)'; c.lineWidth = 1; c.strokeRect(x0, y0, bw, 3);
+      c.font = '600 10.5px "Plus Jakarta Sans", sans-serif'; c.textAlign = 'left'; c.fillStyle = 'rgba(244, 252, 223,.8)';
       c.fillText('0', x0 - 2, y0 - 6); c.textAlign = 'right'; c.fillText(step >= 1000 ? `${step / 1000} km` : `${step} m`, x0 + bw + 4, y0 - 6);
       // escala numérica aproximada (96 dpi)
       const ratio = Math.round(1 / (px * 0.0254 / 96) / 500) * 500;
-      c.textAlign = 'left'; c.fillStyle = 'rgba(200,210,255,.55)'; c.fillText(`≈ 1:${ratio.toLocaleString('es-CO')} en pantalla`, x0 + bw + 14, y0 + 3);
+      c.textAlign = 'left'; c.fillStyle = 'rgba(238, 251, 204,.55)'; c.fillText(`≈ 1:${ratio.toLocaleString('es-CO')} en pantalla`, x0 + bw + 14, y0 + 3);
       // norte
       const nx = this.W - 26, ny = 30;
-      c.fillStyle = 'rgba(220,228,255,.85)'; c.beginPath(); c.moveTo(nx, ny - 13); c.lineTo(nx + 6, ny + 6); c.lineTo(nx, ny + 2); c.lineTo(nx - 6, ny + 6); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(244, 252, 223,.85)'; c.beginPath(); c.moveTo(nx, ny - 13); c.lineTo(nx + 6, ny + 6); c.lineTo(nx, ny + 2); c.lineTo(nx - 6, ny + 6); c.closePath(); c.fill();
       c.textAlign = 'center'; c.font = '700 10px "Plus Jakarta Sans", sans-serif'; c.fillText('N', nx, ny + 19);
       // fuente
-      c.textAlign = 'right'; c.font = '500 9.5px "Plus Jakarta Sans", sans-serif'; c.fillStyle = 'rgba(200,210,255,.42)';
+      c.textAlign = 'right'; c.font = '500 9.5px "Plus Jakarta Sans", sans-serif'; c.fillStyle = 'rgba(238, 251, 204,.42)';
       c.fillText('POT Bogotá · Decreto 555 de 2021 · TransMilenio · © OpenStreetMap', this.W - 12, this.H - 10);
     }
   }

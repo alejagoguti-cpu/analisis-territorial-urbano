@@ -62,12 +62,12 @@
     const hum = C.humedal.map((h) => ({ h, c: cen(h.g), a: h.g.reduce((s, r) => s + ringArea(r), 0) })).sort((a, b) => dist(a.c, at(0.8)) - dist(b.c, at(0.8)))[0];
 
     N = {
-      crec: { p: expNear.c, t: 'Crecimiento urbano', v: `Suelo de expansión cercano: ${fmt(expNear.a / 1e4)} ha`, col: '#3987e5' },
+      crec: { p: expNear.c, t: 'Crecimiento urbano', v: `Suelo de expansión cercano: ${fmt(expNear.a / 1e4)} ha`, col: '#b7e539' },
       imp: { p: [uplMid.cx, uplMid.cy], t: 'Área impermeable', v: `${uplMid.c.replace('UPL', 'UPL ')} ${uplMid.n}: ${fmt(uplMid.area / 1e4)} ha urbanas`, col: '#c98500' },
       esc: { p: at(0.42), t: 'Caudal pico de escorrentía', v: `Río Tunjuelito: ${fmt(L / 1000, 1)} km de cauce en el encuadre`, col: '#d95926' },
       cap: { p: at(0.62), t: 'Superación de capacidad del cauce', v: `Amenaza a ≤ 600 m del Tunjuelito: ${fmt(amzNear(C.rios.filter((r) => /Tunjuel/.test(r.n)).flatMap((r) => r.g)))} ha`, col: '#d95926' },
       inu: { p: big.c, t: 'Inundaciones locales', v: `Mancha de amenaza cat. 3: ${fmt(big.a / 1e4, 1)} ha (POT)`, col: '#e66767' },
-      inv: { p: at(0.8), t: 'Inversión en canalización rígida', v: 'Rectifica y reviste el cauce', col: '#5aa9ff', alt: { p: hum.c, t: 'Infraestructura verde (SUDS)', v: `${hum.h.n}: ${fmt(hum.a / 1e4, 1)} ha`, col: '#199e70' } },
+      inv: { p: at(0.8), t: 'Inversión en canalización rígida', v: 'Rectifica y reviste el cauce', col: '#cdf366', alt: { p: hum.c, t: 'Infraestructura verde (SUDS)', v: `${hum.h.n}: ${fmt(hum.a / 1e4, 1)} ha`, col: '#199e70' } },
       vel: { p: at(0.93), t: 'Velocidad de tránsito del flujo', v: `Entrega al río Bogotá`, col: '#c98500' },
       aba: { p: aguasAbajo, t: 'Inundaciones aguas abajo', v: `Amenaza a ≤ 600 m del río Bogotá: ${fmt(amzNear(C.rios.find((r) => r.n === 'Río Bogotá').g))} ha`, col: '#e66767' },
     };
@@ -121,13 +121,13 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.globalAlpha = 0.8; ctx.drawImage(base, 0, 0, W, H); ctx.globalAlpha = 1;
-    ctx.fillStyle = 'rgba(5,8,30,.35)'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(21, 25, 10,.35)'; ctx.fillRect(0, 0, W, H);
     const E = EDGES();
     // aristas
     E.forEach(([a, b, s]) => {
       const c = curve(a, b); const on = !sel || sel === a || sel === b;
       ctx.globalAlpha = on ? 1 : 0.25;
-      ctx.strokeStyle = s === '−' ? '#e66767' : 'rgba(170,200,255,.85)'; ctx.lineWidth = 1.8;
+      ctx.strokeStyle = s === '−' ? '#e66767' : 'rgba(229, 249, 176,.85)'; ctx.lineWidth = 1.8;
       ctx.setLineDash(s === '−' ? [6, 4] : []);
       ctx.beginPath(); ctx.moveTo(c.ax, c.ay); ctx.quadraticCurveTo(c.cx, c.cy, c.bx, c.by); ctx.stroke(); ctx.setLineDash([]);
       // flecha
@@ -135,14 +135,14 @@
       ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.moveTo(fx + Math.cos(ang) * 6, fy + Math.sin(ang) * 6); ctx.lineTo(fx + Math.cos(ang + 2.5) * 8, fy + Math.sin(ang + 2.5) * 8); ctx.lineTo(fx + Math.cos(ang - 2.5) * 8, fy + Math.sin(ang - 2.5) * 8); ctx.fill();
       // polaridad
       const [qx, qy] = qpt(c, 0.5);
-      ctx.fillStyle = '#0b1035'; ctx.beginPath(); ctx.arc(qx, qy, 9, 0, 7); ctx.fill(); ctx.strokeStyle = s === '−' ? '#e66767' : '#8fb4ff'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = '#272e12'; ctx.beginPath(); ctx.arc(qx, qy, 9, 0, 7); ctx.fill(); ctx.strokeStyle = s === '−' ? '#e66767' : '#ddf797'; ctx.lineWidth = 1.2; ctx.stroke();
       ctx.fillStyle = '#fff'; ctx.font = '700 12px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, qx, qy + 0.5);
       ctx.globalAlpha = 1;
     });
     // pulsos
     pulses.forEach((p) => {
       const c = curve(p.e[0], p.e[1]); const [x, y] = qpt(c, p.t);
-      ctx.fillStyle = p.e[2] === '−' ? '#ff9a8a' : '#cfe0ff'; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 14;
+      ctx.fillStyle = p.e[2] === '−' ? '#ff9a8a' : '#f1fbd3'; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 14;
       ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
     });
     // nodos: anillo en el lugar real; tarjetas en columnas laterales con línea guía
@@ -169,12 +169,12 @@
       ctx.globalAlpha = on ? 1 : 0.35;
       ctx.strokeStyle = n.col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.stroke();
       ctx.fillStyle = n.col; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 7); ctx.fill();
-      ctx.fillStyle = 'rgba(8,12,44,.92)'; ctx.strokeStyle = n.col; ctx.lineWidth = 1;
+      ctx.fillStyle = 'rgba(31, 38, 14,.92)'; ctx.strokeStyle = n.col; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(q.bx, q.by, BW, BH, 10) : ctx.rect(q.bx, q.by, BW, BH); ctx.fill(); ctx.stroke();
       ctx.fillStyle = n.col; ctx.fillRect(q.bx, q.by + 8, 3, BH - 16);
       ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = '#fff'; ctx.font = '700 12.5px "Plus Jakarta Sans", sans-serif'; ctx.fillText(n.t, q.bx + 14, q.by + 18);
-      ctx.fillStyle = 'rgba(205,215,255,.8)'; ctx.font = '500 11px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = 'rgba(240, 251, 209,.8)'; ctx.font = '500 11px "Plus Jakarta Sans", sans-serif';
       let v = n.v; while (ctx.measureText(v).width > BW - 24 && v.length > 8) v = v.slice(0, -2); if (v !== n.v) v = v.slice(0, -1) + '…';
       ctx.fillText(v, q.bx + 14, q.by + 33);
       n._box = [q.bx, q.by, BW, BH, x, y];

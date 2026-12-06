@@ -10,7 +10,7 @@
   if (!host1 || !window.MapaBogota) return;
   const $ = (id) => document.getElementById(id);
   const NS = 'http://www.w3.org/2000/svg';
-  const COL = { blue: '#3987e5', orange: '#d95926', aqua: '#199e70' };
+  const COL = { blue: '#b7e539', orange: '#d95926', aqua: '#199e70' };
   const fmt = (n, d = 0) => n.toLocaleString('es-CO', { maximumFractionDigits: d, minimumFractionDigits: d });
   // Coeficientes de escorrentía (Chow, Maidment y Mays 1988, Applied Hydrology, tabla 15.1.1, Tr = 100 años)
   const C_IMP = 0.95;   // asfalto / cubiertas
@@ -136,7 +136,7 @@
     el('polyline', { points: front.map((p) => `${X(p.x)},${Y(p.y)}`).join(' '), class: 'front', stroke: COL.aqua }, svg);
     const lp = front[Math.floor(front.length * 0.62)];
     const fl = el('text', { x: X(lp.x) - 8, y: Y(lp.y) - 10, 'text-anchor': 'end', class: 'dlab' }, svg); fl.textContent = 'Frontera de Pareto';
-    el('circle', { cx: X(m.hab), cy: Y(m.dQ), r: 7, fill: COL.blue, stroke: '#0b1035', 'stroke-width': 2 }, svg);
+    el('circle', { cx: X(m.hab), cy: Y(m.dQ), r: 7, fill: COL.blue, stroke: '#272e12', 'stroke-width': 2 }, svg);
     const cl = el('text', { x: X(m.hab) + 12, y: Y(m.dQ) + 4, class: 'dlab' }, svg); cl.textContent = 'Política actual';
     const t = tip(host1);
     svg.addEventListener('pointermove', (e) => {

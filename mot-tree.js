@@ -13,7 +13,7 @@
   const CAN = {
     ms: { name: 'Integración multiescalar', sub: 'Regional · Distrital · Local', col: '#5fe0b0', x: 215, anchorY: 385,
       desc: 'Conecta la estructura ecológica regional con el Distrito y las 33 Unidades de Planeamiento Local (UPL).' },
-    mv: { name: 'Red de movilidad descarbonizada', sub: 'Metro · trenes · cables · peatón', col: '#6ea8ff', x: CX, anchorY: 380,
+    mv: { name: 'Red de movilidad descarbonizada', sub: 'Metro · trenes · cables · peatón', col: '#d3f479', x: CX, anchorY: 380,
       desc: 'Red estructurante de 5 líneas de metro, 2 trenes regionales, cables aéreos y corredores peatonales.' },
     cu: { name: 'Sistema del cuidado', sub: 'Manzanas del cuidado', col: '#ff8f7a', x: 985, anchorY: 380,
       desc: 'Manzanas del cuidado: servicios sociales cercanos que reducen la carga de trabajo de cuidado no remunerado.' },
@@ -82,10 +82,10 @@
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'mot-svg' });
   const defs = el('defs', {}, svg);
   defs.innerHTML = `
-    <linearGradient id="mt-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a9a" stop-opacity=".55"/><stop offset="1" stop-color="#0b1140" stop-opacity=".85"/></linearGradient>
-    <linearGradient id="mt-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2470" stop-opacity=".9"/><stop offset="1" stop-color="#070a2a" stop-opacity=".9"/></linearGradient>
-    <radialGradient id="mt-root" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#3d6bff" stop-opacity=".45"/><stop offset="1" stop-color="#3d6bff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="mt-pill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3550d8"/><stop offset="1" stop-color="#1d2a8a"/></linearGradient>
+    <linearGradient id="mt-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c9a2a" stop-opacity=".55"/><stop offset="1" stop-color="#2d3615" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="mt-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#59701a" stop-opacity=".9"/><stop offset="1" stop-color="#1e240d" stop-opacity=".9"/></linearGradient>
+    <radialGradient id="mt-root" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#c4f04c" stop-opacity=".45"/><stop offset="1" stop-color="#c4f04c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mt-pill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#add835"/><stop offset="1" stop-color="#6d8a1d"/></linearGradient>
     <filter id="mt-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
 
   const gRoots = el('g', { class: 'mt-roots' }, svg);
@@ -100,7 +100,7 @@
 
   // ── RAÍCES: 37.909 aportes ──
   el('ellipse', { cx: CX, cy: H, rx: 360, ry: 150, fill: 'url(#mt-root)' }, gRoots);
-  const rootCols = ['#5fe0b0', '#6ea8ff', '#6cc4ff', '#ff8f7a', '#ffb547', '#7cc4ff'];
+  const rootCols = ['#5fe0b0', '#d3f479', '#d3f477', '#ff8f7a', '#ffb547', '#d7f586'];
   for (let i = 0; i < 26; i++) {
     const t = i / 25;
     const x0 = CX - 340 + t * 680 + Math.sin(i * 1.7) * 14;
@@ -118,13 +118,13 @@
   // voces ciudadanas (burbujas)
   [[CX - 290, H - 70], [CX - 190, H - 110], [CX - 80, H - 60], [CX + 70, H - 115], [CX + 180, H - 70], [CX + 280, H - 105]].forEach(([x, y], i) => {
     const g = el('g', { class: 'mt-bubble', style: `animation-delay:${i * 0.6}s` }, gRoots);
-    el('rect', { x: x - 16, y: y - 11, width: 32, height: 22, rx: 8, fill: 'rgba(120,150,255,.16)', stroke: 'rgba(170,195,255,.45)' }, g);
-    el('path', { d: `M${x - 6} ${y + 11} l-4 7 l9 -7`, fill: 'rgba(120,150,255,.16)', stroke: 'rgba(170,195,255,.45)' }, g);
-    for (let k = -1; k <= 1; k++) el('circle', { cx: x + k * 7, cy: y, r: 1.8, fill: '#cfdcff' }, g);
+    el('rect', { x: x - 16, y: y - 11, width: 32, height: 22, rx: 8, fill: 'rgba(214, 245, 130,.16)', stroke: 'rgba(229, 249, 176,.45)' }, g);
+    el('path', { d: `M${x - 6} ${y + 11} l-4 7 l9 -7`, fill: 'rgba(214, 245, 130,.16)', stroke: 'rgba(229, 249, 176,.45)' }, g);
+    for (let k = -1; k <= 1; k++) el('circle', { cx: x + k * 7, cy: y, r: 1.8, fill: '#f1fbd3' }, g);
   });
 
   // ── TRONCO ──
-  const trunkCols = ['#5fe0b0', '#5fe0b0', '#6ea8ff', '#6ea8ff', '#6cc4ff', '#6ea8ff', '#ff8f7a', '#ff8f7a'];
+  const trunkCols = ['#5fe0b0', '#5fe0b0', '#d3f479', '#d3f479', '#d3f477', '#d3f479', '#ff8f7a', '#ff8f7a'];
   const trunkTop = 420;
   trunkCols.forEach((col, i) => {
     const x = CX - 21 + i * 6;
@@ -165,7 +165,7 @@
     tag(g, [key]);
     const cp = el('clipPath', { id: 'mt-clip-' + key }, defs); el('circle', { cx, cy: LY, r: LR }, cp);
     el('circle', { cx, cy: LY, r: LR + 10, fill: c.col, opacity: .08, filter: 'url(#mt-glow)' }, g);
-    el('circle', { cx, cy: LY, r: LR, fill: '#070b26' }, g);
+    el('circle', { cx, cy: LY, r: LR, fill: '#1b210c' }, g);
     const img = el('image', { x: cx - LR, y: LY - LR, width: LR * 2, height: LR * 2, 'clip-path': `url(#mt-clip-${key})`, preserveAspectRatio: 'xMidYMid slice' }, g);
     el('circle', { cx, cy: LY, r: LR, fill: 'none', stroke: c.col, 'stroke-opacity': .6, 'stroke-width': 1.4, class: 'mt-plate' }, g);
     const lg = txt('', { x: cx, y: LY + LR + 22, 'text-anchor': 'middle', class: 'mt-in' }, g);
@@ -200,7 +200,7 @@
       n.g = g;
     });
     const pg = el('g', { class: 'mt-pill' }, gRows);
-    el('rect', { x: CX - 104, y: y - 30, width: 208, height: 60, rx: 30, fill: 'url(#mt-pill)', stroke: 'rgba(190,210,255,.55)', 'stroke-width': 1.2, filter: 'url(#mt-glow)' }, pg);
+    el('rect', { x: CX - 104, y: y - 30, width: 208, height: 60, rx: 30, fill: 'url(#mt-pill)', stroke: 'rgba(235, 250, 195,.55)', 'stroke-width': 1.2, filter: 'url(#mt-glow)' }, pg);
     txt(label, { x: CX, y: y - 3, 'text-anchor': 'middle', class: 'mt-pill-n' }, pg);
     txt(sub, { x: CX, y: y + 17, 'text-anchor': 'middle', class: 'mt-pill-s' }, pg);
   };
