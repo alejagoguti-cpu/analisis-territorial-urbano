@@ -89,6 +89,150 @@
       </div>
     </section>
 
+    <!-- 00.5 MAZO DE 6 CAPAS ISOMÉTRICAS -->
+    <section class="esc visible" id="capas" data-scene="hero" data-label="Capas del Sistema Urbano" style="min-height:auto; padding-top:54px; padding-bottom:64px;">
+      <div class="deck-header">
+        <p class="k">Arquitectura Multicapa del Territorio</p>
+        <h2>Seis capas acopladas en un <b>sistema vivo</b></h2>
+        <p>Todo análisis territorial riguroso apila las mismas seis capas sobre la cuenca y el municipio. Pasa el cursor sobre una carta para elevarla o haz clic para ir a su módulo.</p>
+      </div>
+
+      <div class="card-fan" id="layer-deck">
+        <!-- 1. CUENCA -->
+        <a href="#normativa" class="iso-card" data-card="0" style="--c:#38bdf8; --rot:-11deg; --ty:24px; --z:1;">
+          <div class="iso-card-top"><span>01</span><span>CUENCA</span></div>
+          <div class="iso-card-art">
+            <svg viewBox="0 0 160 130" fill="none" stroke="#38bdf8" stroke-width="1.2">
+              <path d="M18 76 L80 42 L142 76 L80 110 Z" fill="rgba(56,189,248,0.06)" stroke-opacity="0.45"/>
+              <path d="M28 70 Q58 58 80 68 T132 70" stroke-opacity="0.75"/>
+              <path d="M36 82 Q65 68 86 78 T126 82" stroke-opacity="0.6"/>
+              <path d="M44 92 Q72 80 94 89 T118 92" stroke-opacity="0.45"/>
+              <path d="M48 58 Q74 72 84 82 T112 96" stroke="#2dd4bf" stroke-width="2.2"/>
+            </svg>
+          </div>
+          <div class="iso-card-foot">CUENCA<span class="mirror">CUENCA</span></div>
+        </a>
+
+        <!-- 2. SUELO -->
+        <a href="#epistemologia" class="iso-card" data-card="1" style="--c:#2dd4bf; --rot:-6.5deg; --ty:8px; --z:2;">
+          <div class="iso-card-top"><span>02</span><span>SUELO</span></div>
+          <div class="iso-card-art">
+            <svg viewBox="0 0 160 130" fill="none" stroke="#2dd4bf" stroke-width="1.15">
+              <path d="M20 82 L80 48 L140 82 L80 114 Z" stroke-opacity="0.3"/>
+              <polygon points="56,74 76,63 96,74 76,85" fill="rgba(45,212,191,0.28)"/>
+              <polygon points="56,74 76,85 76,102 56,91" fill="rgba(45,212,191,0.14)"/>
+              <polygon points="76,85 96,74 96,91 76,102" fill="rgba(45,212,191,0.2)"/>
+              <polygon points="82,56 102,45 122,56 102,67" fill="rgba(45,212,191,0.34)"/>
+              <polygon points="82,56 102,67 102,88 82,77" fill="rgba(45,212,191,0.16)"/>
+              <polygon points="102,67 122,56 122,77 102,88" fill="rgba(45,212,191,0.24)"/>
+              <polygon points="36,64 54,54 72,64 54,74" fill="rgba(45,212,191,0.22)"/>
+              <polygon points="36,64 54,74 54,87 36,77" fill="rgba(45,212,191,0.12)"/>
+            </svg>
+          </div>
+          <div class="iso-card-foot">SUELO<span class="mirror">SUELO</span></div>
+        </a>
+
+        <!-- 3. MOVILIDAD -->
+        <a href="#matriz" class="iso-card" data-card="2" style="--c:#60a5fa; --rot:-2deg; --ty:-2px; --z:3;">
+          <div class="iso-card-top"><span>03</span><span>MOVILIDAD</span></div>
+          <div class="iso-card-art">
+            <svg viewBox="0 0 160 130" fill="none" stroke="#60a5fa" stroke-width="1.1">
+              <path d="M22 76 L80 44 L138 76 L80 108 Z" fill="rgba(96,165,250,0.06)" stroke-opacity="0.35"/>
+              <line x1="42" y1="65" x2="100" y2="97" stroke-opacity="0.35"/>
+              <line x1="60" y1="55" x2="118" y2="87" stroke-opacity="0.35"/>
+              <line x1="42" y1="87" x2="100" y2="55" stroke-opacity="0.35"/>
+              <line x1="60" y1="97" x2="118" y2="65" stroke-opacity="0.35"/>
+              <line x1="36" y1="76" x2="124" y2="76" stroke="#93c5fd" stroke-width="2"/>
+              <line x1="80" y1="50" x2="80" y2="102" stroke="#93c5fd" stroke-width="2"/>
+              <circle cx="80" cy="76" r="4.5" fill="#93c5fd"/>
+              <circle cx="54" cy="76" r="2.8" fill="#60a5fa"/>
+              <circle cx="106" cy="76" r="2.8" fill="#60a5fa"/>
+            </svg>
+          </div>
+          <div class="iso-card-foot">MOVILIDAD<span class="mirror">MOVILIDAD</span></div>
+        </a>
+
+        <!-- 4. RIESGO -->
+        <a href="#cld" class="iso-card" data-card="3" style="--c:#34d399; --rot:2.5deg; --ty:-2px; --z:4;">
+          <div class="iso-card-top"><span>04</span><span>RIESGO</span></div>
+          <div class="iso-card-art">
+            <svg viewBox="0 0 160 130" fill="none" stroke="#34d399" stroke-width="1.15">
+              <path d="M20 82 L80 48 L140 82 L80 114 Z" fill="rgba(52,211,153,0.08)" stroke-opacity="0.4"/>
+              <polygon points="50,70 74,57 98,70 74,83" fill="rgba(52,211,153,0.32)"/>
+              <polygon points="50,70 74,83 74,97 50,84" fill="rgba(52,211,153,0.16)"/>
+              <polygon points="74,83 98,70 98,84 74,97" fill="rgba(52,211,153,0.22)"/>
+              <path d="M34 90 Q62 76 80 86 T126 84" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <circle cx="80" cy="40" r="14" stroke-dasharray="3 3" stroke-opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="iso-card-foot">RIESGO<span class="mirror">RIESGO</span></div>
+        </a>
+
+        <!-- 5. GOBERNANZA -->
+        <a href="#fases" class="iso-card" data-card="4" style="--c:#a78bfa; --rot:7deg; --ty:8px; --z:5;">
+          <div class="iso-card-top"><span>05</span><span>GOBERNANZA</span></div>
+          <div class="iso-card-art">
+            <svg viewBox="0 0 160 130" fill="none" stroke="#a78bfa" stroke-width="1.2">
+              <path d="M22 82 L80 50 L138 82 L80 112 Z" fill="rgba(167,139,250,0.07)" stroke-opacity="0.4"/>
+              <line x1="56" y1="80" x2="56" y2="46" stroke-width="1.6"/>
+              <circle cx="56" cy="44" r="3.5" fill="#a78bfa"/>
+              <line x1="86" y1="90" x2="86" y2="38" stroke-width="1.6"/>
+              <circle cx="86" cy="36" r="4" fill="#c4b5fd"/>
+              <line x1="112" y1="74" x2="112" y2="50" stroke-width="1.6"/>
+              <circle cx="112" cy="48" r="3.5" fill="#a78bfa"/>
+              <path d="M56 44 Q71 30 86 36 T112 48" stroke-dasharray="3 3" stroke-opacity="0.75"/>
+            </svg>
+          </div>
+          <div class="iso-card-foot">GOBERNANZA<span class="mirror">GOBERNANZA</span></div>
+        </a>
+
+        <!-- 6. DECISIÓN (SIMULACIÓN) -->
+        <a href="#sim-complejo" class="iso-card" data-card="5" style="--c:#e0533f; --rot:11.5deg; --ty:24px; --z:6;">
+          <div class="iso-card-top"><span>06</span><span>DECISIÓN</span></div>
+          <div class="iso-card-art">
+            <svg viewBox="0 0 160 130" fill="none" stroke="#e0533f" stroke-width="1.2">
+              <path d="M22 80 L80 48 L138 80 L80 112 Z" fill="rgba(224,83,63,0.1)" stroke-opacity="0.5"/>
+              <polygon points="62,74 80,64 98,74 80,84" fill="rgba(224,83,63,0.34)"/>
+              <line x1="80" y1="74" x2="80" y2="38" stroke-width="1.6"/>
+              <circle cx="80" cy="35" r="4.5" stroke="#ff8a75" fill="rgba(224,83,63,0.35)"/>
+              <line x1="50" y1="84" x2="50" y2="58" stroke-width="1.4"/>
+              <circle cx="50" cy="55" r="3.5" stroke="#ff8a75"/>
+              <line x1="110" y1="84" x2="110" y2="58" stroke-width="1.4"/>
+              <circle cx="110" cy="55" r="3.5" stroke="#ff8a75"/>
+            </svg>
+          </div>
+          <div class="iso-card-foot">DECISIÓN<span class="mirror">DECISIÓN</span></div>
+        </a>
+      </div>
+
+      <div class="deck-legend" id="deck-legend">
+        <div class="deck-leg-item" data-card="0" style="--c:#38bdf8;">
+          <strong>CUENCA</strong>
+          <span>POMCA 1:25.000, rondas hídricas, recarga y estructura ecológica</span>
+        </div>
+        <div class="deck-leg-item" data-card="1" style="--c:#2dd4bf;">
+          <strong>SUELO</strong>
+          <span>POT / PBOT / EOT, densidad, expansión y usos del suelo</span>
+        </div>
+        <div class="deck-leg-item" data-card="2" style="--c:#60a5fa;">
+          <strong>MOVILIDAD</strong>
+          <span>Red multimodal, transporte activo, accesibilidad y matrices O-D</span>
+        </div>
+        <div class="deck-leg-item" data-card="3" style="--c:#34d399;">
+          <strong>RIESGO</strong>
+          <span>Estudios 1:2.000, impermeabilización, SUDS y mitigabilidad</span>
+        </div>
+        <div class="deck-leg-item" data-card="4" style="--c:#a78bfa;">
+          <strong>GOBERNANZA</strong>
+          <span>Actores, Consejos de Cuenca, participación y reglas locales</span>
+        </div>
+        <div class="deck-leg-item" data-card="5" style="--c:#e0533f;">
+          <strong>DECISIÓN</strong>
+          <span>CLD, Trade-off de Kroes, desacople de Ackoff y simulación ABM</span>
+        </div>
+      </div>
+    </section>
+
     <!-- 01 EPISTEMOLOGÍA -->
     <section class="esc" id="epistemologia" data-scene="epistemologia" data-label="01 · Epistemología Sociotécnica">
       <p class="k">01 · Fundamentos Epistemológicos</p>

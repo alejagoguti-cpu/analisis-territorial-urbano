@@ -296,6 +296,34 @@
   renderStage();
 
   // =========================================================================
+  // 2.5. FANNED ISOMETRIC LAYER DECK INTERACTION
+  // =========================================================================
+  const deckCards = document.querySelectorAll('#layer-deck .iso-card');
+  const deckLegs = document.querySelectorAll('#deck-legend .deck-leg-item');
+
+  function highlightDeck(idx) {
+    deckCards.forEach((c) => c.classList.toggle('lifted', c.dataset.card === idx));
+    deckLegs.forEach((l) => l.classList.toggle('active', l.dataset.card === idx));
+  }
+  function clearDeck() {
+    deckCards.forEach((c) => c.classList.remove('lifted'));
+    deckLegs.forEach((l) => l.classList.remove('active'));
+  }
+
+  deckCards.forEach((c) => {
+    c.addEventListener('mouseenter', () => highlightDeck(c.dataset.card));
+    c.addEventListener('mouseleave', clearDeck);
+  });
+  deckLegs.forEach((l) => {
+    l.addEventListener('mouseenter', () => highlightDeck(l.dataset.card));
+    l.addEventListener('mouseleave', clearDeck);
+    l.addEventListener('click', () => {
+      const targetCard = document.querySelector(`#layer-deck .iso-card[data-card="${l.dataset.card}"]`);
+      if (targetCard) targetCard.click();
+    });
+  });
+
+  // =========================================================================
   // 3. BOGOTÁ HOTSPOTS & LIGHTBOX
   // =========================================================================
   const hotspotBtns = document.querySelectorAll('#bogota-hotspots .hotspot-btn');
