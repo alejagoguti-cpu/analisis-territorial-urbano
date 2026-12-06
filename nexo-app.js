@@ -155,8 +155,10 @@
   const MOSAIC_COLORS = { res: '#7c6cff', pro: '#5fe0b0', mix: '#5b8cff', dot: '#c4b5fd' };
   const DEMAND_BARS = [34, 58, 96, 82, 64, 52, 60, 56, 48, 54, 68, 84, 92, 66, 40];
 
+  const isStandalone = root.dataset.standalone === 'true';
+  const initHash = location.hash.replace('#', '');
   let scenario = 'base';
-  let view = 'panel';
+  let view = ['01', '02', '03', '04'].includes(initHash) ? initHash : 'panel';
   let activeRow = null;
   let activeHour = 2; // 08:00 default
 
@@ -431,6 +433,7 @@
               <button type="button" class="nx-scope-pill mono" id="nx-toggle-scen" title="Cambiar escenario de simulación">
                 ${SCENARIOS[scenario].label} ⇄
               </button>
+              ${isStandalone ? '<a href="index.html#plataforma" class="nx-back-btn">← Volver al sitio</a>' : ''}
             </div>
           </header>
 

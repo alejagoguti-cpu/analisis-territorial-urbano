@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>NEXO · Observatorio Urbano — Plataforma Interactiva</title>
+  <meta name="description" content="Plataforma interactiva NEXO / Observatorio Urbano: Físico-Hídrico (POMCA), Uso del Suelo (POT), Movilidad (Origen-Destino) y Gobernanza (Stakeholders).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="redesign.css">
+  <style>
+    html, body { height: 100%; margin: 0; background: var(--bg); }
+    body.nexo-standalone { min-height: 100vh; display: flex; flex-direction: column; }
+    body.nexo-standalone #nexo-root { flex: 1; display: flex; }
+    body.nexo-standalone .nx-app { flex: 1; width: 100%; min-height: 100vh; border-radius: 0; border: 0; box-shadow: none; }
+  </style>
+</head>
+<body class="nexo-standalone">
+  <div id="aurora" aria-hidden="true"></div>
+  <div id="nexo-root" data-standalone="true"></div>
+  <script src="nexo-app.js"></script>
+</body>
+</html>
