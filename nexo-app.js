@@ -22,7 +22,7 @@
     ferrea: { label: 'Férrea', col: '#f8fafc' },
     cable: { label: 'Cables', col: '#ff8a75' },
     tm: { label: 'TransMilenio', col: '#94a3b8' },
-    cuidado: { label: 'Cuidado', col: '#a78bfa' }
+    cuidado: { label: 'Cuidado', col: '#ff8f7a' }
   };
 
   function bboxOf(feats) {
@@ -165,7 +165,7 @@
         </nav>
         <div class="nx-top-right">
           <span class="nx-live mono"><i></i>POT 555 REAL</span>
-          <button type="button" class="nx-btn" id="nx-toggle-drawer">Inspector</button>
+          <button type="button" class="nx-btn on" id="nx-toggle-drawer" aria-pressed="true">Inspector</button>
           <a href="index.html#plataforma" class="nx-btn primary">← Sitio</a>
         </div>
       </header>
@@ -190,8 +190,12 @@
     root.querySelectorAll('[data-nav]').forEach((b) => {
       b.addEventListener('click', () => setView(b.dataset.nav));
     });
-    root.querySelector('#nx-toggle-drawer').addEventListener('click', () => {
-      document.body.classList.toggle('drawer-closed');
+    const drawerBtn = root.querySelector('#nx-toggle-drawer');
+    drawerBtn.addEventListener('click', () => {
+      const closed = document.body.classList.toggle('drawer-closed');
+      drawerBtn.classList.toggle('on', !closed);
+      drawerBtn.setAttribute('aria-pressed', String(!closed));
+      setTimeout(() => map?.resize(), 340);
     });
   }
 
@@ -373,13 +377,22 @@
     renderDrawer();
   }
 
+  function computeCityView(d) {
+    const b = bboxOf(d.capas.suelo.filter((s) => s.k === 1));
+    const stage = document.getElementById('nx-map-stage');
+    const r = stage ? stage.getBoundingClientRect() : { width: 820, height: 700 };
+    const aspect = Math.max(0.7, r.width / Math.max(300, r.height - 96));
+    const fullH = b.w / 1.35; // approximate height from bboxOf
+    const w = Math.max(b.w * 1.18, fullH * aspect * 1.32);
+    // Shift slightly south (lower cy) so Bogotá sits cleanly centered above the bottom-left HUD
+    return { cx: b.cx, cy: b.cy - w * 0.06, w };
+  }
+
   buildShell();
   load().then((d) => {
     geo = d;
     SUBS = buildSubs(d);
-    const b = bboxOf(d.capas.suelo.filter((s) => s.k === 1));
-    // Shift city slightly left so right inspector drawer doesn't cover downtown
-    cityView = { cx: b.cx + b.w * 0.14, cy: b.cy, w: b.w * 1.15 };
+    cityView = computeCityView(d);
     activeLayers = view === 'panel' ? ['suelo', 'eep', 'rios', 'metro', 'cuidado'] : [...SUBS[view].defaultLayers];
 
     const hoverOut = document.getElementById('nx-hover-out');
@@ -388,11 +401,18 @@
     map = new Mapa(document.getElementById('nx-canvas'), {
       layers: activeLayers,
       view: cityView,
+      hud: false,
       onHover: (h) => {
-        if (h) hoverOut.textContent = `${h.t.toUpperCase()} · ${h.n}`;
+        if (!h) {
+          hoverOut.textContent = 'Pasa el cursor sobre el mapa para inspeccionar geometrías oficiales del POT 555';
+          return;
+        }
+        const parts = [h.t, h.n, h.sub].filter((x) => x && String(x).trim());
+        hoverOut.textContent = parts.join(' · ').toUpperCase();
       }
     });
     map.ready.then(() => {
+      cityView = computeCityView(d);
       map.cur = { ...cityView };
       map.view = { ...cityView };
       map.dirty = true;

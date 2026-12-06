@@ -38,14 +38,29 @@ html, body {
 
 .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
 
-/* ── Mapa Real a Pantalla Completa ── */
+/* ── Mapa Real Ajustado al Viewport Visible (sin quedar tapado por el inspector) ── */
 #nx-map-stage {
   position: fixed;
-  inset: 52px 0 0 56px;
-  background: #000;
+  inset: 52px 396px 0 56px;
+  background:
+    radial-gradient(68% 68% at 50% 46%, rgba(16, 36, 58, 0.42) 0%, #020408 75%, #000000 100%);
   z-index: 1;
+  transition: right 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
+#nx-map-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 184, 218, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 184, 218, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+body.drawer-closed #nx-map-stage { right: 0; }
 #nx-canvas {
+  position: relative;
+  z-index: 2;
   display: block;
   width: 100%;
   height: 100%;
@@ -99,9 +114,10 @@ html, body {
 }
 .nx-rbtn:hover { color: #fff; border-color: var(--line); }
 .nx-rbtn.active {
-  color: #000;
-  background: #fff;
-  border-color: #fff;
+  color: var(--cyan);
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
 }
 .nx-rsep { width: 22px; height: 1px; background: var(--line); margin: 4px 0; }
 .nx-rtag { margin-top: auto; font-size: 9px; letter-spacing: 0.16em; color: var(--muted); }
@@ -178,8 +194,9 @@ html, body {
   transition: border-color 0.18s, background 0.18s, color 0.18s;
 }
 .nx-btn:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
-.nx-btn.primary { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
-.nx-btn.primary:hover { background: var(--cyan); border-color: var(--cyan); }
+.nx-btn.on { border-color: var(--cyan); color: var(--cyan); background: rgba(56, 189, 248, 0.1); }
+.nx-btn.primary { background: rgba(56, 189, 248, 0.16); color: var(--cyan); border-color: rgba(56, 189, 248, 0.55); font-weight: 600; }
+.nx-btn.primary:hover { background: var(--cyan); border-color: var(--cyan); color: #000; }
 
 /* ── HUD Inferior Izquierdo (Capas GIS + Zoom + Hover) ── */
 .nx-hud-bl {
@@ -278,10 +295,12 @@ body.drawer-closed .nx-drawer { transform: translateX(100%); }
 .nx-drawer-body {
   flex: 1;
   overflow-y: auto;
-  padding: 16px 20px 22px;
+  padding: 16px 20px 28px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 92%, transparent 100%);
 }
 
 /* KPI Strip inside Drawer */
