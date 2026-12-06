@@ -199,3 +199,29 @@ h2 { font-size: var(--f-h2) !important; line-height: 1.1 !important; letter-spac
 .st-n { font-size: 10.5px; font-weight: 600; fill: #eef3f0; paint-order: stroke; stroke: rgba(10, 20, 27, .9); stroke-width: 3px; pointer-events: none; }
 .st-a.on .st-n { fill: #d4f25c; }
 #stakeholder-info { display: block; font-size: 13px; line-height: 1.5; min-height: 3em; }
+
+/* árbol MOT → plano real */
+.mt-node, .mt-can, .mt-can-title { cursor: pointer; }
+.mot-mapa { position: absolute; inset: 0; z-index: 6; border-radius: inherit; overflow: hidden; background: #0b161c; opacity: 0; pointer-events: none; transform: scale(.97); transition: opacity .45s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+.mot-mapa.on { opacity: 1; pointer-events: auto; transform: none; }
+.mot-mapa canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mm-head { position: absolute; top: 18px; left: 20px; max-width: 46%; z-index: 2; padding: 14px 16px; border-radius: 14px; background: rgba(10, 20, 27, .88); border: 1px solid rgba(212, 242, 92, .25); }
+.mm-k { display: block; font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: #d4f25c; margin-bottom: 4px; }
+.mm-head h4 { margin: 0 0 4px; font: 600 clamp(17px, 2.4vh, 22px) Montserrat, sans-serif; color: #fff; }
+.mm-head p { margin: 0; font: 500 13px Montserrat, sans-serif; color: rgba(220, 235, 225, .78); line-height: 1.45; }
+.mm-x { position: absolute; top: 18px; right: 20px; z-index: 2; border-radius: 999px; padding: 9px 18px; border: 1px solid rgba(212, 242, 92, .45); background: rgba(10, 20, 27, .9); color: #fff; font: 600 13px Montserrat, sans-serif; cursor: pointer; }
+.mm-x:hover { background: #d4f25c; color: #0d181f; }
+.mm-stats { position: absolute; left: 20px; bottom: 44px; z-index: 2; display: flex; border-radius: 14px; background: rgba(10, 20, 27, .88); border: 1px solid rgba(230, 240, 232, .16); }
+.mm-stats span { display: grid; padding: 10px 18px; border-left: 1px solid rgba(230, 240, 232, .12); font: 500 11.5px Montserrat, sans-serif; color: rgba(220, 235, 225, .7); }
+.mm-stats span:first-child { border-left: 0; }
+.mm-stats b { font: 600 20px Montserrat, sans-serif; color: #d4f25c; }
+.mm-leg { position: absolute; right: 20px; bottom: 44px; z-index: 2; display: grid; gap: 6px; padding: 12px 14px; border-radius: 14px; background: rgba(10, 20, 27, .88); border: 1px solid rgba(230, 240, 232, .16); font: 500 12px Montserrat, sans-serif; color: #e8f0ea; }
+.mm-leg b { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #d4f25c; }
+.mm-leg span { display: flex; align-items: center; gap: 10px; }
+.mm-leg i { flex: 0 0 auto; }
+.mm-leg i.l { width: 20px; border-top: 3px solid var(--c); }
+.mm-leg i.d { width: 20px; border-top: 2px dashed var(--c); }
+.mm-leg i.p { width: 20px; border-top: 3px dotted var(--c); }
+.mm-leg i.a { width: 18px; height: 11px; border-radius: 2px; background: var(--c); }
+.mm-leg i.c { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); }
+.mm-leg i.r { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--c); }
