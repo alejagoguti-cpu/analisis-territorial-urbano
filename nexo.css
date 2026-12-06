@@ -1,29 +1,28 @@
 /* ==========================================================================
-   nexo.css — NEXO / Observatorio Urbano · Obsidiana Puro (#000)
-   Estética Urban Decoders: mapa real a pantalla completa (100vh), líneas 1px,
-   cero ruido visual, tipografía Manrope + JetBrains Mono y HUD flotante.
+   nexo.css — NEXO / Observatorio Urbano · Interfaz Ejecutiva Grafito + Cielo
+   Basada en el mockup de referencia: tarjetas redondeadas #111722 sobre
+   #0b0f17, acento azul cielo (#74b9ff), panel flotante de checkboxes GIS,
+   píldoras inferiores e inspector derecho de alta precisión.
    ========================================================================== */
 
 :root {
-  --bg: #04061a;
-  --bg-2: #070b26;
-  --hud: rgba(9, 13, 40, 0.82);
-  --hud-solid: #080d2b;
-  --text: #eef1ff;
-  --text-2: rgba(226, 232, 255, 0.76);
-  --muted: rgba(200, 210, 255, 0.52);
-  --line: rgba(140, 160, 255, 0.14);
-  --line-2: rgba(140, 160, 255, 0.28);
-  --cyan: #6ea8ff;
-  --blue: #3d6bff;
-  --blue-2: #4f9bff;
-  --teal: #5fd4e6;
+  --bg: #0a0e16;
+  --surface: #111722;
+  --surface-2: #161e2e;
+  --surface-3: #1c2638;
+  --text: #f1f5f9;
+  --text-2: #b6c2d4;
+  --muted: #7b8ba3;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.16);
+  --sky: #74b9ff;
+  --sky-2: #4da3ff;
+  --teal: #38d9a9;
+  --amber: #f59e0b;
   --coral: #ff6b5a;
-  --amber: #ffb547;
-  --violet: #6cc4ff;
 
   color-scheme: dark;
-  scrollbar-color: #1d2766 #04061a;
+  scrollbar-color: #243047 #0a0e16;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -41,28 +40,238 @@ html, body {
 
 .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
 
-/* ── Mapa Real Ajustado al Viewport Visible (Fondo azul noche luminoso) ── */
-#nx-map-stage {
-  position: fixed;
-  inset: 52px 396px 0 56px;
-  background:
-    radial-gradient(110% 80% at 50% -10%, #0e1a64 0%, rgba(4, 6, 26, 0) 62%),
-    radial-gradient(70% 65% at 85% 95%, rgba(20, 68, 185, 0.34) 0%, rgba(4, 6, 26, 0) 70%),
-    var(--bg);
-  z-index: 1;
-  transition: right 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+/* ── Shell principal ── */
+.nx-shell {
+  display: grid;
+  grid-template-rows: 60px minmax(0, 1fr);
+  grid-template-columns: 64px minmax(0, 1fr);
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg);
 }
-#nx-map-stage::before {
+
+/* ── Topbar (60px) ── */
+.nx-top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  background: #0c111b;
+  gap: 16px;
+}
+
+.nx-top-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nx-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.nx-logo svg { width: 22px; height: 22px; }
+
+.nx-vsep { width: 1px; height: 20px; background: var(--line-2); }
+
+.nx-loc {
+  font-size: 12.5px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.nx-top-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nx-top-nav button,
+.nx-top-nav a {
+  background: transparent;
+  border: 0;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.18s, color 0.18s;
+  white-space: nowrap;
+}
+.nx-top-nav button:hover,
+.nx-top-nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+.nx-top-nav button.active {
+  background: var(--sky);
+  color: #09111e;
+  font-weight: 700;
+}
+@media (max-width: 960px) { .nx-top-nav { display: none; } }
+
+.nx-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nx-ic-btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.18s, color 0.18s;
+}
+.nx-ic-btn:hover { border-color: var(--sky); color: #fff; }
+.nx-avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2b446e, #1b2842);
+  border: 1px solid rgba(116, 185, 255, 0.35);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* ── Riel Izquierdo (64px) ── */
+.nx-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  gap: 10px;
+  border-right: 1px solid var(--line);
+  background: #0c111b;
+}
+.nx-rbtn {
+  width: 42px; height: 42px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.18s;
+}
+.nx-rbtn svg { width: 19px; height: 19px; }
+.nx-rbtn:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.nx-rbtn.active {
+  color: var(--sky);
+  background: rgba(116, 185, 255, 0.14);
+  border-color: rgba(116, 185, 255, 0.42);
+}
+
+/* ── Área de Trabajo (Mapa + Inspector Derecho) ── */
+.nx-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  gap: 14px;
+  padding: 14px;
+  min-height: 0;
+  overflow: hidden;
+}
+@media (max-width: 1040px) {
+  .nx-workspace { grid-template-columns: 1fr; overflow-y: auto; }
+}
+
+/* ── Tarjeta Principal de Mapa ── */
+.nx-map-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.nx-map-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px 12px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.nx-eyebrow {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.nx-map-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nx-map-title h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.nx-scale-tag {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--sky);
+}
+
+.nx-decree-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s;
+}
+.nx-decree-btn:hover { border-color: var(--sky); color: #fff; }
+
+/* Escenario del Mapa */
+.nx-map-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  background:
+    radial-gradient(65% 65% at 52% 48%, rgba(28, 44, 72, 0.35) 0%, #0b1019 75%, #080c14 100%);
+  overflow: hidden;
+}
+.nx-map-wrap::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(140, 175, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(140, 175, 255, 0.06) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(rgba(148, 184, 224, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 184, 224, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
-body.drawer-closed #nx-map-stage { right: 0; }
 #nx-canvas {
   position: relative;
   z-index: 2;
@@ -72,337 +281,376 @@ body.drawer-closed #nx-map-stage { right: 0; }
   cursor: crosshair;
 }
 
-/* ── Riel Izquierdo (56px) ── */
-.nx-rail {
-  position: fixed;
-  top: 0; left: 0; bottom: 0;
-  width: 56px;
-  z-index: 30;
-  background: rgba(6, 10, 32, 0.92);
-  border-right: 1px solid var(--line);
+/* Panel Flotante de Capas con Checkboxes (Arriba Izquierda) */
+.nx-layers-float {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 10;
+  width: 244px;
+  background: rgba(15, 21, 33, 0.90);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+.nx-lf-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nx-lf-head span { display: inline-flex; align-items: center; gap: 8px; }
+.nx-lf-list {
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.nx-layers-float.collapsed .nx-lf-list { display: none; }
+.nx-lf-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 6px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background 0.14s;
+}
+.nx-lf-item:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+.nx-lf-item input[type="checkbox"] {
+  width: 15px; height: 15px;
+  accent-color: var(--sky);
+  cursor: pointer;
+  margin: 0;
+}
+.nx-lf-swatch {
+  width: 16px; height: 4px;
+  border-radius: 2px;
+  display: inline-block;
+  flex: none;
+}
+
+/* Brújula Norte (Arriba Derecha) */
+.nx-north {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px 0;
+  gap: 2px;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Zoom Vertical Flotante (Abajo Derecha) */
+.nx-zoom-stack {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
 }
-
-.nx-mark {
-  width: 32px; height: 32px;
+.nx-zoom-group {
+  display: flex;
+  flex-direction: column;
+  background: rgba(15, 21, 33, 0.92);
   border: 1px solid var(--line-2);
-  border-radius: 6px;
-  background: rgba(14, 24, 72, 0.85);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-  padding: 7px;
-  cursor: pointer;
-  margin-bottom: 10px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  border-radius: 10px;
+  overflow: hidden;
 }
-.nx-mark i { background: #eef1ff; display: block; border-radius: 1px; }
-.nx-mark i:first-child { background: var(--blue-2); }
-.nx-mark:hover { border-color: var(--blue-2); box-shadow: 0 0 16px rgba(61, 107, 255, 0.45); }
-
-.nx-rbtn {
-  width: 36px; height: 36px;
-  border-radius: 3px;
-  border: 1px solid transparent;
+.nx-zbtn {
+  width: 34px; height: 34px;
   background: transparent;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
+  border: 0;
+  color: #fff;
+  font-size: 16px;
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: all 0.18s;
+  transition: background 0.15s;
 }
-.nx-rbtn:hover { color: #fff; border-color: var(--line); }
-.nx-rbtn.active {
-  color: var(--cyan);
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(56, 189, 248, 0.55);
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
-}
-.nx-rsep { width: 22px; height: 1px; background: var(--line); margin: 4px 0; }
-.nx-rtag { margin-top: auto; font-size: 9px; letter-spacing: 0.16em; color: var(--muted); }
-
-/* ── Barra Superior (52px) ── */
-.nx-top {
-  position: fixed;
-  top: 0; left: 56px; right: 0;
-  height: 52px;
-  z-index: 25;
-  background: rgba(7, 11, 38, 0.84);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-  gap: 16px;
-}
-
-.nx-brand {
-  display: flex; align-items: baseline; gap: 10px; white-space: nowrap;
-}
-.nx-brand strong { font-size: 14px; letter-spacing: 0.14em; color: #fff; }
-.nx-brand span { font-size: 10px; letter-spacing: 0.14em; color: var(--muted); }
-
-.nx-nav {
-  display: flex; align-items: center; gap: 2px; height: 100%;
-}
-.nx-nav button {
-  height: 100%;
-  background: transparent;
-  border: 0;
-  border-bottom: 1.5px solid transparent;
-  color: var(--muted);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0 12px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.2s, border-color 0.2s;
-}
-.nx-nav button:hover { color: #fff; }
-.nx-nav button.active { color: #fff; border-bottom-color: var(--cyan); }
-@media (max-width: 960px) { .nx-nav { display: none; } }
-
-.nx-top-right { display: flex; align-items: center; gap: 10px; }
-
-.nx-live {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 9.5px; letter-spacing: 0.14em; color: var(--teal);
-  padding: 4px 10px; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 2px;
-  white-space: nowrap;
-}
-.nx-live i { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); }
-@media (max-width: 640px) { .nx-live { display: none; } }
-
-.nx-btn {
-  background: transparent;
+.nx-zbtn:hover { background: rgba(116, 185, 255, 0.16); }
+.nx-zoom-group .nx-zbtn + .nx-zbtn { border-top: 1px solid var(--line); }
+.nx-zbtn.solo {
+  background: rgba(15, 21, 33, 0.92);
   border: 1px solid var(--line-2);
-  color: var(--text);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 6px 11px;
-  border-radius: 2px;
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.18s, background 0.18s, color 0.18s;
+  border-radius: 10px;
+  font-size: 14px;
 }
-.nx-btn:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
-.nx-btn.on { border-color: var(--cyan); color: var(--cyan); background: rgba(56, 189, 248, 0.1); }
-.nx-btn.primary { background: rgba(56, 189, 248, 0.16); color: var(--cyan); border-color: rgba(56, 189, 248, 0.55); font-weight: 600; }
-.nx-btn.primary:hover { background: var(--cyan); border-color: var(--cyan); color: #000; }
 
-/* ── HUD Inferior Izquierdo (Capas GIS + Zoom + Hover) ── */
-.nx-hud-bl {
-  position: fixed;
-  left: 72px;
-  bottom: 18px;
-  z-index: 20;
+/* Escala Gráfica + Hover (Abajo Izquierda) */
+.nx-scale-float {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 10;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-width: calc(100vw - 490px);
+  gap: 6px;
+  pointer-events: none;
 }
-body.drawer-closed .nx-hud-bl { max-width: calc(100vw - 92px); }
-
-.nx-hover-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 12px;
-  background: var(--hud);
-  backdrop-filter: blur(12px);
+.nx-hover-pill {
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(15, 21, 33, 0.88);
   border: 1px solid var(--line);
-  border-radius: 2px;
   font-size: 10.5px;
   color: var(--text);
   width: fit-content;
-  max-width: 100%;
 }
-
-.nx-layer-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px;
-  padding: 7px 9px;
-  background: var(--hud);
-  backdrop-filter: blur(14px);
-  border: 1px solid var(--line-2);
-  border-radius: 2px;
-}
-
-.nx-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: 1px solid var(--line);
-  color: var(--muted);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 5px 9px;
-  border-radius: 2px;
-  cursor: pointer;
-  transition: all 0.16s;
-}
-.nx-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--lc, var(--cyan)); opacity: 0.35; }
-.nx-chip.on { color: #fff; border-color: color-mix(in srgb, var(--lc, var(--cyan)) 70%, transparent); background: rgba(255, 255, 255, 0.06); }
-.nx-chip.on i { opacity: 1; box-shadow: 0 0 7px var(--lc, var(--cyan)); }
-
-.nx-zsep { width: 1px; height: 18px; background: var(--line); margin: 0 3px; }
-.nx-zbtn {
-  background: transparent; border: 1px solid var(--line); color: #fff;
-  font-family: 'JetBrains Mono', monospace; font-size: 11px;
-  padding: 4px 8px; border-radius: 2px; cursor: pointer;
-}
-.nx-zbtn:hover { border-color: #fff; }
-
-/* ── Inspector Derecho Azul Noche Vidrio (396px) ── */
-.nx-drawer {
-  position: fixed;
-  top: 52px; right: 0; bottom: 0;
-  width: 396px;
-  max-width: calc(100vw - 56px);
-  z-index: 22;
-  background: linear-gradient(180deg, rgba(16, 26, 78, 0.72), rgba(6, 10, 34, 0.92));
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-left: 1px solid var(--line-2);
-  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.06);
+.nx-scale-bar {
   display: flex;
   flex-direction: column;
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 3px;
+  width: 140px;
+  font-size: 9.5px;
+  color: var(--muted);
 }
-body.drawer-closed .nx-drawer { transform: translateX(100%); }
+.nx-scale-nums { display: flex; justify-content: space-between; }
+.nx-scale-line {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--sky) 0 50%, rgba(255, 255, 255, 0.25) 50% 100%);
+}
 
-.nx-drawer-head {
-  padding: 18px 20px 14px;
+/* Barra Inferior de Píldoras Rápidas */
+.nx-bottom-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--line);
+  background: #0e141f;
+  overflow-x: auto;
+}
+.nx-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s;
+}
+.nx-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--lc, var(--sky)); }
+.nx-pill:hover { border-color: var(--sky); color: #fff; }
+.nx-pill.on {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: #08101c;
+}
+.nx-pill.on i { background: #08101c; }
+
+/* ── Tarjeta Inspectora Derecha (392px) ── */
+.nx-inspector {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.nx-insp-banner {
+  padding: 18px 20px;
+  background:
+    radial-gradient(120% 100% at 95% 0%, rgba(116, 185, 255, 0.22), transparent 60%),
+    linear-gradient(180deg, #172133 0%, #111722 100%);
   border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
 }
-.nx-crumb { font-size: 9.5px; letter-spacing: 0.16em; color: var(--cyan); text-transform: uppercase; display: block; margin-bottom: 5px; }
-.nx-drawer-head h1 { margin: 0 0 4px; font-size: 22px; font-weight: 300; letter-spacing: -0.02em; color: #fff; }
-.nx-drawer-head h1 strong { font-weight: 700; }
-.nx-drawer-head p { margin: 0; font-size: 12.5px; color: var(--text-2); line-height: 1.45; }
+.nx-insp-ic {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(116, 185, 255, 0.12);
+  border: 1px solid rgba(116, 185, 255, 0.3);
+  color: var(--sky);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.nx-insp-banner h2 { margin: 0 0 3px; font-size: 19px; font-weight: 700; color: #fff; }
+.nx-insp-banner p { margin: 0; font-size: 12px; color: var(--text-2); line-height: 1.4; }
 
-.nx-drawer-body {
+.nx-insp-body {
   flex: 1;
   overflow-y: auto;
-  padding: 16px 20px 28px;
+  padding: 16px 20px 18px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 92%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 92%, transparent 100%);
 }
 
-/* KPI Strip inside Drawer */
+/* 3 KPIs con punto de color */
 .nx-kpis {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
+  gap: 8px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
 }
-.nx-kpi { padding: 12px 6px 12px 0; }
-.nx-kpi b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 600; color: #fff; }
-.nx-kpi span { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
-
-/* Proportional Bars */
-.nx-bars { display: flex; flex-direction: column; gap: 9px; }
-.nx-bar-row .top { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-2); margin-bottom: 4px; }
-.nx-bar-row .top b { color: #fff; font-weight: 600; }
-.nx-bar-track { height: 3px; background: rgba(255, 255, 255, 0.1); }
-.nx-bar-track i { display: block; height: 100%; }
-
-/* Priority note */
-.nx-prio {
-  border-left: 2px solid var(--cyan);
-  padding: 6px 0 6px 12px;
-  font-size: 12px;
-  color: var(--text-2);
-  line-height: 1.5;
+.nx-kpi b { display: block; font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.02em; }
+.nx-kpi span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
 }
-.nx-prio small { display: block; font-size: 9.5px; letter-spacing: 0.14em; color: var(--cyan); margin-bottom: 3px; }
+.nx-kpi span i { width: 6px; height: 6px; border-radius: 50%; background: var(--kc, var(--sky)); }
 
-/* Overview Module List */
-.nx-mod-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.nx-mod-item {
+/* Barras Horizontales Redondeadas (8px) */
+.nx-bars { display: flex; flex-direction: column; gap: 10px; }
+.nx-bar-row {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+}
+.nx-bar-row .lbl { color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-bar-row .val { text-align: right; color: var(--text); font-weight: 600; font-size: 11px; white-space: nowrap; }
+.nx-bar-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.nx-bar-track i { display: block; height: 100%; border-radius: 999px; }
+
+/* Caja Prioridad de Análisis */
+.nx-prio-box {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 14px 4px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: transparent;
-  color: var(--text);
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.16s, padding-left 0.16s;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
 }
-.nx-mod-item:hover { background: rgba(255, 255, 255, 0.04); padding-left: 8px; }
-.nx-mod-item .code { font-size: 10px; color: var(--cyan); display: block; margin-bottom: 2px; }
-.nx-mod-item strong { font-size: 14px; font-weight: 600; display: block; }
-.nx-mod-item small { font-size: 11px; color: var(--muted); display: block; }
-.nx-mod-item .val { font-size: 12px; color: #fff; text-align: right; white-space: nowrap; }
+.nx-prio-ic {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(116, 185, 255, 0.12);
+  color: var(--sky);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.nx-prio-box small {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.nx-prio-box p { margin: 0; font-size: 11.5px; color: var(--text-2); line-height: 1.4; }
 
-/* Data Table inside Drawer */
-.nx-tbl-head {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+/* Buscador + Botón CSV */
+.nx-search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
-.nx-search {
+.nx-search-wrap {
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 13px;
+}
+.nx-search-wrap input {
+  width: 100%;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--line-2);
   color: #fff;
   font-family: inherit;
   font-size: 12px;
-  padding: 6px 4px;
 }
-.nx-search:focus { outline: none; border-bottom-color: var(--cyan); }
-
-.nx-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.nx-row {
-  display: flex;
-  justify-content: space-between;
+.nx-search-wrap input:focus { outline: none; }
+.nx-csv-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 4px;
-  border-bottom: 1px solid var(--line);
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
   cursor: pointer;
-  transition: background 0.14s, padding-left 0.14s;
 }
-.nx-row:hover { background: rgba(56, 189, 248, 0.08); padding-left: 6px; }
-.nx-row.on { background: rgba(56, 189, 248, 0.16); border-left: 2px solid var(--cyan); padding-left: 8px; }
-.nx-row strong { display: block; font-size: 12.5px; color: #fff; font-weight: 600; }
-.nx-row small { display: block; font-size: 10.5px; color: var(--muted); }
-.nx-row .m { font-size: 11.5px; color: var(--cyan); font-weight: 600; white-space: nowrap; }
+.nx-csv-btn:hover { border-color: var(--sky); color: var(--sky); }
 
-.nx-drawer-foot {
-  padding: 11px 20px;
-  border-top: 1px solid var(--line);
+/* Lista de Tarjetas Clicables */
+.nx-list { display: flex; flex-direction: column; gap: 7px; }
+.nx-item {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  font-size: 9.5px;
-  color: var(--muted);
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(22, 30, 46, 0.55);
+  cursor: pointer;
+  transition: all 0.16s;
 }
+.nx-item:hover { background: var(--surface-2); border-color: var(--line-2); }
+.nx-item.on {
+  background: rgba(116, 185, 255, 0.15);
+  border-color: var(--sky);
+}
+.nx-item-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.nx-item-ic { color: var(--sky); flex: none; display: grid; place-items: center; }
+.nx-item strong { display: block; font-size: 12.5px; color: #fff; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nx-item small { display: block; font-size: 10.5px; color: var(--muted); }
+.nx-item-r { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; }
 
-@media (max-width: 780px) {
-  .nx-hud-bl { left: 64px; right: 10px; max-width: none; bottom: 10px; }
-  .nx-drawer { width: calc(100vw - 56px); }
+/* Popover normativo */
+.nx-decree-pop {
+  position: absolute;
+  top: 58px; right: 20px; z-index: 30;
+  width: 310px; padding: 14px 16px;
+  border-radius: 12px;
+  background: #141c2b;
+  border: 1px solid var(--line-2);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+  font-size: 12px; color: var(--text-2); line-height: 1.5;
+  display: none;
 }
+.nx-decree-pop.open { display: block; }
+.nx-decree-pop strong { color: #fff; }
