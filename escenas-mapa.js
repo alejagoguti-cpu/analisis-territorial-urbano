@@ -31,16 +31,24 @@
         cuidado: { l: ['suelo', 'upl', 'cuidado'], v: whole, big: `${S.cuidado}`, lab: `Manzanas del Cuidado: ${S.cuidadoExist} existentes y ${S.cuidado - S.cuidadoExist} proyectadas a corto, mediano y largo plazo`, src: 'Manzanas del cuidado · POT Decreto 555 de 2021' },
       };
       map.cur = { ...whole }; map.view = { ...whole };
-      let i = 0, auto = true, timer;
+      const stage = document.getElementById('hero-stage');
       const show = (k) => {
         const s = SC[k]; map.set(s.l, s.v);
         chips.forEach((b) => b.classList.toggle('on', b.dataset.k === k));
         big.textContent = s.big; lab.textContent = s.lab; src.textContent = s.src;
         big.parentElement.classList.remove('flash'); void big.offsetWidth; big.parentElement.classList.add('flash');
       };
-      chips.forEach((b, idx) => b.addEventListener('click', () => { auto = false; clearInterval(timer); i = idx; show(b.dataset.k); }));
+      chips.forEach((b) => b.addEventListener('click', () => show(b.dataset.k)));
+      window.abrirMapaHero = (k) => {
+        stage.classList.add('map-open');
+        document.getElementById('hero-map-wrap').setAttribute('aria-hidden', 'false');
+        map.resize(); map.cur = { ...SC[k].v, w: SC[k].v.w * 1.8 }; show(k);
+      };
+      document.getElementById('hm-back').addEventListener('click', () => {
+        stage.classList.remove('map-open');
+        document.getElementById('hero-map-wrap').setAttribute('aria-hidden', 'true');
+      });
       show('agua');
-      timer = setInterval(() => { if (!auto) return; i = (i + 1) % chips.length; show(chips[i].dataset.k); }, 6500);
     });
   }
 

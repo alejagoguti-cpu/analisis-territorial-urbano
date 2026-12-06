@@ -8,9 +8,9 @@
     { k: 'Cuenca', d: 'POMCA 1:25.000 · rondas · recarga', href: '#normativa', ic: 'M4 14c3-3 5-3 8 0s5 3 8 0M4 9c3-3 5-3 8 0s5 3 8 0' },
     { k: 'Suelo', d: 'POT / PBOT / EOT · densidad', href: '#epistemologia', ic: 'M4 20V10l5-3 5 3v10M14 20v-6l3-2 3 2v6M3 20h18' },
     { k: 'Movilidad', d: 'Red multimodal · matrices O-D', href: '#matriz', ic: 'M5 18a2 2 0 1 0 0-.1M19 6a2 2 0 1 0 0-.1M7 17c6 0 4-10 10-10' },
-    { k: 'Riesgo', d: 'Estudios 1:2.000 · SUDS', href: '#cld', ic: 'M12 3l9 16H3zM12 10v4M12 17v.1' },
-    { k: 'Gobernanza', d: 'Actores · participación · reglas', href: '#fases', ic: 'M8 11a3 3 0 1 0 0-.1M16 11a3 3 0 1 0 0-.1M3 20c1-3 3-4 5-4s4 1 5 4M11 20c1-3 3-4 5-4s4 1 5 4' },
-    { k: 'Decisión', d: 'CLD · Kroes · Ackoff · ABM', href: '#sim-complejo', ic: 'M4 19h16M7 16V9M12 16V5M17 16v-4' },
+    { k: 'Riesgo', d: 'Amenaza por inundación · POT', href: '#cld', ic: 'M12 3l9 16H3zM12 10v4M12 17v.1' },
+    { k: 'Gobernanza', d: 'UPL · planeación local', href: '#fases', ic: 'M8 11a3 3 0 1 0 0-.1M16 11a3 3 0 1 0 0-.1M3 20c1-3 3-4 5-4s4 1 5 4M11 20c1-3 3-4 5-4s4 1 5 4' },
+    { k: 'Cuidado', d: 'Manzanas del cuidado · POT 555', href: '#sim-complejo', ic: 'M4 19h16M7 16V9M12 16V5M17 16v-4' },
   ];
   const orbit = document.getElementById('orbit');
   const nodesEl = document.getElementById('orbit-nodes');
@@ -38,9 +38,11 @@
       const n = document.createElement('a');
       n.className = 'onode';
       n.href = L.href;
+      n.dataset.k = ['agua', 'suelo', 'movilidad', 'riesgo', 'upl', 'cuidado'][i];
+      n.addEventListener('click', (e) => { if (window.abrirMapaHero) { e.preventDefault(); window.abrirMapaHero(n.dataset.k); } });
       n.style.left = (x / 6) + '%';
       n.style.top = (y / 6) + '%';
-      n.innerHTML = `<span class="onode-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${L.ic}"/></svg></span><span class="onode-lb"><b>${String(i + 1).padStart(2, '0')} · ${L.k}</b><small>${L.d}</small></span>`;
+      n.innerHTML = `<span class="onode-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${L.ic}"/></svg></span><span class="onode-lb"><b>${String(i + 1).padStart(2, '0')} · ${L.k}</b><small>${L.d}</small><em>Ver en el mapa →</em></span>`;
       const on = () => { orbit.classList.add('focus'); n.classList.add('on'); line.classList.add('on'); sub.textContent = L.d; };
       const off = () => { orbit.classList.remove('focus'); n.classList.remove('on'); line.classList.remove('on'); sub.textContent = '6 capas acopladas'; };
       n.addEventListener('pointerenter', on); n.addEventListener('pointerleave', off);

@@ -53,7 +53,30 @@
         <div class="hm-item"><b>CLD+ABM</b><span>Simulación en vivo</span></div>
       </div>
       </div>
-      <figure class="hero-map">
+      <div class="hero-stage" id="hero-stage">
+      <figure class="orbit" id="orbit" aria-label="Seis capas del sistema sociotécnico alrededor del territorio">
+        <svg class="orbit-rings" viewBox="0 0 600 600" aria-hidden="true">
+          <defs>
+            <radialGradient id="ocore" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#3d6bff" stop-opacity=".55"/><stop offset=".6" stop-color="#1a2a8a" stop-opacity=".25"/><stop offset="1" stop-color="#05081f" stop-opacity="0"/></radialGradient>
+            <linearGradient id="oarc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa2ff" stop-opacity="0"/><stop offset=".5" stop-color="#7aa2ff" stop-opacity=".9"/><stop offset="1" stop-color="#7aa2ff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <circle cx="300" cy="300" r="290" fill="url(#ocore)"/>
+          <circle cx="300" cy="300" r="250" class="ring r3"/>
+          <circle cx="300" cy="300" r="190" class="ring r2"/>
+          <circle cx="300" cy="300" r="120" class="ring r1"/>
+          <g class="spin s1"><circle cx="300" cy="300" r="250" class="arcline" stroke="url(#oarc)" stroke-dasharray="260 1311"/></g>
+          <g class="spin s2"><circle cx="300" cy="300" r="190" class="arcline" stroke="url(#oarc)" stroke-dasharray="180 1014"/></g>
+          <g class="links" id="orbit-links"></g>
+        </svg>
+        <div class="orbit-core">
+          <span class="core-kicker">Territorio</span>
+          <strong>Sistema<br>sociotécnico</strong>
+          <span class="core-sub" id="orbit-sub">6 capas acopladas</span>
+        </div>
+        <div class="orbit-nodes" id="orbit-nodes"></div>
+      </figure>
+      <figure class="hero-map" id="hero-map-wrap" aria-hidden="true">
+        <button type="button" class="hm-back" id="hm-back">← Volver a la red</button>
         <canvas id="hero-map" aria-label="Mapa de Bogotá con capas reales del POT"></canvas>
         <div class="hm-chips" id="hm-chips">
           <button type="button" data-k="agua">Agua y EEP</button>
@@ -65,6 +88,7 @@
         </div>
         <figcaption class="hm-stat"><b id="hm-big">—</b><span id="hm-lab">Cargando capas del POT…</span><small id="hm-src"></small></figcaption>
       </figure>
+      </div>
       </div>
     </section>
 
@@ -543,8 +567,7 @@
       <div class="sim-hud">
         <div class="ctrl-min"><label for="abm-growth"><span>Presión Demográfica</span><output id="o-abm-growth">60%</output></label><input type="range" id="abm-growth" min="15" max="100" value="60"></div>
         <div class="ctrl-min"><label for="abm-studies"><span>Estudios 1:2.000</span><output id="o-abm-studies">25%</output></label><input type="range" id="abm-studies" min="0" max="100" value="25"></div>
-        <div class="ctrl-min"><label for="abm-care"><span>Nodos Red Cuidado</span><output id="o-abm-care">4</output></label><input type="range" id="abm-care" min="2" max="8" value="4"></div>
-        <div class="ctrl-min" style="display:flex; align-items:center;"><label style="margin:0; gap:8px; cursor:pointer;"><input type="checkbox" id="abm-show-net" checked> Mostrar Red Movilidad/Cuidado</label></div>
+        <div class="ctrl-min"><label for="abm-care"><span>Manzanas del Cuidado activas</span><output id="o-abm-care">4</output></label><input type="range" id="abm-care" min="2" max="8" value="4"></div>
       </div>
 
       <div class="kpi-line">
@@ -557,9 +580,9 @@
       <div class="lay">
 <aside class="txt">
   <p class="txt-kicker">Simulación compleja</p>
-  <div class="txt-item"><h4>Agentes</h4><p>Cada hogar es un agente que decide dónde ubicarse según presión demográfica y acceso. Sin estudios 1:2.000 el suelo legal se bloquea y la ocupación informal avanza sobre la amenaza.</p></div>
+  <div class="txt-item"><h4>Terreno real</h4><p>Cuenca baja del río Tunjuelo, ~9 km. Cada celda (~64 m) toma del POT 555 su clase de suelo, su categoría de amenaza por inundación y si es Estructura Ecológica Principal. Las manzanas del cuidado son las oficiales.</p></div><div class="txt-item"><h4>Agentes</h4><p>La presión demográfica empuja la ocupación del suelo no urbano contiguo a la ciudad. Sin estudios 1:2.000 el suelo legal se bloquea y la ocupación informal avanza sobre la amenaza.</p></div>
   <div class="txt-item"><h4>Cuenca</h4><p>La lluvia extrema escurre por el cauce. El enfoque mecanicista canaliza y empuja el pico aguas abajo; el sistémico lo retiene con infraestructura verde.</p></div>
-  <div class="txt-item"><h4>Redes</h4><p>Los nodos de la red de movilidad y cuidado definen la accesibilidad: donde aparecen servicios, aparece ciudad formal.</p></div>
+  <div class="txt-item"><h4>Redes y reglas</h4><p>La accesibilidad mide qué parte de lo construido queda a 800 m de una Manzana del Cuidado activa. Las reglas de ocupación y el índice de pico son hipótesis didácticas; el terreno y las capas son datos reales.</p></div>
   <p class="txt-foot">Haz clic sobre el mapa para sembrar un parque inundable (SUDS).</p>
 </aside>
 <div class="vis">
@@ -568,14 +591,14 @@
       </div>
       <div class="hud-bar">
         <div style="display:flex; gap:14px; flex-wrap:wrap;">
-          <span class="leg"><span class="dot" style="background:#0284c7;"></span>Cauce</span>
-          <span class="leg"><span class="dot" style="background:#f59e0b;"></span>Amenaza POMCA</span>
-          <span class="leg"><span class="dot" style="background:#38bdf8;"></span>Formal</span>
-          <span class="leg"><span class="dot" style="background:#ff5a36;"></span>Informal</span>
-          <span class="leg"><span class="dot" style="background:#2dd4bf;"></span>SUDS</span>
-          <span class="leg"><span class="dot" style="background:#a78bfa;"></span>Nodos Red</span>
+          <span class="leg"><span class="dot" style="background:#5fb3ff;"></span>Río Tunjuelo y afluentes</span>
+          <span class="leg"><span class="dot" style="background:#ff9646;"></span>Amenaza inundación POT</span>
+          <span class="leg"><span class="dot" style="background:#a9c2ff;"></span>Ocupación formal</span>
+          <span class="leg"><span class="dot" style="background:#ff6b5a;"></span>Ocupación informal</span>
+          <span class="leg"><span class="dot" style="background:#5fe0b0;"></span>Parque inundable (SUDS)</span>
+          <span class="leg"><span class="dot" style="background:#ff8f7a;"></span>Manzana del Cuidado (radio 800 m)</span>
         </div>
-        <span>CLIC SOBRE EL MAPA = SEMBRAR PARQUE INUNDABLE (SUDS)</span>
+        <span>CLIC EN EL MAPA = SEMBRAR PARQUE INUNDABLE</span>
       </div>
 </div>
 </div>
@@ -689,5 +712,6 @@
   <script src="mapa.js"></script>
   <script src="escenas-mapa.js"></script>
   <script src="mot-tree.js"></script>
+  <script src="abm-real.js"></script>
 </body>
 </html>
