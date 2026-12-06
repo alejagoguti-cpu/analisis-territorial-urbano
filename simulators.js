@@ -140,7 +140,7 @@
 
       const lx = 0.25 * a.x + 0.5 * mx + 0.25 * b.x;
       const ly = 0.25 * a.y + 0.5 * my + 0.25 * b.y;
-      cctx.fillStyle = '#04060a';
+      cctx.fillStyle = '#070b28';
       cctx.beginPath(); cctx.arc(lx, ly, 11, 0, Math.PI * 2); cctx.fill();
       cctx.strokeStyle = col; cctx.lineWidth = 1.3; cctx.stroke();
       cctx.fillStyle = col;
@@ -183,7 +183,7 @@
       cctx.save();
       cctx.beginPath();
       cctx.roundRect(n.x - 76, n.y - 34, 152, 68, 4);
-      cctx.fillStyle = '#070a10';
+      cctx.fillStyle = '#080c2a';
       cctx.strokeStyle = sel ? '#fff' : n.color;
       cctx.lineWidth = sel ? 2 : 1.2;
       cctx.fill(); cctx.stroke();
@@ -477,15 +477,17 @@
     for (let r = 0; r < ROWS; r++) {
       for (let c = 0; c < COLS; c++) {
         const val = grid[r][c];
-        let fill = '#070a10';
-        if (val === 1) fill = '#0284c7';
-        else if (val === 2) fill = 'rgba(245, 158, 11, 0.28)';
-        else if (val === 3) { fill = '#38bdf8'; formal++; }
-        else if (val === 4) { fill = '#ff5a36'; informal++; }
-        else if (val === 5) { fill = '#2dd4bf'; green++; }
+        let fill = 'rgba(120, 145, 255, 0.05)';
+        if (val === 1) fill = 'rgba(61, 107, 255, 0.85)';
+        else if (val === 2) fill = 'rgba(122, 108, 255, 0.16)';
+        else if (val === 3) { fill = '#a9c2ff'; formal++; }
+        else if (val === 4) { fill = '#ff6b5a'; informal++; }
+        else if (val === 5) { fill = '#5fe0b0'; green++; }
 
         actx.fillStyle = fill;
-        actx.fillRect(c * CW + 0.6, r * CH + 0.6, CW - 1.2, CH - 1.2);
+        const g = Math.max(1.5, CW * 0.12), rx = c * CW + g / 2, ry = r * CH + g / 2;
+        if (actx.roundRect) { actx.beginPath(); actx.roundRect(rx, ry, CW - g, CH - g, Math.min(5, CW * 0.22)); actx.fill(); }
+        else actx.fillRect(rx, ry, CW - g, CH - g);
 
         if (val === 3 || val === 4) {
           const cx = (c + 0.5) * CW, cy = (r + 0.5) * CH;
@@ -498,14 +500,14 @@
 
     if (abmShowNet.checked) {
       actx.save();
-      actx.strokeStyle = 'rgba(167, 139, 250, 0.6)';
+      actx.strokeStyle = 'rgba(190, 175, 255, 0.7)'; actx.setLineDash([5, 5]);
       actx.lineWidth = 1.6;
       for (let i = 0; i < careNodes.length - 1; i++) {
         actx.beginPath(); actx.moveTo(careNodes[i].x, careNodes[i].y); actx.lineTo(careNodes[i + 1].x, careNodes[i + 1].y); actx.stroke();
       }
       careNodes.forEach((cn) => {
         actx.beginPath(); actx.arc(cn.x, cn.y, 7, 0, Math.PI * 2);
-        actx.fillStyle = '#a78bfa'; actx.fill();
+        actx.setLineDash([]); actx.shadowColor = '#9b8cff'; actx.shadowBlur = 18; actx.fillStyle = '#9b8cff'; actx.fill(); actx.shadowBlur = 0;
         actx.strokeStyle = '#fff'; actx.lineWidth = 1.5; actx.stroke();
       });
       actx.restore();
@@ -513,7 +515,7 @@
 
     actx.fillStyle = '#ffffff';
     agents.forEach((ag) => { actx.beginPath(); actx.arc(ag.x, ag.y, 2.2, 0, Math.PI * 2); actx.fill(); });
-    actx.fillStyle = '#7dd3fc';
+    actx.fillStyle = 'rgba(160, 200, 255, 0.85)';
     floodParticles.forEach((fp) => { actx.beginPath(); actx.arc(fp.x, fp.y, 3.8, 0, Math.PI * 2); actx.fill(); });
 
     if (tick % 8 === 0) {

@@ -287,7 +287,7 @@
 
         // Core shape (circle in real, square in model!)
         ectx.globalAlpha = hi ? 1 : 0.35;
-        ectx.fillStyle = '#05070b';
+        ectx.fillStyle = '#080c2a';
         ectx.strokeStyle = epMode === 'model' ? '#38bdf8' : n.color;
         ectx.lineWidth = activeId === n.id ? 2.4 : 1.5;
         if (epMode === 'model') {
@@ -491,7 +491,7 @@
 
         // Output Node Emblem
         mctx.globalAlpha = active ? 1 : 0.3;
-        mctx.fillStyle = '#05070b';
+        mctx.fillStyle = '#080c2a';
         mctx.strokeStyle = o.col;
         mctx.lineWidth = 2;
         mctx.beginPath(); mctx.arc(o.x - 24, o.y, 13, 0, Math.PI * 2); mctx.fill(); mctx.stroke();
