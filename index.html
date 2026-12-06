@@ -517,31 +517,72 @@
       </div>
 
       <div class="sim-hud">
-        <div class="ctrl-min"><label for="s61-dens"><span>Impermeabilización u₁</span><output id="o61-dens">65%</output></label><input type="range" id="s61-dens" min="15" max="95" value="65"></div>
-        <div class="ctrl-min"><label for="s61-green"><span>Infra. Verde / SUDS u₂</span><output id="o61-green">30%</output></label><input type="range" id="s61-green" min="0" max="100" value="30"></div>
-        <div class="ctrl-min"><label for="s61-studies"><span>Estudios 1:2.000 u₃</span><output id="o61-studies">35%</output></label><input type="range" id="s61-studies" min="0" max="100" value="35"></div>
-        <div class="ctrl-min"><label for="s61-gov"><span>Gobernanza u₄</span><output id="o61-gov">25%</output></label><input type="range" id="s61-gov" min="0" max="100" value="25"></div>
+        <div class="ctrl-min"><label for="s61-dens"><span>Urbanización del suelo de expansión u₁</span><output id="o61-dens">65%</output></label><input type="range" id="s61-dens" min="0" max="100" value="65"></div>
+        <div class="ctrl-min"><label for="s61-green"><span>Área nueva en SUDS / verde u₂</span><output id="o61-green">30%</output></label><input type="range" id="s61-green" min="0" max="100" value="30"></div>
+        <div class="ctrl-min"><label for="s61-studies"><span>Cobertura de estudios 1:2.000 u₃</span><output id="o61-studies">35%</output></label><input type="range" id="s61-studies" min="0" max="100" value="35"></div>
+        <div class="ctrl-min"><label for="s61-gov"><span>Control de ocupación (gobernanza) u₄</span><output id="o61-gov">25%</output></label><input type="range" id="s61-gov" min="0" max="100" value="25"></div>
       </div>
 
       <div class="kpi-line">
-        <div><span>Eficiencia</span><b id="m61-eff" style="color:var(--cyan);">0</b></div>
-        <div><span>Resiliencia</span><b id="m61-res" style="color:var(--teal);">0</b></div>
-        <div><span>Desacople Ackoff</span><b id="m61-mis" style="color:var(--coral);">0%</b></div>
-        <div><span>Informalidad</span><b id="m61-inf" style="color:var(--amber);">0%</b></div>
+        <div><span>Suelo habilitado</span><b id="m61-eff" style="color:var(--cyan);">0</b></div>
+        <div><span>Caudal pico Tr 100</span><b id="m61-res" style="color:var(--teal);">0</b></div>
+        <div><span>Desacople año 12</span><b id="m61-mis" style="color:var(--coral);">0%</b></div>
+        <div><span>Ocupación informal</span><b id="m61-inf" style="color:var(--amber);">0%</b></div>
         <div id="s61-diagnosis" style="flex:1; min-width:260px; font-size:12.5px; color:var(--text-2); border-left:2px solid var(--amber); padding-left:14px; align-self:center;"></div>
       </div>
 
       <div class="lay rev">
 <div class="vis">
 <div class="grid-2">
-        <div class="stage-box"><canvas id="tradeoff-canvas" class="crisp-canvas" width="460" height="310"></canvas></div>
-        <div class="stage-box"><canvas id="trajectory-canvas" class="crisp-canvas" width="460" height="310"></canvas></div>
+        <figure class="stage-box chart-box" id="s61-pareto">
+          <figcaption><b>Trade-off (Kroes)</b> · 1.331 políticas graficadas; frontera de no dominadas calculada sobre 9.261</figcaption>
+        </figure>
+        <figure class="stage-box chart-box" id="s61-tray">
+          <figcaption><b>Desacople (Ackoff)</b> · ocupación planeada frente a la real simulada</figcaption>
+        </figure>
       </div>
+      <details class="supuestos" open>
+        <summary>Modelo, ecuaciones y supuestos</summary>
+        <div class="sup-grid">
+          <div>
+            <h5>Áreas medidas en el POT (Decreto 555 de 2021)</h5>
+            <table>
+              <tr><td>Suelo urbano A<sub>U</sub></td><td><span id="s61-aU">…</span> ha</td></tr>
+              <tr><td>Suelo de expansión A<sub>E</sub></td><td><span id="s61-aE">…</span> ha</td></tr>
+              <tr><td>Amenaza por inundación en suelo no urbano A<sub>Z</sub></td><td><span id="s61-aZ">…</span> ha</td></tr>
+              <tr><td>Amenaza por inundación total (encuadre)</td><td><span id="s61-aZt">…</span> ha</td></tr>
+            </table>
+            <p class="sup-n">Medidas sobre las capas oficiales de Datos Abiertos Bogotá; A<sub>Z</sub> por muestreo a 40 m.</p>
+          </div>
+          <div>
+            <h5>Ecuaciones</h5>
+            <p class="eq">H = (u₁·A<sub>E</sub> + m·u₃·A<sub>Z</sub>)·(1 − κ·u₂)</p>
+            <p class="eq">C̄ = [C<sub>U</sub>·A<sub>U</sub> + C<sub>imp</sub>·(1 − η·u₂)·H + C<sub>v</sub>·(A<sub>E</sub> + A<sub>Z</sub> − H)] / (A<sub>U</sub> + A<sub>E</sub> + A<sub>Z</sub>)</p>
+            <p class="eq">ΔQ<sub>p</sub> = C̄ / C̄<sub>0</sub> − 1 &nbsp;(método racional, Q = C·i·A; misma tormenta y cuenca)</p>
+            <p class="eq">I<sub>t</sub> = I<sub>t−1</sub> + φ·(1 − u₄)·max(0, A<sub>E</sub>/12 − H/12)</p>
+            <p class="eq">Desacople = I<sub>12</sub> / (H + I<sub>12</sub>)</p>
+          </div>
+          <div>
+            <h5>Parámetros</h5>
+            <table>
+              <tr><td>C<sub>imp</sub> asfalto y cubiertas</td><td>0,95</td></tr>
+              <tr><td>C<sub>v</sub> zonas verdes, buena condición</td><td>0,34</td></tr>
+              <tr><td>C<sub>U</sub> urbano consolidado</td><td>0,75 *</td></tr>
+              <tr><td>κ suelo nuevo ocupado por SUDS</td><td>0,15 *</td></tr>
+              <tr><td>η reducción de escorrentía por SUDS</td><td>0,5 *</td></tr>
+              <tr><td>m fracción mitigable del área estudiada</td><td>0,5 *</td></tr>
+              <tr><td>φ demanda no atendida que va a informalidad</td><td>0,6 *</td></tr>
+              <tr><td>Demanda de suelo en 12 años</td><td>A<sub>E</sub> *</td></tr>
+            </table>
+            <p class="sup-n">C<sub>imp</sub> y C<sub>v</sub>: Chow, Maidment y Mays (1988), <i>Applied Hydrology</i>, tabla 15.1.1, Tr = 100 años. * Supuestos del modelo, ajustables con datos municipales.</p>
+          </div>
+        </div>
+      </details>
 </div>
 <aside class="txt">
   <p class="txt-kicker">Modelos centralizados</p>
-  <div class="txt-item"><h4>Trade-off (Kroes)</h4><p>Todo diseño de ingeniería negocia objetivos en conflicto: maximizar la eficiencia del suelo reduce la resiliencia hídrica. La frontera de Pareto muestra el mejor equilibrio posible para cada combinación de políticas.</p></div>
-  <div class="txt-item"><h4>Desacople por conflicto (Ackoff)</h4><p>Cuando el plan optimiza una sola parte del sistema, el conjunto empeora. El indicador de desacople mide la distancia entre lo que el POT prevé y lo que el territorio hace.</p></div>
+  <div class="txt-item"><h4>Trade-off (Kroes)</h4><p>Todo diseño negocia objetivos en conflicto. Aquí se evalúan exhaustivamente 1.331 combinaciones de política sobre las áreas reales del POT: ninguna política de la frontera puede ganar suelo edificable sin aumentar el caudal pico.</p></div>
+  <div class="txt-item"><h4>Desacople (Ackoff)</h4><p>Cuando el plan habilita menos suelo del que la ciudad demanda, la diferencia no desaparece: se ocupa por fuera del plan. La brecha entre ocupación planeada y real es el desacople.</p></div>
   <div class="txt-item"><h4>Cómo usarlo</h4><p>Mueve las cuatro palancas de política (impermeabilización, SUDS, estudios 1:2.000 y gobernanza) y observa la trayectoria del sistema a 12 años.</p></div>
   
 </aside>
@@ -713,5 +754,6 @@
   <script src="escenas-mapa.js"></script>
   <script src="mot-tree.js"></script>
   <script src="abm-real.js"></script>
+  <script src="sim61-real.js"></script>
 </body>
 </html>
