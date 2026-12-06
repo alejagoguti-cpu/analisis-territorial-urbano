@@ -471,7 +471,7 @@
           <h2>Red causal animada <strong>(CLD)</strong></h2>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-sm" id="cld-mode-btn">Cambiar a Enfoque SUDS (Bucle B)</button>
+          <button type="button" class="btn btn-sm" id="cld-mode-btn">Cambiar a enfoque SUDS</button>
           <button type="button" class="btn btn-white btn-sm" id="cld-pulse-btn">Propagar Pulso</button>
           <button type="button" class="btn btn-sm" data-open-doc="doc-sec-5">Sintaxis 5.1 / 5.2 ↗</button>
         </div>
@@ -483,22 +483,22 @@
   <div class="txt-item"><h4>Variables</h4><p>Magnitudes que pueden aumentar o disminuir: superficie impermeable, volumen de escorrentía, capacidad hidráulica del cauce, inversión municipal en mitigación.</p></div>
   <div class="txt-item"><h4>Polaridades</h4><p>Una flecha <b>(+)</b> indica que ambas variables se mueven en la misma dirección. Una flecha <b>(−)</b> indica una relación inversa.</p></div>
   <div class="txt-item"><h4>Bucles</h4><p><b>Reforzador (R)</b>: número par de relaciones negativas; amplifica hasta el crecimiento o el colapso. <b>Balanceador (B)</b>: número impar; se autorregula y busca equilibrio.</p></div>
-  <div class="txt-item"><h4>El ciclo de impermeabilización</h4><p>Más suelo urbano → más impermeabilización → mayor caudal pico → se supera el cauce → más inundaciones. Canalizar acelera el agua y transfiere el pico aguas abajo, a los municipios vecinos de la misma cuenca.</p></div>
+  <div class="txt-item"><h4>Anclado al territorio</h4><p>Cada variable está en un lugar real de la cuenca baja del Tunjuelo, del suelo de expansión hasta la entrega al río Bogotá, y lleva un indicador medido en el POT. El tipo de cada bucle no se escribe a mano: se calcula contando las relaciones negativas del ciclo.</p></div>
   
 </aside>
 <div class="vis">
 <div class="stage-box">
-        <canvas id="cld-canvas" class="crisp-canvas" width="1180" height="460" style="cursor:pointer;"></canvas>
+        <canvas id="cld-canvas" class="crisp-canvas" style="cursor:pointer; width:100%; display:block;" aria-label="Diagrama causal anclado a la cuenca real del río Tunjuelo"></canvas>
       </div>
       <div class="hud-bar">
         <div style="display:flex; gap:16px; flex-wrap:wrap;">
-          <span class="leg"><span class="dot" style="background:#38bdf8;"></span>(+) Misma dirección</span>
-          <span class="leg"><span class="dot" style="background:#ff5a36;"></span>(−) Relación inversa</span>
-          <span class="leg"><span class="dot" style="background:#f59e0b;"></span>(R) Par de (−)</span>
-          <span class="leg"><span class="dot" style="background:#2dd4bf;"></span>(B) Impar de (−)</span>
+          <span class="leg"><span class="dot" style="background:#8fb4ff;"></span>(+) misma dirección</span>
+          <span class="leg"><span class="dot" style="background:#e66767;"></span>(−) relación inversa (línea discontinua)</span>
+          <span class="leg"><span class="dot" style="background:#5fb3ff;"></span>Ríos · amenaza POT de fondo</span>
         </div>
-        <span id="cld-status-text" style="color:#fff;">MODO: MECANICISTA (TRANSFERENCIA AGUAS ABAJO)</span>
+        <span id="cld-status-text" style="color:#fff;">ENFOQUE MECANICISTA · CANALIZACIÓN</span>
       </div>
+      <div class="cld-loops" id="cld-loops" aria-live="polite"></div>
 </div>
 </div>
     </section>
@@ -778,13 +778,13 @@
     </div>
   </footer>
   <script src="app.js"></script>
-  <script src="simulators.js"></script>
-  <script src="redesign.js"></script>
+    <script src="redesign.js"></script>
   <script src="mapa.js"></script>
   <script src="escenas-mapa.js"></script>
   <script src="mot-tree.js"></script>
   <script src="abm-real.js"></script>
   <script src="sim61-real.js"></script>
+  <script src="cld-real.js"></script>
   <script src="transiciones.js"></script>
 </body>
 </html>
