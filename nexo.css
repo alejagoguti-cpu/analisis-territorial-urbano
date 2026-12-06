@@ -1,0 +1,383 @@
+/* ==========================================================================
+   nexo.css — NEXO / Observatorio Urbano · Obsidiana Puro (#000)
+   Estética Urban Decoders: mapa real a pantalla completa (100vh), líneas 1px,
+   cero ruido visual, tipografía Manrope + JetBrains Mono y HUD flotante.
+   ========================================================================== */
+
+:root {
+  --bg: #000000;
+  --hud: rgba(4, 6, 10, 0.86);
+  --hud-solid: #05070b;
+  --text: #f5f7fa;
+  --text-2: rgba(245, 247, 250, 0.72);
+  --muted: rgba(245, 247, 250, 0.44);
+  --line: rgba(255, 255, 255, 0.11);
+  --line-2: rgba(255, 255, 255, 0.24);
+  --cyan: #38bdf8;
+  --teal: #2dd4bf;
+  --coral: #ff5a36;
+  --amber: #f59e0b;
+  --violet: #a78bfa;
+
+  color-scheme: dark;
+  scrollbar-color: #1f2937 #000;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: var(--text);
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+/* ── Mapa Real a Pantalla Completa ── */
+#nx-map-stage {
+  position: fixed;
+  inset: 52px 0 0 56px;
+  background: #000;
+  z-index: 1;
+}
+#nx-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* ── Riel Izquierdo (56px) ── */
+.nx-rail {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: 56px;
+  z-index: 30;
+  background: #000;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  gap: 8px;
+}
+
+.nx-mark {
+  width: 32px; height: 32px;
+  border: 1px solid var(--line-2);
+  border-radius: 3px;
+  background: #000;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 7px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+.nx-mark i { background: #fff; display: block; border-radius: 1px; }
+.nx-mark i:first-child { background: var(--cyan); }
+.nx-mark:hover { border-color: var(--cyan); }
+
+.nx-rbtn {
+  width: 36px; height: 36px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.18s;
+}
+.nx-rbtn:hover { color: #fff; border-color: var(--line); }
+.nx-rbtn.active {
+  color: #000;
+  background: #fff;
+  border-color: #fff;
+}
+.nx-rsep { width: 22px; height: 1px; background: var(--line); margin: 4px 0; }
+.nx-rtag { margin-top: auto; font-size: 9px; letter-spacing: 0.16em; color: var(--muted); }
+
+/* ── Barra Superior (52px) ── */
+.nx-top {
+  position: fixed;
+  top: 0; left: 56px; right: 0;
+  height: 52px;
+  z-index: 25;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 16px;
+}
+
+.nx-brand {
+  display: flex; align-items: baseline; gap: 10px; white-space: nowrap;
+}
+.nx-brand strong { font-size: 14px; letter-spacing: 0.14em; color: #fff; }
+.nx-brand span { font-size: 10px; letter-spacing: 0.14em; color: var(--muted); }
+
+.nx-nav {
+  display: flex; align-items: center; gap: 2px; height: 100%;
+}
+.nx-nav button {
+  height: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nx-nav button:hover { color: #fff; }
+.nx-nav button.active { color: #fff; border-bottom-color: var(--cyan); }
+@media (max-width: 960px) { .nx-nav { display: none; } }
+
+.nx-top-right { display: flex; align-items: center; gap: 10px; }
+
+.nx-live {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 9.5px; letter-spacing: 0.14em; color: var(--teal);
+  padding: 4px 10px; border: 1px solid rgba(45, 212, 191, 0.3); border-radius: 2px;
+  white-space: nowrap;
+}
+.nx-live i { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+@media (max-width: 640px) { .nx-live { display: none; } }
+
+.nx-btn {
+  background: transparent;
+  border: 1px solid var(--line-2);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 11px;
+  border-radius: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s, background 0.18s, color 0.18s;
+}
+.nx-btn:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+.nx-btn.primary { background: #fff; color: #000; border-color: #fff; font-weight: 700; }
+.nx-btn.primary:hover { background: var(--cyan); border-color: var(--cyan); }
+
+/* ── HUD Inferior Izquierdo (Capas GIS + Zoom + Hover) ── */
+.nx-hud-bl {
+  position: fixed;
+  left: 72px;
+  bottom: 18px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100vw - 490px);
+}
+body.drawer-closed .nx-hud-bl { max-width: calc(100vw - 92px); }
+
+.nx-hover-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  background: var(--hud);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 10.5px;
+  color: var(--text);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.nx-layer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 9px;
+  background: var(--hud);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+}
+
+.nx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+.nx-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--lc, var(--cyan)); opacity: 0.35; }
+.nx-chip.on { color: #fff; border-color: color-mix(in srgb, var(--lc, var(--cyan)) 70%, transparent); background: rgba(255, 255, 255, 0.06); }
+.nx-chip.on i { opacity: 1; box-shadow: 0 0 7px var(--lc, var(--cyan)); }
+
+.nx-zsep { width: 1px; height: 18px; background: var(--line); margin: 0 3px; }
+.nx-zbtn {
+  background: transparent; border: 1px solid var(--line); color: #fff;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  padding: 4px 8px; border-radius: 2px; cursor: pointer;
+}
+.nx-zbtn:hover { border-color: #fff; }
+
+/* ── Inspector Derecho Obsidiana (390px) ── */
+.nx-drawer {
+  position: fixed;
+  top: 52px; right: 0; bottom: 0;
+  width: 396px;
+  max-width: calc(100vw - 56px);
+  z-index: 22;
+  background: rgba(3, 5, 8, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-left: 1px solid var(--line-2);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+body.drawer-closed .nx-drawer { transform: translateX(100%); }
+
+.nx-drawer-head {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.nx-crumb { font-size: 9.5px; letter-spacing: 0.16em; color: var(--cyan); text-transform: uppercase; display: block; margin-bottom: 5px; }
+.nx-drawer-head h1 { margin: 0 0 4px; font-size: 22px; font-weight: 300; letter-spacing: -0.02em; color: #fff; }
+.nx-drawer-head h1 strong { font-weight: 700; }
+.nx-drawer-head p { margin: 0; font-size: 12.5px; color: var(--text-2); line-height: 1.45; }
+
+.nx-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* KPI Strip inside Drawer */
+.nx-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.nx-kpi { padding: 12px 6px 12px 0; }
+.nx-kpi b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 600; color: #fff; }
+.nx-kpi span { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
+
+/* Proportional Bars */
+.nx-bars { display: flex; flex-direction: column; gap: 9px; }
+.nx-bar-row .top { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-2); margin-bottom: 4px; }
+.nx-bar-row .top b { color: #fff; font-weight: 600; }
+.nx-bar-track { height: 3px; background: rgba(255, 255, 255, 0.1); }
+.nx-bar-track i { display: block; height: 100%; }
+
+/* Priority note */
+.nx-prio {
+  border-left: 2px solid var(--cyan);
+  padding: 6px 0 6px 12px;
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.nx-prio small { display: block; font-size: 9.5px; letter-spacing: 0.14em; color: var(--cyan); margin-bottom: 3px; }
+
+/* Overview Module List */
+.nx-mod-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.nx-mod-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s, padding-left 0.16s;
+}
+.nx-mod-item:hover { background: rgba(255, 255, 255, 0.04); padding-left: 8px; }
+.nx-mod-item .code { font-size: 10px; color: var(--cyan); display: block; margin-bottom: 2px; }
+.nx-mod-item strong { font-size: 14px; font-weight: 600; display: block; }
+.nx-mod-item small { font-size: 11px; color: var(--muted); display: block; }
+.nx-mod-item .val { font-size: 12px; color: #fff; text-align: right; white-space: nowrap; }
+
+/* Data Table inside Drawer */
+.nx-tbl-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.nx-search {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-2);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 4px;
+}
+.nx-search:focus { outline: none; border-bottom-color: var(--cyan); }
+
+.nx-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.nx-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 0.14s, padding-left 0.14s;
+}
+.nx-row:hover { background: rgba(56, 189, 248, 0.08); padding-left: 6px; }
+.nx-row.on { background: rgba(56, 189, 248, 0.16); border-left: 2px solid var(--cyan); padding-left: 8px; }
+.nx-row strong { display: block; font-size: 12.5px; color: #fff; font-weight: 600; }
+.nx-row small { display: block; font-size: 10.5px; color: var(--muted); }
+.nx-row .m { font-size: 11.5px; color: var(--cyan); font-weight: 600; white-space: nowrap; }
+
+.nx-drawer-foot {
+  padding: 11px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 780px) {
+  .nx-hud-bl { left: 64px; right: 10px; max-width: none; bottom: 10px; }
+  .nx-drawer { width: calc(100vw - 56px); }
+}

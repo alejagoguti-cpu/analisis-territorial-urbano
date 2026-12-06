@@ -1,8 +1,7 @@
 /* ==========================================================================
-   nexo-app.js — Observatorio Geoespacial REAL NEXO (Bogotá · POT Decreto 555)
-   Conecta directamente con window.MapaBogota + datos/bogota.json para renderizar
-   mapas reales interactivos, capas GIS conmutables, KPIs calculados de la
-   geometría real, tablas buscables con vuelo en mapa y exportación CSV.
+   nexo-app.js — NEXO / Observatorio Urbano · Full-Viewport Obsidian GIS
+   Mapa real de Bogotá (POT 555) a 100vh + HUD flotante de capas + Inspector
+   derecho con KPIs reales, búsqueda, vuelo al clic y exportación CSV.
    ========================================================================== */
 
 (() => {
@@ -11,20 +10,19 @@
 
   const { Mapa, load } = window.MapaBogota;
   const fmt = (n, d = 0) => Number(n).toLocaleString('es-CO', { maximumFractionDigits: d, minimumFractionDigits: d });
-  const isStandalone = root.dataset.standalone === 'true';
 
   const LAYER_META = {
-    suelo: { label: 'Suelo POT', col: '#9b8cff' },
-    eep: { label: 'Estructura Ecológica', col: '#5fe0b0' },
-    humedal: { label: 'Humedales', col: '#5fd4e6' },
-    rios: { label: 'Ríos', col: '#5fb3ff' },
-    inund: { label: 'Amenaza Inundación', col: '#ff6b5a' },
-    upl: { label: 'UPL', col: '#a9bcff' },
-    metro: { label: 'Red Metro', col: '#ffb547' },
-    ferrea: { label: 'Red Férrea', col: '#e6ecff' },
-    cable: { label: 'Cables Aéreos', col: '#ff8f7a' },
-    tm: { label: 'TransMilenio', col: '#7cc4ff' },
-    cuidado: { label: 'Manzanas Cuidado', col: '#ff8f7a' }
+    suelo: { label: 'Suelo POT', col: '#38bdf8' },
+    eep: { label: 'EEP', col: '#2dd4bf' },
+    humedal: { label: 'Humedales', col: '#22d3ee' },
+    rios: { label: 'Ríos', col: '#60a5fa' },
+    inund: { label: 'Inundación', col: '#ff5a36' },
+    upl: { label: '32 UPL', col: '#cbd5e1' },
+    metro: { label: 'Metro', col: '#f59e0b' },
+    ferrea: { label: 'Férrea', col: '#f8fafc' },
+    cable: { label: 'Cables', col: '#ff8a75' },
+    tm: { label: 'TransMilenio', col: '#94a3b8' },
+    cuidado: { label: 'Cuidado', col: '#a78bfa' }
   };
 
   function bboxOf(feats) {
@@ -37,474 +35,370 @@
       }));
     });
     if (!isFinite(x0)) return { cx: 17000, cy: 21000, w: 30000 };
-    return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: Math.max(2200, Math.max(x1 - x0, (y1 - y0) * 1.45) * 1.25) };
+    return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: Math.max(2200, Math.max(x1 - x0, (y1 - y0) * 1.4) * 1.35) };
   }
 
-  let geo = null;
-  let cityView = { cx: 17000, cy: 21000, w: 30000 };
-  let activeMap = null;
+  function buildSubs(d) {
+    const S = d.stats, C = d.capas;
+    const lineKm = (f) => f.g.reduce((a, l) => a + l.reduce((s, p, k) => k ? s + Math.hypot(p[0] - l[k - 1][0], p[1] - l[k - 1][1]) : 0, 0), 0) / 1000;
 
+    return {
+      '01': {
+        code: '01', name: 'Físico-Hídrico', domain: 'POMCA · EEP · AMENAZA',
+        subtitle: 'Estructura Ecológica Principal, red hídrica y amenaza por inundación.',
+        defaultLayers: ['suelo', 'eep', 'humedal', 'rios', 'inund'],
+        availableLayers: ['suelo', 'eep', 'humedal', 'rios', 'inund', 'upl'],
+        kpis: [
+          { v: `${fmt(S.eep, 1)} km²`, l: 'EEP oficial' },
+          { v: `${fmt(S.inund, 1)} km²`, l: 'Amenaza inund.' },
+          { v: `${S.humedales} · ${S.rios}`, l: 'Humedales / Ríos' }
+        ],
+        bars: [
+          { l: 'Estructura Ecológica (EEP)', v: `${fmt(S.eep, 1)} km²`, pct: Math.min(100, (S.eep / (S.urbano + S.eep)) * 100), col: '#2dd4bf' },
+          { l: 'Amenaza Inundación (Cat. 1–3)', v: `${fmt(S.inund, 1)} km²`, pct: Math.min(100, (S.inund / S.eep) * 100), col: '#ff5a36' }
+        ],
+        priority: 'Cruzar la mancha real de inundación con bordes urbanos y exigir estudios detallados 1:2.000 (Decreto 1077/15).',
+        rows: [...C.rios]
+          .map((r, i) => ({ id: `r-${i}`, name: r.n || `Cauce ${i + 1}`, sub: 'Red hídrica POT', metric: `${fmt(lineKm(r), 1)} km`, view: bboxOf([r]) }))
+          .sort((a, b) => parseFloat(b.metric.replace(',', '.')) - parseFloat(a.metric.replace(',', '.')))
+          .slice(0, 14)
+      },
+      '02': {
+        code: '02', name: 'Uso del Suelo', domain: 'POT 555 · SUELO Y UPL',
+        subtitle: 'Clasificación real del suelo urbano, expansión y 32 Unidades de Planeamiento Local.',
+        defaultLayers: ['suelo', 'upl', 'eep'],
+        availableLayers: ['suelo', 'upl', 'eep', 'inund', 'rios', 'cuidado'],
+        kpis: [
+          { v: `${fmt(S.urbano, 1)} km²`, l: 'Suelo urbano' },
+          { v: `${fmt(S.expansion, 1)} km²`, l: 'Expansión' },
+          { v: `${S.upl} UPL`, l: 'Unidades locales' }
+        ],
+        bars: [
+          { l: 'Suelo Urbano Consolidado', v: `${fmt(S.urbano, 1)} km²`, pct: Math.min(100, (S.urbano / (S.urbano + S.eep + S.expansion)) * 100), col: '#38bdf8' },
+          { l: 'Estructura Ecológica Principal', v: `${fmt(S.eep, 1)} km²`, pct: Math.min(100, (S.eep / (S.urbano + S.eep + S.expansion)) * 100), col: '#2dd4bf' },
+          { l: 'Suelo de Expansión', v: `${fmt(S.expansion, 1)} km²`, pct: Math.max(6, (S.expansion / (S.urbano + S.eep + S.expansion)) * 100), col: '#f59e0b' }
+        ],
+        priority: 'Contrastar densidad por UPL frente a zonas de amenaza hídrica y cobertura de equipamientos.',
+        rows: [...C.upl]
+          .sort((a, b) => b.area - a.area)
+          .map((u, i) => ({ id: `u-${i}`, name: u.n || `UPL ${i + 1}`, sub: 'Unidad de Planeamiento Local', metric: `${fmt(u.area / 1e6, 2)} km²`, view: bboxOf([u]) }))
+      },
+      '03': {
+        code: '03', name: 'Movilidad', domain: 'RED MULTIMODAL · POT 555',
+        subtitle: 'Red metro proyectada, corredores férreos, cables aéreos y troncales TransMilenio.',
+        defaultLayers: ['suelo', 'tm', 'ferrea', 'metro', 'cable'],
+        availableLayers: ['suelo', 'metro', 'ferrea', 'cable', 'tm', 'upl'],
+        kpis: [
+          { v: `${fmt(S.metroKm, 1)} km`, l: `Metro (${S.metroN})` },
+          { v: `${fmt(S.tmKm, 1)} km`, l: 'TransMilenio' },
+          { v: `${fmt(S.ferreaKm, 1)} km`, l: `Férrea · ${S.cableN} cab.` }
+        ],
+        bars: [
+          { l: 'Troncales TransMilenio', v: `${fmt(S.tmKm, 1)} km`, pct: 100, col: '#94a3b8' },
+          { l: 'Red Metro Proyectada', v: `${fmt(S.metroKm, 1)} km`, pct: Math.min(100, (S.metroKm / S.tmKm) * 100), col: '#f59e0b' },
+          { l: 'Red Férrea Regional', v: `${fmt(S.ferreaKm, 1)} km`, pct: Math.min(100, (S.ferreaKm / S.tmKm) * 100), col: '#f8fafc' },
+          { l: 'Cables Aéreos', v: `${fmt(S.cableKm, 1)} km`, pct: Math.max(8, (S.cableKm / S.tmKm) * 100), col: '#ff8a75' }
+        ],
+        priority: 'Integrar corredores férreos y cables con movilidad activa para reducir tiempos en bordes periféricos.',
+        rows: [
+          ...C.metro.map((m, i) => ({ id: `m-${i}`, name: m.n || `Metro ${i + 1}`, sub: 'Red Metro Proyectada', metric: `${fmt(m.len / 1000, 1)} km`, view: bboxOf([m]) })),
+          ...C.cable.map((cb, i) => ({ id: `c-${i}`, name: cb.n || `Cable ${i + 1}`, sub: 'Cable Aéreo', metric: `${fmt(lineKm(cb), 1)} km`, view: bboxOf([cb]) }))
+        ]
+      },
+      '04': {
+        code: '04', name: 'Gobernanza', domain: 'SISTEMA DEL CUIDADO · UPL',
+        subtitle: 'Manzanas del Cuidado existentes y proyectadas articuladas con 32 UPL.',
+        defaultLayers: ['suelo', 'upl', 'cuidado'],
+        availableLayers: ['suelo', 'upl', 'cuidado', 'metro', 'eep'],
+        kpis: [
+          { v: `${S.cuidado}`, l: 'Manzanas totales' },
+          { v: `${S.cuidadoExist}`, l: 'En operación' },
+          { v: `${S.cuidado - S.cuidadoExist}`, l: 'Proyectadas' }
+        ],
+        bars: [
+          { l: 'Existentes en operación', v: `${S.cuidadoExist} nodos`, pct: (S.cuidadoExist / S.cuidado) * 100, col: '#2dd4bf' },
+          { l: 'Proyectadas POT 555', v: `${S.cuidado - S.cuidadoExist} nodos`, pct: ((S.cuidado - S.cuidadoExist) / S.cuidado) * 100, col: '#a78bfa' }
+        ],
+        priority: 'Priorizar Manzanas del Cuidado en UPL con mayor brecha de acceso y alta participación ciudadana.',
+        rows: C.cuidado.map((c, i) => ({
+          id: `k-${i}`, name: c.n || `Manzana ${i + 1}`,
+          sub: `${c.e || 'Proyectada'} · ${c.l || 'Bogotá D.C.'}`,
+          metric: c.e === 'Existente' ? 'ACTIVA' : 'POT 555',
+          view: { cx: c.x, cy: c.y, w: 3600 }
+        }))
+      }
+    };
+  }
+
+  let geo = null, SUBS = null, map = null;
+  let cityView = { cx: 17000, cy: 21000, w: 32000 };
   const initHash = location.hash.replace('#', '');
   let view = ['01', '02', '03', '04'].includes(initHash) ? initHash : 'panel';
   let activeLayers = [];
   let selectedId = null;
   let searchQ = '';
 
-  function buildSubsystems(d) {
-    const S = d.stats, C = d.capas;
+  function buildShell() {
+    root.innerHTML = `
+      <aside class="nx-rail" aria-label="Subsistema NEXO">
+        <button type="button" class="nx-mark" data-nav="panel" title="NEXO Panel"><i></i><i></i><i></i><i></i></button>
+        <button type="button" class="nx-rbtn" data-nav="panel" title="Panel general">⊞</button>
+        <span class="nx-rsep"></span>
+        <button type="button" class="nx-rbtn mono" data-nav="01" title="01 Físico-Hídrico">01</button>
+        <button type="button" class="nx-rbtn mono" data-nav="02" title="02 Uso del Suelo">02</button>
+        <button type="button" class="nx-rbtn mono" data-nav="03" title="03 Movilidad">03</button>
+        <button type="button" class="nx-rbtn mono" data-nav="04" title="04 Gobernanza">04</button>
+        <span class="nx-rtag mono">BOG</span>
+      </aside>
 
-    // 01: Real rivers + flood threat
-    const riosTop = [...C.rios]
-      .map((r, i) => ({
-        id: `rio-${i}`,
-        name: r.n || `Cauce ${i + 1}`,
-        type: 'Río / Quebrada',
-        metric: `${fmt(r.g.reduce((a, l) => a + l.reduce((s, p, k) => k ? s + Math.hypot(p[0] - l[k - 1][0], p[1] - l[k - 1][1]) : 0, 0), 0) / 1000, 1)} km`,
-        status: 'Conectividad hídrica',
-        view: bboxOf([r])
-      }))
-      .sort((a, b) => parseFloat(b.metric.replace(',', '.')) - parseFloat(a.metric.replace(',', '.')))
-      .slice(0, 10);
-
-    // 02: Real UPLs by area + soil classes
-    const uplRows = [...C.upl]
-      .sort((a, b) => b.area - a.area)
-      .map((u, i) => ({
-        id: `upl-${i}`,
-        name: u.n || `UPL ${i + 1}`,
-        type: 'Unidad de Planeamiento Local',
-        metric: `${fmt(u.area / 1e6, 2)} km²`,
-        status: 'POT Decreto 555',
-        view: bboxOf([u])
-      }));
-
-    // 03: Real Metro + Cable lines
-    const movRows = [
-      ...C.metro.map((m, i) => ({
-        id: `metro-${i}`,
-        name: m.n || `Línea Metro ${i + 1}`,
-        type: 'Red Metro Proyectada',
-        metric: `${fmt(m.len / 1000, 1)} km`,
-        status: 'Eje estructurante',
-        view: bboxOf([m])
-      })),
-      ...C.cable.map((cb, i) => ({
-        id: `cable-${i}`,
-        name: cb.n || `Cable Aéreo ${i + 1}`,
-        type: 'Cable Aéreo',
-        metric: `${fmt(cb.g.reduce((a, l) => a + l.reduce((s, p, k) => k ? s + Math.hypot(p[0] - l[k - 1][0], p[1] - l[k - 1][1]) : 0, 0), 0) / 1000, 1)} km`,
-        status: 'Integración periférica',
-        view: bboxOf([cb])
-      }))
-    ];
-
-    // 04: Real Manzanas del Cuidado
-    const careRows = C.cuidado.map((c, i) => ({
-      id: `care-${i}`,
-      name: c.n || `Manzana del Cuidado ${i + 1}`,
-      type: c.e || 'Proyectada',
-      metric: c.l || 'Bogotá D.C.',
-      status: c.e === 'Existente' ? 'En operación' : 'Proyectada POT',
-      view: { cx: c.x, cy: c.y, w: 3600 }
-    }));
-
-    return {
-      '01': {
-        code: '01', name: 'Físico-Hídrico', domain: 'POMCA · EEP · RIESGO', badge: 'Datos reales POT',
-        subtitle: 'Estructura Ecológica Principal, ríos, humedales y amenaza por inundación en Bogotá.',
-        defaultLayers: ['suelo', 'eep', 'humedal', 'rios', 'inund'],
-        availableLayers: ['suelo', 'eep', 'humedal', 'rios', 'inund', 'upl'],
-        kpi1: { v: `${fmt(S.eep, 1)} km²`, l: 'Estructura Ecológica Principal' },
-        kpi2: { v: `${fmt(S.inund, 1)} km²`, l: 'Amenaza por inundación POT' },
-        kpi3: { v: `${S.humedales} · ${S.rios}`, l: 'Humedales y ríos con nombre' },
-        bars: [
-          { l: 'Estructura Ecológica (EEP)', v: `${fmt(S.eep, 1)} km²`, pct: Math.min(100, (S.eep / (S.urbano + S.eep)) * 100), col: '#5fe0b0' },
-          { l: 'Amenaza Inundación (Cat. 1–3)', v: `${fmt(S.inund, 1)} km²`, pct: Math.min(100, (S.inund / S.eep) * 100), col: '#ff6b5a' },
-          { l: 'Humedales protegidos', v: `${S.humedales} polígonos`, pct: 72, col: '#5fd4e6' }
-        ],
-        priority: 'Cruzar la mancha real de amenaza por inundación (categorías 1–3) con los bordes urbanos y exigir estudios 1:2.000 (Decreto 1077/15).',
-        tableTitle: 'Principales ríos y cauces en el encuadre',
-        cols: ['CAUCE', 'TIPO', 'LONGITUD REAL', 'LECTURA'],
-        rows: riosTop,
-        ref: 'Fuente real: POT Decreto 555 de 2021 (Datos Abiertos Bogotá) · OpenStreetMap.'
-      },
-      '02': {
-        code: '02', name: 'Uso del Suelo', domain: 'POT · CLASIFICACIÓN Y UPL', badge: 'Datos reales POT',
-        subtitle: 'Clasificación real del suelo urbano, expansión, estructura ecológica y 32 Unidades de Planeamiento Local (UPL).',
-        defaultLayers: ['suelo', 'upl', 'eep'],
-        availableLayers: ['suelo', 'upl', 'eep', 'inund', 'rios', 'cuidado'],
-        kpi1: { v: `${fmt(S.urbano, 1)} km²`, l: 'Suelo urbano oficial' },
-        kpi2: { v: `${fmt(S.expansion, 1)} km²`, l: 'Suelo de expansión urbana' },
-        kpi3: { v: `${S.upl} UPL`, l: 'Unidades de Planeamiento Local' },
-        bars: [
-          { l: 'Suelo Urbano Consolidado', v: `${fmt(S.urbano, 1)} km²`, pct: Math.min(100, (S.urbano / (S.urbano + S.eep + S.expansion)) * 100), col: '#9b8cff' },
-          { l: 'Estructura Ecológica Principal', v: `${fmt(S.eep, 1)} km²`, pct: Math.min(100, (S.eep / (S.urbano + S.eep + S.expansion)) * 100), col: '#5fe0b0' },
-          { l: 'Suelo de Expansión Urbana', v: `${fmt(S.expansion, 1)} km²`, pct: Math.max(6, (S.expansion / (S.urbano + S.eep + S.expansion)) * 100), col: '#ffb547' }
-        ],
-        priority: 'Contrastar la edificabilidad por UPL con las zonas de amenaza por inundación y la proximidad a nodos de transporte y cuidado.',
-        tableTitle: 'Unidades de Planeamiento Local (UPL) — Clic para volar en el mapa',
-        cols: ['UPL', 'INSTRUMENTO', 'ÁREA REAL', 'MARCO'],
-        rows: uplRows,
-        ref: 'Fuente real: Clasificación del suelo y UPL oficiales · POT Decreto 555 de 2021.'
-      },
-      '03': {
-        code: '03', name: 'Movilidad', domain: 'RED MULTIMODAL · POT 555', badge: 'Datos reales',
-        subtitle: 'Red de metro proyectada, corredores férreos regionales, cables aéreos y troncales de TransMilenio.',
-        defaultLayers: ['suelo', 'tm', 'ferrea', 'metro', 'cable'],
-        availableLayers: ['suelo', 'metro', 'ferrea', 'cable', 'tm', 'upl'],
-        kpi1: { v: `${fmt(S.metroKm, 1)} km`, l: `Red metro (${S.metroN} trazados)` },
-        kpi2: { v: `${fmt(S.tmKm, 1)} km`, l: `Troncales TransMilenio (${S.tmN})` },
-        kpi3: { v: `${fmt(S.ferreaKm, 1)} km`, l: `Red férrea · ${S.cableN} cables` },
-        bars: [
-          { l: 'Troncales TransMilenio', v: `${fmt(S.tmKm, 1)} km`, pct: 100, col: '#7cc4ff' },
-          { l: 'Red Metro Proyectada', v: `${fmt(S.metroKm, 1)} km`, pct: Math.min(100, (S.metroKm / S.tmKm) * 100), col: '#ffb547' },
-          { l: 'Corredores Férreos Regionales', v: `${fmt(S.ferreaKm, 1)} km`, pct: Math.min(100, (S.ferreaKm / S.tmKm) * 100), col: '#e6ecff' },
-          { l: 'Cables Aéreos', v: `${fmt(S.cableKm, 1)} km`, pct: Math.max(8, (S.cableKm / S.tmKm) * 100), col: '#ff8f7a' }
-        ],
-        priority: 'Articular las nuevas líneas de metro y cables aéreos con corredores peatonales y Manzanas del Cuidado para descarbonizar los viajes.',
-        tableTitle: 'Corredores de Metro y Cables Aéreos — Clic para enfocar trazado',
-        cols: ['CORREDOR', 'SISTEMA', 'EXTENSIÓN REAL', 'ROL'],
-        rows: movRows,
-        ref: 'Fuente real: Red metro, férrea y cable (POT Decreto 555) · TransMilenio S.A.'
-      },
-      '04': {
-        code: '04', name: 'Gobernanza', domain: 'SISTEMA DEL CUIDADO · UPL', badge: 'Datos reales POT',
-        subtitle: 'Territorialización del Sistema del Cuidado y escala local (UPL) como espacio de equidad y gobernanza.',
-        defaultLayers: ['suelo', 'upl', 'cuidado'],
-        availableLayers: ['suelo', 'upl', 'cuidado', 'metro', 'eep'],
-        kpi1: { v: `${S.cuidado}`, l: 'Manzanas del Cuidado totales' },
-        kpi2: { v: `${S.cuidadoExist}`, l: 'En operación actualmente' },
-        kpi3: { v: `${S.cuidado - S.cuidadoExist}`, l: 'Proyectadas corto–largo plazo' },
-        bars: [
-          { l: 'Manzanas Existentes', v: `${S.cuidadoExist} nodos`, pct: (S.cuidadoExist / S.cuidado) * 100, col: '#5fe0b0' },
-          { l: 'Manzanas Proyectadas POT', v: `${S.cuidado - S.cuidadoExist} nodos`, pct: ((S.cuidado - S.cuidadoExist) / S.cuidado) * 100, col: '#ff8f7a' },
-          { l: 'Cobertura UPL', v: `${S.upl} unidades`, pct: 94, col: '#9b8cff' }
-        ],
-        priority: 'Priorizar la consolidación de Manzanas del Cuidado proyectadas en UPL periféricas con mayor carga de cuidado no remunerado.',
-        tableTitle: 'Manzanas del Cuidado Oficiales — Clic para ubicar en Bogotá',
-        cols: ['MANZANA DEL CUIDADO', 'ESTADO', 'LOCALIDAD / UPL', 'FASE'],
-        rows: careRows,
-        ref: 'Fuente real: Manzanas del Cuidado oficiales · POT Decreto 555 de 2021 (37.909 aportes ciudadanos).'
-      }
-    };
-  }
-
-  let SUBS = null;
-
-  function openView(nextView) {
-    view = nextView;
-    selectedId = null;
-    searchQ = '';
-    if (view !== 'panel') {
-      activeLayers = [...SUBS[view].defaultLayers];
-      if (isStandalone) history.replaceState(null, '', `#${view}`);
-    } else if (isStandalone) {
-      history.replaceState(null, '', '#panel');
-    }
-    render();
-  }
-
-  function mountMap(canvasEl, layers, initialView, hoverEl) {
-    if (!canvasEl) return null;
-    const map = new Mapa(canvasEl, {
-      layers,
-      view: initialView,
-      onHover: (h) => {
-        if (!hoverEl) return;
-        hoverEl.textContent = h ? `${h.t}: ${h.n}` : 'Pasa el cursor sobre el mapa para consultar geometrías reales del POT 555';
-      }
-    });
-    map.ready.then(() => {
-      map.cur = { ...initialView };
-      map.view = { ...initialView };
-      map.dirty = true;
-    });
-    return map;
-  }
-
-  function renderPanel() {
-    return `
-      <div class="nx-hero-row">
-        <div>
-          <span class="nx-crumb mono">BOGOTÁ D.C. · POT DECRETO 555 DE 2021 · DATOS ABIERTOS</span>
-          <h2>El territorio, <strong>en tiempo real.</strong></h2>
-          <p>Cuatro subsistemas conectados sobre la cartografía oficial de Bogotá. Selecciona un módulo para explorar sus capas geográficas y tablas reales.</p>
+      <header class="nx-top">
+        <div class="nx-brand">
+          <strong>NEXO</strong>
+          <span class="mono">/ OBSERVATORIO URBANO · BOGOTÁ</span>
         </div>
+        <nav class="nx-nav" aria-label="Vistas">
+          <button type="button" data-nav="panel">Panel</button>
+          <button type="button" data-nav="01">01 Hídrico</button>
+          <button type="button" data-nav="02">02 Suelo</button>
+          <button type="button" data-nav="03">03 Movilidad</button>
+          <button type="button" data-nav="04">04 Gobernanza</button>
+        </nav>
+        <div class="nx-top-right">
+          <span class="nx-live mono"><i></i>POT 555 REAL</span>
+          <button type="button" class="nx-btn" id="nx-toggle-drawer">Inspector</button>
+          <a href="index.html#plataforma" class="nx-btn primary">← Sitio</a>
+        </div>
+      </header>
+
+      <div id="nx-map-stage"><canvas id="nx-canvas"></canvas></div>
+
+      <div class="nx-hud-bl">
+        <div class="nx-hover-bar mono" id="nx-hover-out">Cargando cartografía real de Bogotá...</div>
+        <div class="nx-layer-bar" id="nx-layer-bar"></div>
       </div>
 
-      <div class="nx-live-overview">
-        <div class="nx-map-panel">
-          <div class="nx-map-top">
-            <span class="mono nx-micro">VISOR GEOESPACIAL INTEGRADO · BOGOTÁ</span>
-            <div class="nx-zoom-btns">
-              <button type="button" class="nx-mini-btn" id="nx-z-in">+</button>
-              <button type="button" class="nx-mini-btn" id="nx-z-out">−</button>
-              <button type="button" class="nx-mini-btn" id="nx-z-rst">Centrar</button>
-            </div>
-          </div>
-          <canvas id="nx-overview-canvas" class="nx-real-canvas"></canvas>
-          <div class="nx-map-foot mono" id="nx-hover-out">Pasa el cursor sobre el mapa para consultar UPLs, ríos y capas del POT 555</div>
+      <aside class="nx-drawer" id="nx-drawer" aria-label="Inspector territorial">
+        <div class="nx-drawer-head" id="nx-dhead"></div>
+        <div class="nx-drawer-body" id="nx-dbody"></div>
+        <div class="nx-drawer-foot mono">
+          <span>POT DECRETO 555 · OSM</span>
+          <span id="nx-foot-right">32 UPL · EN VIVO</span>
         </div>
+      </aside>
+    `;
 
-        <div class="nx-card-stack">
+    root.querySelectorAll('[data-nav]').forEach((b) => {
+      b.addEventListener('click', () => setView(b.dataset.nav));
+    });
+    root.querySelector('#nx-toggle-drawer').addEventListener('click', () => {
+      document.body.classList.toggle('drawer-closed');
+    });
+  }
+
+  function renderLayerBar() {
+    const bar = document.getElementById('nx-layer-bar');
+    const avail = view === 'panel'
+      ? ['suelo', 'eep', 'rios', 'inund', 'upl', 'metro', 'cuidado']
+      : SUBS[view].availableLayers;
+
+    bar.innerHTML = `
+      ${avail.map((lk) => {
+        const on = activeLayers.includes(lk);
+        const lm = LAYER_META[lk];
+        return `<button type="button" class="nx-chip ${on ? 'on' : ''}" data-layer="${lk}" style="--lc:${lm.col};"><i></i>${lm.label}</button>`;
+      }).join('')}
+      <span class="nx-zsep"></span>
+      <button type="button" class="nx-zbtn" id="nx-zin" title="Acercar">+</button>
+      <button type="button" class="nx-zbtn" id="nx-zout" title="Alejar">−</button>
+      <button type="button" class="nx-zbtn" id="nx-zrst" title="Centrar Bogotá">◎</button>
+    `;
+
+    bar.querySelectorAll('[data-layer]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const lk = b.dataset.layer;
+        activeLayers = activeLayers.includes(lk) ? activeLayers.filter((x) => x !== lk) : [...activeLayers, lk];
+        b.classList.toggle('on', activeLayers.includes(lk));
+        map?.set(activeLayers);
+      });
+    });
+
+    bar.querySelector('#nx-zin').addEventListener('click', () => map?.set(activeLayers, { ...map.view, w: Math.max(1600, map.view.w * 0.65) }));
+    bar.querySelector('#nx-zout').addEventListener('click', () => map?.set(activeLayers, { ...map.view, w: Math.min(52000, map.view.w * 1.5) }));
+    bar.querySelector('#nx-zrst').addEventListener('click', () => {
+      selectedId = null;
+      document.querySelectorAll('.nx-row').forEach((el) => el.classList.remove('on'));
+      map?.set(activeLayers, cityView);
+    });
+  }
+
+  function renderDrawer() {
+    const head = document.getElementById('nx-dhead');
+    const body = document.getElementById('nx-dbody');
+    const hoverOut = document.getElementById('nx-hover-out');
+
+    root.querySelectorAll('[data-nav]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.nav === view);
+    });
+
+    if (view === 'panel') {
+      const S = geo.stats;
+      head.innerHTML = `
+        <span class="nx-crumb mono">OBSERVATORIO GEOESPACIAL · BOGOTÁ</span>
+        <h1>El territorio, <strong>en vivo.</strong></h1>
+        <p>Cartografía real del POT Decreto 555. Pasa por un subsistema para previsualizar capas o haz clic para analizarlo.</p>
+      `;
+      body.innerHTML = `
+        <div class="nx-kpis">
+          <div class="nx-kpi"><b>${fmt(S.urbano, 0)} km²</b><span>Urbano</span></div>
+          <div class="nx-kpi"><b style="color:var(--teal);">${fmt(S.eep, 0)} km²</b><span>EEP</span></div>
+          <div class="nx-kpi"><b style="color:var(--amber);">${fmt(S.metroKm, 0)} km</b><span>Metro</span></div>
+        </div>
+        <div class="nx-mod-list">
           ${['01', '02', '03', '04'].map((c) => {
             const s = SUBS[c];
             return `
-              <article class="nx-card" data-nav="${c}" data-preview="${c}" tabindex="0" role="button">
-                <div class="nx-card-head">
-                  <div><span class="nx-code mono">${s.code}</span><h3>${s.name}</h3></div>
-                  <span class="nx-pill">${s.badge}</span>
+              <button type="button" class="nx-mod-item" data-open="${c}">
+                <div>
+                  <span class="code mono">${s.code} · ${s.domain}</span>
+                  <strong>${s.name}</strong>
+                  <small>${s.kpis[0].l}</small>
                 </div>
-                <p class="nx-card-sub">${s.domain}</p>
-                <div class="nx-card-kpis">
-                  <div><b>${s.kpi1.v}</b><span>${s.kpi1.l}</span></div>
-                  <div><b style="color:var(--violet);">${s.kpi2.v}</b><span>${s.kpi2.l}</span></div>
-                </div>
-                <div class="nx-card-foot"><span>Abrir visor ${s.name}</span><span>↗</span></div>
-              </article>
+                <span class="val mono">${s.kpis[0].v} ↗</span>
+              </button>
             `;
           }).join('')}
         </div>
-      </div>
-    `;
-  }
-
-  function renderDetail(code) {
-    const s = SUBS[code];
-    const q = searchQ.trim().toLowerCase();
-    const filtered = s.rows.filter((r) => !q || `${r.name} ${r.type} ${r.metric} ${r.status}`.toLowerCase().includes(q));
-
-    return `
-      <div class="nx-det-head">
-        <div>
-          <span class="nx-crumb mono">Panel / ${s.code} · ${s.domain}</span>
-          <h2>${s.name}</h2>
-          <p>${s.subtitle}</p>
+        <div class="nx-prio">
+          <small class="mono">MODO INSPECTOR</small>
+          Activa o apaga capas GIS en la barra inferior izquierda y pasa el cursor sobre el mapa para leer cada polígono oficial.
         </div>
-        <button type="button" class="nx-back-btn" data-nav="panel">← Volver al panel</button>
-      </div>
+      `;
+      body.querySelectorAll('[data-open]').forEach((btn) => {
+        btn.addEventListener('mouseenter', () => {
+          const s = SUBS[btn.dataset.open];
+          activeLayers = [...s.defaultLayers];
+          map?.set(activeLayers, cityView);
+          renderLayerBar();
+        });
+        btn.addEventListener('click', () => setView(btn.dataset.open));
+      });
+      return;
+    }
 
-      <div class="nx-tabs" role="tablist">
-        ${['01', '02', '03', '04'].map((c) => `
-          <button type="button" class="nx-tab ${c === code ? 'active' : ''}" data-nav="${c}" role="tab" aria-selected="${c === code}">
-            <span class="mono">${c}</span> ${SUBS[c].name}
-          </button>
+    const s = SUBS[view];
+    head.innerHTML = `
+      <span class="nx-crumb mono">${s.code} · ${s.domain}</span>
+      <h1><strong>${s.name}</strong></h1>
+      <p>${s.subtitle}</p>
+    `;
+
+    const drawRows = () => {
+      const q = searchQ.trim().toLowerCase();
+      const rows = s.rows.filter((r) => !q || `${r.name} ${r.sub} ${r.metric}`.toLowerCase().includes(q));
+      const list = document.getElementById('nx-list');
+      if (!list) return;
+      list.innerHTML = rows.map((r) => `
+        <div class="nx-row ${selectedId === r.id ? 'on' : ''}" data-fly="${r.id}">
+          <div><strong>${r.name}</strong><small>${r.sub}</small></div>
+          <span class="m mono">${r.metric}</span>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-fly]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const row = s.rows.find((r) => r.id === el.dataset.fly);
+          if (!row || !map) return;
+          selectedId = row.id;
+          list.querySelectorAll('[data-fly]').forEach((x) => x.classList.toggle('on', x.dataset.fly === selectedId));
+          map.set(activeLayers, row.view);
+          if (hoverOut) hoverOut.textContent = `ENFOCADO · ${row.name} (${row.metric})`;
+        });
+      });
+    };
+
+    body.innerHTML = `
+      <div class="nx-kpis">
+        ${s.kpis.map((k, i) => `
+          <div class="nx-kpi"><b style="${i === 1 ? 'color:var(--cyan);' : ''}">${k.v}</b><span>${k.l}</span></div>
         `).join('')}
       </div>
 
-      <div class="nx-gis-grid">
-        <div class="nx-map-panel">
-          <div class="nx-map-top">
-            <div class="nx-layer-chips">
-              ${s.availableLayers.map((lk) => {
-                const on = activeLayers.includes(lk);
-                const lm = LAYER_META[lk];
-                return `<button type="button" class="nx-lchip ${on ? 'on' : ''}" data-layer="${lk}" style="--lc:${lm.col};"><i></i>${lm.label}</button>`;
-              }).join('')}
-            </div>
-            <div class="nx-zoom-btns">
-              <button type="button" class="nx-mini-btn" id="nx-z-in" title="Acercar">+</button>
-              <button type="button" class="nx-mini-btn" id="nx-z-out" title="Alejar">−</button>
-              <button type="button" class="nx-mini-btn" id="nx-z-rst" title="Vista completa">Centrar</button>
-            </div>
+      <div class="nx-bars">
+        ${s.bars.map((b) => `
+          <div class="nx-bar-row">
+            <div class="top"><span>${b.l}</span><b class="mono">${b.v}</b></div>
+            <div class="nx-bar-track"><i style="width:${Math.max(4, Math.round(b.pct))}%; background:${b.col};"></i></div>
           </div>
-          <canvas id="nx-detail-canvas" class="nx-real-canvas"></canvas>
-          <div class="nx-map-foot mono" id="nx-hover-out">Pasa el cursor sobre el mapa o haz clic en una fila de la tabla para hacer zoom</div>
-        </div>
-
-        <aside class="nx-panel-box nx-kpi-col">
-          <span class="mono nx-micro">INDICADORES GEOMÉTRICOS REALES</span>
-          <div class="nx-kpi-big"><b>${s.kpi1.v}</b><span>${s.kpi1.l}</span></div>
-          <hr class="nx-div">
-          <div class="nx-kpi-big"><b style="color:var(--violet);">${s.kpi2.v}</b><span>${s.kpi2.l}</span></div>
-          <hr class="nx-div">
-          <div class="nx-kpi-sm"><b>${s.kpi3.v}</b><span>${s.kpi3.l}</span></div>
-
-          <div class="nx-bars-real">
-            ${s.bars.map((b) => `
-              <div class="nx-br-row">
-                <div class="nx-br-top"><span>${b.l}</span><b class="mono">${b.v}</b></div>
-                <div class="nx-br-track"><i style="width:${Math.max(4, Math.round(b.pct))}%; background:${b.col};"></i></div>
-              </div>
-            `).join('')}
-          </div>
-
-          <div class="nx-priority">
-            <span class="mono">PRIORIDAD DE ANÁLISIS</span>
-            <p>${s.priority}</p>
-          </div>
-        </aside>
+        `).join('')}
       </div>
 
-      <div class="nx-panel-box nx-table-box">
-        <div class="nx-box-head">
-          <h3>${s.tableTitle} <span class="mono" style="color:var(--muted); font-size:12px;">(${filtered.length})</span></h3>
-          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-            <input type="search" id="nx-search" class="nx-search" value="${searchQ.replace(/"/g, '&quot;')}" placeholder="Filtrar registros reales...">
-            <button type="button" class="nx-mini-btn" id="nx-export-csv">Exportar CSV ↗</button>
-          </div>
-        </div>
-        <div class="nx-tbl-scroll" style="max-height:320px; overflow-y:auto;">
-          <table class="nx-table">
-            <thead><tr>${s.cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead>
-            <tbody id="nx-tbody">
-              ${filtered.map((r) => `
-                <tr class="${selectedId === r.id ? 'on' : ''}" data-fly="${r.id}">
-                  <td><strong>${r.name}</strong></td>
-                  <td>${r.type}</td>
-                  <td class="nx-hi mono">${r.metric}</td>
-                  <td>${r.status}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-        <p class="nx-ref">${s.ref}</p>
+      <div class="nx-prio">
+        <small class="mono">PRIORIDAD DE ANÁLISIS</small>
+        ${s.priority}
       </div>
-    `;
-  }
 
-  function render() {
-    activeMap = null;
-    root.innerHTML = `
-      <div class="nx-app" id="nexo-app-shell">
-        <aside class="nx-rail" aria-label="Navegación NEXO">
-          <button type="button" class="nx-brand-ic" data-nav="panel" title="NEXO Panel"><i></i><i></i><i></i><i></i></button>
-          <button type="button" class="nx-rail-btn ${view === 'panel' ? 'active' : ''}" data-nav="panel" title="Panel general">⊞</button>
-          <span class="nx-rail-sep"></span>
-          ${['01', '02', '03', '04'].map((c) => `
-            <button type="button" class="nx-rail-btn mono ${view === c ? 'active' : ''}" data-nav="${c}" title="${SUBS[c].name}">${c}</button>
-          `).join('')}
-          <span class="nx-rail-urb mono">BOG</span>
-        </aside>
-
-        <div class="nx-main">
-          <header class="nx-top">
-            <div class="nx-top-brand">
-              <strong>NEXO</strong>
-              <span class="mono">/ OBSERVATORIO URBANO · BOGOTÁ POT 555</span>
-            </div>
-            <div class="nx-top-right">
-              <span class="nx-live-tag mono"><i></i>DATOS REALES CARGADOS</span>
-              ${isStandalone ? '<a href="index.html#plataforma" class="nx-back-btn">← Volver al sitio</a>' : ''}
-            </div>
-          </header>
-
-          <div class="nx-body">
-            ${view === 'panel' ? renderPanel() : renderDetail(view)}
-          </div>
-
-          <footer class="nx-foot">
-            <span><strong>NEXO</strong> / Inteligencia Territorial · POT Decreto 555 de 2021</span>
-            <span class="mono">Geometrías reales: Datos Abiertos Bogotá · TransMilenio S.A. · OpenStreetMap</span>
-          </footer>
-        </div>
+      <div class="nx-tbl-head">
+        <input type="search" id="nx-search" class="nx-search" value="${searchQ.replace(/"/g, '&quot;')}" placeholder="Buscar y volar en mapa...">
+        <button type="button" class="nx-btn" id="nx-csv">CSV ↗</button>
       </div>
+      <div class="nx-list" id="nx-list"></div>
     `;
 
-    // Wire navigation
-    root.querySelectorAll('[data-nav]').forEach((el) => {
-      const go = () => { if (el.dataset.nav !== view) openView(el.dataset.nav); };
-      el.addEventListener('click', go);
-      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    drawRows();
+    document.getElementById('nx-search').addEventListener('input', (e) => {
+      searchQ = e.target.value;
+      drawRows();
     });
-
-    const hoverOut = root.querySelector('#nx-hover-out');
-
-    if (view === 'panel') {
-      activeMap = mountMap(root.querySelector('#nx-overview-canvas'), ['suelo', 'eep', 'rios', 'metro', 'cuidado'], cityView, hoverOut);
-      // Hovering a subsystem card live-switches the real Bogotá map layers!
-      root.querySelectorAll('[data-preview]').forEach((card) => {
-        card.addEventListener('mouseenter', () => {
-          const s = SUBS[card.dataset.preview];
-          if (activeMap && s) activeMap.set(s.defaultLayers, cityView);
-        });
-      });
-    } else {
-      const s = SUBS[view];
-      activeMap = mountMap(root.querySelector('#nx-detail-canvas'), activeLayers, cityView, hoverOut);
-
-      // Layer chips
-      root.querySelectorAll('[data-layer]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const lk = btn.dataset.layer;
-          if (activeLayers.includes(lk)) activeLayers = activeLayers.filter((x) => x !== lk);
-          else activeLayers = [...activeLayers, lk];
-          btn.classList.toggle('on', activeLayers.includes(lk));
-          if (activeMap) activeMap.set(activeLayers);
-        });
-      });
-
-      // Table row click -> fly & zoom real Bogotá map!
-      const bindRows = () => {
-        root.querySelectorAll('[data-fly]').forEach((tr) => {
-          tr.addEventListener('click', () => {
-            const row = s.rows.find((r) => r.id === tr.dataset.fly);
-            if (!row || !activeMap) return;
-            selectedId = row.id;
-            root.querySelectorAll('[data-fly]').forEach((el) => el.classList.toggle('on', el.dataset.fly === selectedId));
-            activeMap.set(activeLayers, row.view);
-            if (hoverOut) hoverOut.textContent = `ENFOCADO: ${row.name} (${row.metric}) · ${row.status}`;
-          });
-        });
-      };
-      bindRows();
-
-      // Live search without re-mounting map!
-      const searchInput = root.querySelector('#nx-search');
-      searchInput?.addEventListener('input', () => {
-        searchQ = searchInput.value;
-        const q = searchQ.trim().toLowerCase();
-        const filtered = s.rows.filter((r) => !q || `${r.name} ${r.type} ${r.metric} ${r.status}`.toLowerCase().includes(q));
-        const tb = root.querySelector('#nx-tbody');
-        if (tb) {
-          tb.innerHTML = filtered.map((r) => `
-            <tr class="${selectedId === r.id ? 'on' : ''}" data-fly="${r.id}">
-              <td><strong>${r.name}</strong></td>
-              <td>${r.type}</td>
-              <td class="nx-hi mono">${r.metric}</td>
-              <td>${r.status}</td>
-            </tr>
-          `).join('');
-          bindRows();
-        }
-      });
-
-      // CSV Export
-      root.querySelector('#nx-export-csv')?.addEventListener('click', () => {
-        const lines = [s.cols.join(',')].concat(
-          s.rows.map((r) => [r.name, r.type, r.metric, r.status].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
-        );
-        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `nexo-bogota-${s.code}.csv`;
-        a.click();
-        URL.revokeObjectURL(a.href);
-      });
-    }
-
-    // Zoom controls
-    root.querySelector('#nx-z-in')?.addEventListener('click', () => {
-      if (activeMap) activeMap.set(activeLayers.length ? activeLayers : ['suelo', 'eep', 'rios', 'metro'], { ...activeMap.view, w: Math.max(1800, activeMap.view.w * 0.65) });
-    });
-    root.querySelector('#nx-z-out')?.addEventListener('click', () => {
-      if (activeMap) activeMap.set(activeLayers.length ? activeLayers : ['suelo', 'eep', 'rios', 'metro'], { ...activeMap.view, w: Math.min(48000, activeMap.view.w * 1.5) });
-    });
-    root.querySelector('#nx-z-rst')?.addEventListener('click', () => {
-      selectedId = null;
-      root.querySelectorAll('[data-fly]').forEach((el) => el.classList.remove('on'));
-      if (activeMap) activeMap.set(activeLayers.length ? activeLayers : ['suelo', 'eep', 'rios', 'metro'], cityView);
+    document.getElementById('nx-csv').addEventListener('click', () => {
+      const lines = ['Elemento,Tipo,Metrica'].concat(s.rows.map((r) => [r.name, r.sub, r.metric].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `nexo-bogota-${s.code}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
     });
   }
 
-  // Boot with real Bogotá geospatial dataset
-  root.innerHTML = `<div style="margin:auto; padding:60px; font-family:'JetBrains Mono',monospace; color:#a9bcff; font-size:13px;">Cargando cartografía real de Bogotá (POT Decreto 555)...</div>`;
+  function setView(next) {
+    view = next;
+    selectedId = null;
+    searchQ = '';
+    activeLayers = view === 'panel'
+      ? ['suelo', 'eep', 'rios', 'metro', 'cuidado']
+      : [...SUBS[view].defaultLayers];
+    history.replaceState(null, '', view === 'panel' ? '#panel' : `#${view}`);
+    map?.set(activeLayers, cityView);
+    renderLayerBar();
+    renderDrawer();
+  }
+
+  buildShell();
   load().then((d) => {
     geo = d;
-    cityView = bboxOf(d.capas.suelo.filter((s) => s.k === 1));
-    SUBS = buildSubsystems(d);
-    if (view !== 'panel') activeLayers = [...SUBS[view].defaultLayers];
-    render();
+    SUBS = buildSubs(d);
+    const b = bboxOf(d.capas.suelo.filter((s) => s.k === 1));
+    // Shift city slightly left so right inspector drawer doesn't cover downtown
+    cityView = { cx: b.cx + b.w * 0.14, cy: b.cy, w: b.w * 1.15 };
+    activeLayers = view === 'panel' ? ['suelo', 'eep', 'rios', 'metro', 'cuidado'] : [...SUBS[view].defaultLayers];
+
+    const hoverOut = document.getElementById('nx-hover-out');
+    hoverOut.textContent = 'Pasa el cursor sobre el mapa para inspeccionar geometrías oficiales del POT 555';
+
+    map = new Mapa(document.getElementById('nx-canvas'), {
+      layers: activeLayers,
+      view: cityView,
+      onHover: (h) => {
+        if (h) hoverOut.textContent = `${h.t.toUpperCase()} · ${h.n}`;
+      }
+    });
+    map.ready.then(() => {
+      map.cur = { ...cityView };
+      map.view = { ...cityView };
+      map.dirty = true;
+    });
+
+    renderLayerBar();
+    renderDrawer();
   });
 })();
