@@ -334,21 +334,253 @@
     drawEpNetwork();
   }
 
-  // 3. BOGOTÁ HOTSPOTS & LIGHTBOX
-  const hotspotBtns = document.querySelectorAll('#bogota-hotspots .hot-item');
-  const hotspotDetail = document.getElementById('hotspot-detail');
-  hotspotBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      hotspotBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      hotspotDetail.textContent = btn.dataset.info;
-    });
-  });
-
+  // 3. BOGOTÁ MOT COMMAND CENTER (XSIAM-STYLE LIVE FLOW & RADIAL CORE) + LIGHTBOX
   const lightbox = document.getElementById('img-lightbox');
-  document.getElementById('open-lightbox').addEventListener('click', () => lightbox.showModal());
-  document.getElementById('close-lightbox').addEventListener('click', () => lightbox.close());
-  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+  document.getElementById('open-lightbox')?.addEventListener('click', () => lightbox?.showModal());
+  document.getElementById('close-lightbox')?.addEventListener('click', () => lightbox?.close());
+  lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+
+  const motCanvas = document.getElementById('mot-command-canvas');
+  if (motCanvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const MW = 1220, MH = 470;
+    motCanvas.width = MW * dpr;
+    motCanvas.height = MH * dpr;
+    const mctx = motCanvas.getContext('2d');
+    mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const motCallout = document.getElementById('mot-callout');
+    let motFilter = null; // null = all, or source/target id
+    let motTick = 0;
+
+    const sources = [
+      { id: 'aportes', label: '37.9K APORTES', sub: 'Cabildos abiertos', y: 64, col: '#38bdf8', to: ['multi', 'mov', 'cuidado'], desc: '37.909 aportes ciudadanos y propuestas comunitarias que sustentan la legitimidad democrática del POT.' },
+      { id: 'pomca', label: 'POMCA CUENCA', sub: 'Determinante 1:25k', y: 118, col: '#2dd4bf', to: ['multi'], desc: 'Estructura ecológica regional y determinantes hídricas de cuenca incorporadas al modelo.' },
+      { id: 'resil', label: 'RESILIENCIA', sub: 'Reto ambiental', y: 172, col: '#34d399', to: ['multi', 'mov'], desc: 'Adaptación climática, reverdecimiento urbano y protección de rondas hídricas.' },
+      { id: 'habitat', label: 'HÁBITAT', sub: 'Suelo sostenible', y: 226, col: '#60a5fa', to: ['multi', 'cuidado'], desc: 'Vivienda digna, densificación equilibrada y mejoramiento integral de barrios.' },
+      { id: 'genero', label: 'EQUIDAD GÉNERO', sub: 'Política cuidado', y: 280, col: '#a78bfa', to: ['cuidado'], desc: 'Reducción de la sobrecarga de trabajo de cuidado no remunerado mediante proximidad.' },
+      { id: 'econ', label: 'REACTIVACIÓN', sub: 'Reto económico', y: 334, col: '#f59e0b', to: ['mov', 'multi'], desc: 'Productividad regional conectada mediante corredores férreos y logísticos.' },
+      { id: 'gob', label: 'GOBERNANZA', sub: 'Región + UPL', y: 388, col: '#ff5a36', to: ['multi', 'cuidado'], desc: 'Articulación institucional entre región metropolitana, distrito y 33 Unidades de Planeamiento Local.' }
+    ];
+
+    const outputs = [
+      { id: 'multi', label: 'INTEGRACIÓN MULTIESCALAR', kpi: '3 ESCALAS', sub: 'Regional → Distrital → 33 UPL', x: 1030, y: 108, col: '#2dd4bf', desc: 'Coherencia territorial entre estructura ecológica regional, escala distrital y unidades locales (UPL).' },
+      { id: 'mov', label: 'MOVILIDAD DESCARBONIZADA', kpi: '5 METRO', sub: '2 Trenes · Cables · Peatonal', x: 1030, y: 235, col: '#38bdf8', desc: 'Red activa y férrea: 5 líneas de metro, 2 trenes regionales, cables aéreos y corredores peatonales.' },
+      { id: 'cuidado', label: 'SISTEMA DEL CUIDADO', kpi: 'EQUIDAD', sub: 'Manzanas · Servicios Sociales', x: 1030, y: 362, col: '#ff5a36', desc: 'Territorialización de equipamientos sociales accesibles para reducir brechas de cuidado y exclusión.' }
+    ];
+
+    const CORE_X = 610, CORE_Y = 235;
+    const SRC_X = 215, CORE_IN_X = 465, CORE_OUT_X = 755;
+
+    // Streaming particles
+    const inParticles = [];
+    for (let i = 0; i < 42; i++) {
+      inParticles.push({ sIdx: i % sources.length, t: Math.random(), spd: 0.004 + Math.random() * 0.004 });
+    }
+    const outParticles = [];
+    for (let i = 0; i < 24; i++) {
+      outParticles.push({ oIdx: i % outputs.length, t: Math.random(), spd: 0.005 + Math.random() * 0.004 });
+    }
+
+    // Concentric dot-matrix core rings
+    const coreDots = [];
+    for (let ring = 1; ring <= 4; ring++) {
+      const count = ring * 12;
+      const rad = ring * 15;
+      for (let k = 0; k < count; k++) {
+        coreDots.push({
+          ring, rad, angle: (k / count) * Math.PI * 2,
+          col: ring === 1 ? '#ff5a36' : ring === 2 ? '#f59e0b' : ring === 3 ? '#2dd4bf' : '#38bdf8'
+        });
+      }
+    }
+
+    document.getElementById('mot-reset-filter')?.addEventListener('click', () => {
+      motFilter = null;
+      motCallout.textContent = 'Mostrando todos los flujos integrados del POT Bogotá (Decreto 555 / 2021).';
+    });
+
+    function checkMotHit(e) {
+      const r = motCanvas.getBoundingClientRect();
+      const mx = (e.clientX - r.left) * (MW / r.width);
+      const my = (e.clientY - r.top) * (MH / r.height);
+      const sHit = sources.find((s) => mx < 250 && Math.abs(my - s.y) < 22);
+      if (sHit) return { kind: 'src', item: sHit };
+      const oHit = outputs.find((o) => mx > 890 && Math.abs(my - o.y) < 38);
+      if (oHit) return { kind: 'out', item: oHit };
+      if (Math.hypot(mx - CORE_X, my - CORE_Y) < 95) return { kind: 'core' };
+      return null;
+    }
+
+    motCanvas.addEventListener('click', (e) => {
+      const hit = checkMotHit(e);
+      if (!hit || hit.kind === 'core') {
+        motFilter = null;
+        motCallout.textContent = 'NÚCLEO MOT (DECRETO 555/2021): Sintetiza 37.909 aportes en 6 retos estratégicos y 11 políticas de largo plazo.';
+      } else {
+        motFilter = hit.item.id;
+        motCallout.textContent = `${hit.item.label}: ${hit.item.desc}`;
+      }
+    });
+
+    function drawMotCommand() {
+      motTick += 0.014;
+      mctx.clearRect(0, 0, MW, MH);
+
+      // 1. LEFT INPUT RIBBONS (Smooth S-curves into Core)
+      sources.forEach((s, i) => {
+        const active = !motFilter || motFilter === s.id || s.to.includes(motFilter);
+        const endY = CORE_Y + (i - 3) * 14;
+        mctx.save();
+        mctx.beginPath();
+        mctx.moveTo(SRC_X, s.y);
+        mctx.bezierCurveTo(SRC_X + 115, s.y, CORE_IN_X - 95, endY, CORE_IN_X, endY);
+        mctx.strokeStyle = active ? s.col : 'rgba(255,255,255,0.12)';
+        mctx.lineWidth = active ? 8 : 3;
+        mctx.globalAlpha = active ? 0.22 : 0.08;
+        mctx.stroke();
+
+        mctx.lineWidth = active ? 1.4 : 0.8;
+        mctx.globalAlpha = active ? 0.85 : 0.2;
+        mctx.stroke();
+
+        // Source label & node dot
+        mctx.globalAlpha = active ? 1 : 0.3;
+        mctx.fillStyle = s.col;
+        mctx.beginPath(); mctx.arc(SRC_X, s.y, 4, 0, Math.PI * 2); mctx.fill();
+
+        mctx.textAlign = 'right';
+        mctx.fillStyle = '#f5f7fa';
+        mctx.font = '700 10.5px "JetBrains Mono", monospace';
+        mctx.fillText(s.label, SRC_X - 14, s.y - 2);
+        mctx.fillStyle = 'rgba(255,255,255,0.45)';
+        mctx.font = '400 9.5px Manrope, sans-serif';
+        mctx.fillText(s.sub, SRC_X - 14, s.y + 12);
+        mctx.restore();
+      });
+
+      // Input particles
+      inParticles.forEach((p) => {
+        p.t = (p.t + p.spd) % 1;
+        const s = sources[p.sIdx];
+        if (motFilter && motFilter !== s.id && !s.to.includes(motFilter)) return;
+        const endY = CORE_Y + (p.sIdx - 3) * 14;
+        const t = p.t, u = 1 - t;
+        const x0 = SRC_X, y0 = s.y, x1 = SRC_X + 115, y1 = s.y, x2 = CORE_IN_X - 95, y2 = endY, x3 = CORE_IN_X, y3 = endY;
+        const px = u*u*u*x0 + 3*u*u*t*x1 + 3*u*t*t*x2 + t*t*t*x3;
+        const py = u*u*u*y0 + 3*u*u*t*y1 + 3*u*t*t*y2 + t*t*t*y3;
+        mctx.beginPath(); mctx.arc(px, py, 2.5, 0, Math.PI * 2);
+        mctx.fillStyle = s.col; mctx.fill();
+      });
+
+      // 2. RIGHT OUTPUT BRANCHES (Core -> 3 Strategic MOT Pillars)
+      outputs.forEach((o) => {
+        const active = !motFilter || motFilter === o.id || sources.some((s) => s.id === motFilter && s.to.includes(o.id));
+        mctx.save();
+        mctx.beginPath();
+        mctx.moveTo(CORE_OUT_X, CORE_Y);
+        mctx.bezierCurveTo(CORE_OUT_X + 95, CORE_Y, o.x - 115, o.y, o.x - 24, o.y);
+        mctx.strokeStyle = o.col;
+        mctx.lineWidth = active ? 10 : 3;
+        mctx.globalAlpha = active ? 0.2 : 0.06;
+        mctx.stroke();
+
+        mctx.lineWidth = active ? 2.2 : 1;
+        mctx.globalAlpha = active ? 0.92 : 0.2;
+        mctx.stroke();
+
+        // Output Node Emblem
+        mctx.globalAlpha = active ? 1 : 0.3;
+        mctx.fillStyle = '#05070b';
+        mctx.strokeStyle = o.col;
+        mctx.lineWidth = 2;
+        mctx.beginPath(); mctx.arc(o.x - 24, o.y, 13, 0, Math.PI * 2); mctx.fill(); mctx.stroke();
+        mctx.fillStyle = o.col;
+        mctx.beginPath(); mctx.arc(o.x - 24, o.y, 4.5, 0, Math.PI * 2); mctx.fill();
+
+        // Output KPI & Label
+        mctx.textAlign = 'left';
+        mctx.fillStyle = o.col;
+        mctx.font = '700 15px "JetBrains Mono", monospace';
+        mctx.fillText(o.kpi, o.x, o.y - 10);
+        mctx.fillStyle = '#ffffff';
+        mctx.font = '700 10.5px "JetBrains Mono", monospace';
+        mctx.fillText(o.label, o.x, o.y + 6);
+        mctx.fillStyle = 'rgba(255,255,255,0.48)';
+        mctx.font = '400 10.5px Manrope, sans-serif';
+        mctx.fillText(o.sub, o.x, o.y + 22);
+        mctx.restore();
+      });
+
+      // Output particles
+      outParticles.forEach((p) => {
+        p.t = (p.t + p.spd) % 1;
+        const o = outputs[p.oIdx];
+        const active = !motFilter || motFilter === o.id || sources.some((s) => s.id === motFilter && s.to.includes(o.id));
+        if (!active) return;
+        const t = p.t, u = 1 - t;
+        const x0 = CORE_OUT_X, y0 = CORE_Y, x1 = CORE_OUT_X + 95, y1 = CORE_Y, x2 = o.x - 115, y2 = o.y, x3 = o.x - 24, y3 = o.y;
+        const px = u*u*u*x0 + 3*u*u*t*x1 + 3*u*t*t*x2 + t*t*t*x3;
+        const py = u*u*u*y0 + 3*u*u*t*y1 + 3*u*t*t*y2 + t*t*t*y3;
+        mctx.beginPath(); mctx.arc(px, py, 3, 0, Math.PI * 2);
+        mctx.fillStyle = '#ffffff'; mctx.fill();
+      });
+
+      // 3. CENTRAL RADIAL MOT PROCESSING CORE (XSIAM-style rotating tick ring + dot mandala)
+      mctx.save();
+      mctx.translate(CORE_X, CORE_Y);
+
+      // Outer subtle tick-mark halo
+      for (let i = 0; i < 96; i++) {
+        const a = (i / 96) * Math.PI * 2 + motTick * 0.08;
+        const r1 = 112, r2 = i % 4 === 0 ? 126 : 120;
+        mctx.beginPath();
+        mctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
+        mctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+        mctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        mctx.lineWidth = 1;
+        mctx.stroke();
+      }
+
+      // Luminous partial arc rings
+      mctx.beginPath(); mctx.arc(0, 0, 88, motTick, motTick + Math.PI * 1.15);
+      mctx.strokeStyle = '#2dd4bf'; mctx.lineWidth = 2; mctx.stroke();
+      mctx.beginPath(); mctx.arc(0, 0, 96, -motTick * 0.7, -motTick * 0.7 + Math.PI * 0.85);
+      mctx.strokeStyle = '#38bdf8'; mctx.lineWidth = 1.4; mctx.stroke();
+
+      // Rotating dot mandala
+      coreDots.forEach((d) => {
+        const a = d.angle + motTick * (d.ring % 2 === 0 ? 0.25 : -0.32);
+        const pulse = 1.6 + Math.sin(motTick * 3 + d.angle * 2) * 0.7;
+        mctx.beginPath();
+        mctx.arc(Math.cos(a) * d.rad, Math.sin(a) * d.rad, pulse, 0, Math.PI * 2);
+        mctx.fillStyle = d.col;
+        mctx.globalAlpha = 0.78;
+        mctx.fill();
+      });
+      mctx.globalAlpha = 1;
+      mctx.restore();
+
+      // Core left/right live KPIs (just like XSIAM "2,422 ALERTS" / "93 INCIDENTS")
+      mctx.textAlign = 'center';
+      mctx.fillStyle = '#ffffff';
+      mctx.font = '700 22px "JetBrains Mono", monospace';
+      mctx.fillText('37,909', CORE_IN_X - 18, CORE_Y - 4);
+      mctx.fillStyle = 'rgba(255,255,255,0.5)';
+      mctx.font = '600 9.5px "JetBrains Mono", monospace';
+      mctx.fillText('APORTES', CORE_IN_X - 18, CORE_Y + 12);
+
+      mctx.fillStyle = '#ffffff';
+      mctx.font = '700 22px "JetBrains Mono", monospace';
+      mctx.fillText('11 · 6', CORE_OUT_X + 16, CORE_Y - 4);
+      mctx.fillStyle = 'rgba(255,255,255,0.5)';
+      mctx.font = '600 9.5px "JetBrains Mono", monospace';
+      mctx.fillText('POLÍTICAS / RETOS', CORE_OUT_X + 16, CORE_Y + 12);
+
+      requestAnimationFrame(drawMotCommand);
+    }
+    drawMotCommand();
+  }
 
   // 4. INTERACTIVE CARTOGRAPHIC SCALE ZOOM LENS (1:25.000 -> 1:5.000 -> 1:2.000)
   const scaleCanvas = document.getElementById('scale-canvas');

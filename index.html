@@ -214,19 +214,47 @@
         <span id="epist-mode-badge" style="color:var(--teal);">SISTEMA REAL · CO-EVOLUCIÓN</span>
       </div>
 
-      <div class="bogota-banner">
-        <div class="bogota-frame" id="open-lightbox" title="Clic para ampliar">
-          <img src="assets/pot-bogota-decreto-555-2021.jpg" alt="Infografía POT Bogotá Decreto 555 de 2021">
-        </div>
-        <div>
-          <p class="eyebrow" style="margin-bottom:8px;">Caso Referente · POT Bogotá 555/2021</p>
-          <div id="bogota-hotspots">
-            <button type="button" class="hot-item active" data-info="Articula la estructura ecológica regional con el nivel distrital y las Unidades de Planeamiento Local (UPL).">01 · Integración Regional, Distrital y Local</button>
-            <button type="button" class="hot-item" data-info="5 líneas de metro, 2 trenes regionales, cables aéreos y corredores peatonales para movilidad descarbonizada.">02 · Red de Movilidad Descarbonizada</button>
-            <button type="button" class="hot-item" data-info="Manzanas del Cuidado territorializadas que reducen trabajo de cuidado no remunerado mediante proximidad.">03 · Sistema del Cuidado Territorial</button>
-            <button type="button" class="hot-item" data-info="37.909 aportes ciudadanos integrados en 6 retos estratégicos y 11 políticas de largo plazo.">04 · Base Democrática (37.909 Aportes)</button>
+      <div class="mot-command-wrap">
+        <div class="sec-top" style="margin-bottom:14px;">
+          <div>
+            <p class="eyebrow" style="margin-bottom:6px;">Caso Real en Vivo · POT Bogotá (Decreto 555 / 2021)</p>
+            <h3 style="font-size:22px; font-weight:300; margin:0; color:#fff;">Centro de Comando · <strong style="color:var(--teal); font-weight:600;">Modelo de Ocupación Territorial (MOT)</strong></h3>
           </div>
-          <p id="hotspot-detail" class="subline" style="font-size:13px; margin-top:14px;">Articula la estructura ecológica regional con el nivel distrital y las Unidades de Planeamiento Local (UPL).</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="mot-reset-filter">Todos los flujos</button>
+            <button type="button" class="btn btn-sm" id="open-lightbox">Ver lámina original ↗</button>
+          </div>
+        </div>
+
+        <div class="stage-box">
+          <canvas id="mot-command-canvas" class="crisp-canvas" width="1220" height="470" style="cursor:pointer;"></canvas>
+        </div>
+        <div class="hud-bar">
+          <span id="mot-callout" style="color:#fff;">Pasa o haz clic sobre cualquier fuente (izquierda) o pilar estratégico (derecha) para aislar su flujo en el MOT.</span>
+          <span class="mono" style="color:var(--teal);">DECRETO 555 / 2021 · FLUJO EN TIEMPO REAL</span>
+        </div>
+
+        <div class="mot-spark-grid">
+          <div class="mot-spark-item">
+            <small>Participación Ciudadana</small>
+            <strong>37,909 <span style="font-size:11px; color:var(--muted); font-weight:400;">APORTES</span></strong>
+            <svg viewBox="0 0 180 26" fill="none"><path d="M2 22 Q24 18 42 14 T84 16 T126 7 T178 4" stroke="#38bdf8" stroke-width="1.6"/></svg>
+          </div>
+          <div class="mot-spark-item">
+            <small>Arquitectura Estratégica</small>
+            <strong>11 / 6 <span style="font-size:11px; color:var(--muted); font-weight:400;">POLÍTICAS / RETOS</span></strong>
+            <svg viewBox="0 0 180 26" fill="none"><path d="M2 18 Q28 8 56 15 T112 9 T178 6" stroke="#2dd4bf" stroke-width="1.6"/></svg>
+          </div>
+          <div class="mot-spark-item">
+            <small>Red Movilidad Descarbonizada</small>
+            <strong>5 + 2 <span style="font-size:11px; color:var(--muted); font-weight:400;">METRO · TRENES</span></strong>
+            <svg viewBox="0 0 180 26" fill="none"><path d="M2 20 Q34 22 68 12 T132 10 T178 3" stroke="#a78bfa" stroke-width="1.6"/></svg>
+          </div>
+          <div class="mot-spark-item">
+            <small>Escalas & Cuidado</small>
+            <strong>33 UPL <span style="font-size:11px; color:var(--coral); font-weight:400;">EQUIDAD</span></strong>
+            <svg viewBox="0 0 180 26" fill="none"><path d="M2 19 Q30 14 64 17 T124 8 T178 5" stroke="#ff5a36" stroke-width="1.6"/></svg>
+          </div>
         </div>
       </div>
     </section>
