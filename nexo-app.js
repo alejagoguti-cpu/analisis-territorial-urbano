@@ -116,6 +116,7 @@
         map.removeLayer(basemaps[activeBasemap]);
         basemaps[next].addTo(map);
         activeBasemap = next;
+        document.body.classList.toggle('bm-dark', next === 'dark');
         root.querySelectorAll('[data-bm]').forEach((b) => b.classList.toggle('on', b.dataset.bm === next));
       });
     });
@@ -427,21 +428,16 @@
   });
 
   basemaps = {
-    dark: L.layerGroup([
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 16,
-        attribution: '&copy; Esri Dark Gray Canvas · POT Bogotá Decreto 555'
-      }),
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 16,
-        opacity: 0.85
-      })
-    ]),
+    dark: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors · POT Bogotá Decreto 555'
+    }),
     sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 18,
       attribution: '&copy; Esri World Imagery · POT Bogotá Decreto 555'
     })
   };
+  document.body.classList.add('bm-dark');
   basemaps.dark.addTo(map);
 
   load().then((d) => {
