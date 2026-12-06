@@ -563,3 +563,65 @@ table.data-table tbody th { background: transparent; }
 .fx .hero-grid { will-change: transform, opacity; }
 .fx-off .fx-wi, .fx-off .fx-panel, .fx-off .fx-up { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
 .fx section.scene { overflow-x: clip; } html, body { overflow-x: clip; }
+
+/* ── Sección 07: Plataforma Interactiva (Prototipo Figma) ── */
+.platform-shell {
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(8, 12, 40, 0.85);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-hi), 0 36px 90px -30px rgba(0, 0, 0, 0.85), 0 0 70px -35px rgba(80, 115, 255, 0.45);
+}
+.platform-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+  background: rgba(12, 18, 56, 0.9);
+  border-bottom: 1px solid var(--line-2);
+}
+.platform-dots { display: inline-flex; gap: 7px; }
+.platform-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(180, 198, 255, 0.25); display: block; }
+.platform-dots i:nth-child(1) { background: rgba(255, 107, 90, 0.7); }
+.platform-dots i:nth-child(2) { background: rgba(251, 191, 36, 0.7); }
+.platform-dots i:nth-child(3) { background: rgba(95, 224, 176, 0.7); }
+.platform-url {
+  font-size: 11px;
+  color: var(--text-2);
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(5, 8, 28, 0.72);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.platform-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #5fe0b0;
+  white-space: nowrap;
+}
+.platform-live i { width: 6px; height: 6px; border-radius: 50%; background: #5fe0b0; box-shadow: 0 0 8px #5fe0b0; }
+.platform-viewport {
+  position: relative;
+  width: 100%;
+  height: min(78vh, 760px);
+  min-height: 460px;
+  background: #06091e;
+}
+.platform-viewport iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.platform-shell:fullscreen .platform-viewport { height: calc(100vh - 46px); }
+@media (max-width: 640px) {
+  .platform-url { display: none; }
+  .platform-viewport { height: 68vh; min-height: 380px; }
+}
