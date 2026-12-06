@@ -70,6 +70,258 @@
     });
   });
 
+  // 2.5. SECTION 01 INTERACTIVE EPISTEMOLOGICAL NETWORK (REAL vs MODEL vs MISMATCH)
+  const epCanvas = document.getElementById('epist-network-canvas');
+  if (epCanvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const EW = 1180, EH = 430;
+    epCanvas.width = EW * dpr;
+    epCanvas.height = EH * dpr;
+    const ectx = epCanvas.getContext('2d');
+    ectx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const modeBtns = document.querySelectorAll('#epist-modes .epist-mode-btn');
+    const stripCols = document.querySelectorAll('#epist-strip .epist-col');
+    const rigSlider = document.getElementById('epist-rig-slider');
+    const rigOut = document.getElementById('epist-rig-out');
+    const nodeCallout = document.getElementById('epist-node-callout');
+    const modeBadge = document.getElementById('epist-mode-badge');
+
+    let epMode = 'real';
+    let epSelected = null;
+    let epHover = null;
+    let epTick = 0;
+
+    // 10 living socio-technical nodes with BOTH organic positions (real) & rigid grid positions (model)
+    const epNodes = [
+      { id: 'agua', label: 'Cuenca y Agua', sub: 'Biofísico', color: '#38bdf8', rx: 210, ry: 120, gx: 220, gy: 125, info: 'Cuenca y Agua: hidrología variable y rondas naturales que no obedecen líneas rectas.' },
+      { id: 'eco', label: 'Ecosistemas', sub: 'Biofísico', color: '#38bdf8', rx: 145, ry: 275, gx: 220, gy: 300, info: 'Ecosistemas: estructura ecológica y zonas de recarga que amortiguan crecientes.' },
+      { id: 'vias', label: 'Redes Viales', sub: 'Infraestructura', color: '#2dd4bf', rx: 455, ry: 105, gx: 465, gy: 125, info: 'Redes Viales: artefactos físicos diseñados para movilidad que condicionan el crecimiento.' },
+      { id: 'dren', label: 'Drenaje / SUDS', sub: 'Infraestructura', color: '#2dd4bf', rx: 410, ry: 295, gx: 465, gy: 300, info: 'Drenaje Urbano: infraestructura hidráulica (canalización rígida vs. SUDS adaptativos).' },
+      { id: 'hab', label: 'Habitantes (Dopfer)', sub: 'Actores', color: '#a78bfa', rx: 710, ry: 140, gx: 715, gy: 125, info: 'Homo sapiens oeconomicus (Dopfer): ciudadanos creadores y usuarios de reglas que se adaptan a su entorno.' },
+      { id: 'auto', label: 'Autoconstrucción', sub: 'Emergente', color: '#a78bfa', rx: 695, ry: 315, gx: 715, gy: 300, info: 'Autoconstrucción: respuesta adaptativa real cuando el suelo formal se encarece o paraliza.' },
+      { id: 'pot', label: 'Norma POT', sub: 'Reglas', color: '#f59e0b', rx: 955, ry: 115, gx: 960, gy: 125, info: 'Norma POT (Ackoff & Kroes): modelo regulatorio diseñado para orientar usos del suelo.' },
+      { id: 'cult', label: 'Cultura y Gobernanza', sub: 'Geels & Kemp', color: '#f59e0b', rx: 995, ry: 285, gx: 960, gy: 300, info: 'Innovación Multinivel (Geels & Kemp): co-evolución entre tecnología, prácticas sociales y regulación.' }
+    ];
+
+    // Current interpolated positions
+    epNodes.forEach((n) => { n.x = n.rx; n.y = n.ry; n.phase = Math.random() * Math.PI * 2; });
+
+    const epLinks = [
+      ['agua', 'eco'], ['agua', 'dren'], ['eco', 'dren'], ['vias', 'hab'], ['vias', 'pot'],
+      ['dren', 'auto'], ['hab', 'auto'], ['hab', 'cult'], ['pot', 'cult'], ['pot', 'vias'],
+      ['agua', 'hab'], ['auto', 'eco'], ['cult', 'auto']
+    ];
+
+    const mismatchAlerts = [
+      { node: 'auto', text: 'OCUPACIÓN INFORMAL EN RONDA' },
+      { node: 'vias', text: 'CONGESTIÓN NO PREVISTA' },
+      { node: 'pot', text: 'INCUMPLIMIENTO NORMATIVO' }
+    ];
+
+    const epSignals = epLinks.map(([a, b]) => ({ a, b, t: Math.random(), speed: 0.005 + Math.random() * 0.004 }));
+
+    function setEpMode(mode) {
+      epMode = mode;
+      modeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+      stripCols.forEach((c) => c.classList.toggle('active', c.dataset.mode === mode));
+      if (mode === 'real') {
+        modeBadge.textContent = 'SISTEMA REAL · RED ADAPTATIVA EN CO-EVOLUCIÓN';
+        modeBadge.style.color = '#2dd4bf';
+      } else if (mode === 'model') {
+        modeBadge.textContent = 'MODELO DISEÑADO · RETÍCULA SIMBÓLICA DETERMINISTA';
+        modeBadge.style.color = '#38bdf8';
+      } else {
+        modeBadge.textContent = 'DESACOPLE (MISMATCH) · BRECHA MODELO VS. REALIDAD';
+        modeBadge.style.color = '#ff5a36';
+      }
+    }
+
+    modeBtns.forEach((b) => b.addEventListener('click', () => setEpMode(b.dataset.mode)));
+    stripCols.forEach((c) => c.addEventListener('click', () => setEpMode(c.dataset.mode)));
+    rigSlider.addEventListener('input', () => {
+      rigOut.textContent = `${rigSlider.value}%`;
+      if (Number(rigSlider.value) > 70 && epMode === 'real') setEpMode('mismatch');
+    });
+
+    function hitEpNode(e) {
+      const r = epCanvas.getBoundingClientRect();
+      const mx = (e.clientX - r.left) * (EW / r.width);
+      const my = (e.clientY - r.top) * (EH / r.height);
+      return epNodes.find((n) => Math.hypot(n.x - mx, n.y - my) < 34) || null;
+    }
+
+    epCanvas.addEventListener('mousemove', (e) => {
+      const hit = hitEpNode(e);
+      epHover = hit ? hit.id : null;
+      if (hit) nodeCallout.textContent = hit.info;
+    });
+    epCanvas.addEventListener('click', (e) => {
+      const hit = hitEpNode(e);
+      epSelected = hit ? hit.id : null;
+      if (hit) nodeCallout.textContent = hit.info;
+    });
+
+    function drawEpNetwork() {
+      epTick += 0.018;
+      const rig = Number(rigSlider.value) / 100;
+      ectx.clearRect(0, 0, EW, EH);
+
+      // Subtle architectural grid
+      ectx.strokeStyle = 'rgba(255,255,255,0.035)';
+      ectx.lineWidth = 1;
+      for (let x = 0; x < EW; x += 48) { ectx.beginPath(); ectx.moveTo(x, 0); ectx.lineTo(x, EH); ectx.stroke(); }
+      for (let y = 0; y < EH; y += 48) { ectx.beginPath(); ectx.moveTo(0, y); ectx.lineTo(EW, y); ectx.stroke(); }
+
+      // Update node positions smoothly based on mode
+      epNodes.forEach((n) => {
+        const wobbleX = Math.sin(epTick + n.phase) * 14;
+        const wobbleY = Math.cos(epTick * 0.85 + n.phase) * 12;
+        const targetX = epMode === 'model' ? n.gx : n.rx + wobbleX;
+        const targetY = epMode === 'model' ? n.gy : n.ry + wobbleY;
+        n.x += (targetX - n.x) * 0.08;
+        n.y += (targetY - n.y) * 0.08;
+      });
+
+      // In MISMATCH mode, draw ghost rigid blueprint grid + red tension vectors!
+      if (epMode === 'mismatch') {
+        const offset = 28 + rig * 52;
+        // Rigid model ghost boxes & orthogonal links
+        ectx.save();
+        ectx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+        ectx.setLineDash([4, 4]);
+        ectx.lineWidth = 1;
+        ectx.strokeRect(220, 125 - offset * 0.35, 740, 175);
+        ectx.beginPath();
+        ectx.moveTo(465, 125 - offset * 0.35); ectx.lineTo(465, 300 - offset * 0.35);
+        ectx.moveTo(715, 125 - offset * 0.35); ectx.lineTo(715, 300 - offset * 0.35);
+        ectx.stroke();
+        ectx.setLineDash([]);
+
+        // Coral tension lines connecting rigid model node (ghost) to living real node!
+        epNodes.forEach((n) => {
+          const mx = n.gx;
+          const my = n.gy - offset * 0.35;
+          ectx.beginPath();
+          ectx.moveTo(mx, my);
+          ectx.lineTo(n.x, n.y);
+          ectx.strokeStyle = `rgba(255, 90, 54, ${0.35 + rig * 0.55})`;
+          ectx.lineWidth = 1.6;
+          ectx.stroke();
+
+          // Ghost rigid anchor
+          ectx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+          ectx.strokeRect(mx - 6, my - 6, 12, 12);
+        });
+        ectx.restore();
+      }
+
+      // Draw network edges
+      const activeId = epSelected || epHover;
+      epLinks.forEach(([aId, bId]) => {
+        const a = epNodes.find((n) => n.id === aId);
+        const b = epNodes.find((n) => n.id === bId);
+        const hi = !activeId || activeId === aId || activeId === bId;
+        ectx.save();
+        ectx.beginPath();
+        ectx.moveTo(a.x, a.y);
+        if (epMode === 'model') {
+          ectx.lineTo(b.x, a.y);
+          ectx.lineTo(b.x, b.y);
+        } else {
+          const cx = (a.x + b.x) / 2;
+          const cy = (a.y + b.y) / 2 - 18;
+          ectx.quadraticCurveTo(cx, cy, b.x, b.y);
+        }
+        ectx.strokeStyle = epMode === 'model' ? '#38bdf8' : epMode === 'mismatch' ? 'rgba(255,255,255,0.22)' : a.color;
+        ectx.globalAlpha = hi ? 0.5 : 0.1;
+        ectx.lineWidth = hi ? 1.5 : 1;
+        ectx.stroke();
+        ectx.restore();
+      });
+
+      // Flowing signal pulses along links
+      epSignals.forEach((s) => {
+        s.t = (s.t + s.speed) % 1;
+        const a = epNodes.find((n) => n.id === s.a);
+        const b = epNodes.find((n) => n.id === s.b);
+        const t = s.t;
+        let px, py;
+        if (epMode === 'model') {
+          px = t < 0.5 ? a.x + (b.x - a.x) * (t * 2) : b.x;
+          py = t < 0.5 ? a.y : a.y + (b.y - a.y) * ((t - 0.5) * 2);
+        } else {
+          const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2 - 18;
+          px = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * cx + t * t * b.x;
+          py = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * cy + t * t * b.y;
+        }
+        ectx.beginPath();
+        ectx.arc(px, py, 2.8, 0, Math.PI * 2);
+        ectx.fillStyle = epMode === 'mismatch' ? '#ff5a36' : a.color;
+        ectx.fill();
+      });
+
+      // Draw nodes
+      epNodes.forEach((n) => {
+        const hi = !activeId || activeId === n.id;
+        ectx.save();
+        ectx.globalAlpha = hi ? 1 : 0.3;
+        // Outer halo
+        ectx.beginPath();
+        ectx.arc(n.x, n.y, activeId === n.id ? 26 : 19, 0, Math.PI * 2);
+        ectx.fillStyle = n.color;
+        ectx.globalAlpha = hi ? 0.12 : 0.04;
+        ectx.fill();
+
+        // Core shape (circle in real, square in model!)
+        ectx.globalAlpha = hi ? 1 : 0.35;
+        ectx.fillStyle = '#05070b';
+        ectx.strokeStyle = epMode === 'model' ? '#38bdf8' : n.color;
+        ectx.lineWidth = activeId === n.id ? 2.4 : 1.5;
+        if (epMode === 'model') {
+          ectx.fillRect(n.x - 11, n.y - 11, 22, 22);
+          ectx.strokeRect(n.x - 11, n.y - 11, 22, 22);
+        } else {
+          ectx.beginPath(); ectx.arc(n.x, n.y, 11, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
+        }
+        ectx.fillStyle = epMode === 'model' ? '#38bdf8' : n.color;
+        ectx.beginPath(); ectx.arc(n.x, n.y, 3.8, 0, Math.PI * 2); ectx.fill();
+
+        // Label
+        ectx.fillStyle = '#f5f7fa';
+        ectx.font = '600 12px Manrope, sans-serif';
+        ectx.textAlign = 'center';
+        ectx.fillText(n.label, n.x, n.y + 28);
+        ectx.fillStyle = 'rgba(255,255,255,0.45)';
+        ectx.font = '500 9.5px "JetBrains Mono", monospace';
+        ectx.fillText(n.sub.toUpperCase(), n.x, n.y + 42);
+        ectx.restore();
+      });
+
+      // Mismatch emergent failure callout pills
+      if (epMode === 'mismatch') {
+        mismatchAlerts.forEach((al) => {
+          const n = epNodes.find((x) => x.id === al.node);
+          const bx = n.x - 86, by = n.y - 44;
+          ectx.save();
+          ectx.fillStyle = 'rgba(255, 90, 54, 0.16)';
+          ectx.strokeStyle = '#ff5a36';
+          ectx.lineWidth = 1;
+          ectx.fillRect(bx, by, 172, 20);
+          ectx.strokeRect(bx, by, 172, 20);
+          ectx.fillStyle = '#ff8a75';
+          ectx.font = '600 9.5px "JetBrains Mono", monospace';
+          ectx.textAlign = 'center';
+          ectx.fillText(al.text, n.x, by + 13);
+          ectx.restore();
+        });
+      }
+
+      requestAnimationFrame(drawEpNetwork);
+    }
+    drawEpNetwork();
+  }
+
   // 3. BOGOTÁ HOTSPOTS & LIGHTBOX
   const hotspotBtns = document.querySelectorAll('#bogota-hotspots .hot-btn');
   const hotspotDetail = document.getElementById('hotspot-detail');

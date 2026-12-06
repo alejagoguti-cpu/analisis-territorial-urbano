@@ -16,20 +16,20 @@
   <canvas id="webgl-stage" aria-hidden="true"></canvas>
   <div id="stage-vignette" aria-hidden="true"></div>
 
-  <!-- Navegación Superior -->
+  <!-- Navegación Superior Minimalista -->
   <header id="top">
-    <a href="#hero" class="brand"><span class="brand-mark"></span>Sistemas Urbanos</a>
+    <a href="#hero" class="brand"><span class="brand-mark"></span>Sistemas Urbanos <span class="sub-mot">/ MOT</span></a>
     <nav class="nav-brackets" aria-label="Navegación principal">
       <a href="#capas" class="active">Capas</a>
-      <a href="#epistemologia">Sistema</a>
+      <a href="#epistemologia">Epistemología</a>
       <a href="#normativa">Escalas</a>
-      <a href="#fases">Actores</a>
       <a href="#matriz">Matriz</a>
-      <a href="#cld">CLD</a>
-      <a href="#sim-centralizado">Trade-off</a>
-      <a href="#sim-complejo">ABM</a>
+      <a href="#cld">Simuladores</a>
     </nav>
-    <a href="#sim-complejo" class="nav-cta">Simulador 3D / ABM ↗</a>
+    <div class="top-right">
+      <a href="docs/guia-analisis-territorial.md" class="nav-ghost">Guía .MD</a>
+      <a href="#sim-complejo" class="nav-cta">Simular ↗</a>
+    </div>
     <div id="scroll-line"></div>
   </header>
 
@@ -185,28 +185,46 @@
       </div>
     </section>
 
-    <!-- 02 EPISTEMOLOGÍA & CASO BOGOTÁ -->
+    <!-- 02 EPISTEMOLOGÍA VISUAL CON REDES INTERACTIVAS -->
     <section class="scene" id="epistemologia" data-scene="epistemologia">
       <p class="eyebrow">01 · Fundamentos Epistemológicos</p>
-      <h2>Sistema real adaptativo vs. <strong>modelo diseñado</strong></h2>
-      <p class="lead">La patología central de la planificación urbana surge del desacople (<em>mismatch</em>) entre modelos deterministas rígidos y la complejidad viva del territorio.</p>
+      <h2>Sistema real en red vs. <strong>modelo diseñado</strong></h2>
+      <p class="lead">Cambia de modo o mueve el deslizador de rigidez para ver de forma visual cómo surge el <strong>desacople (<em>mismatch</em>)</strong> entre una ciudad viva y un plan rígido. Haz clic en cualquier nodo de la red.</p>
 
-      <div class="grid-3">
-        <article class="slab">
-          <span class="micro-tag">Geels & Kemp · Dopfer</span>
-          <h3>Sistema Real Sociotécnico</h3>
-          <p style="font-size:13.5px; color:var(--text-2); margin:0;">Entidad biofísica, construida, social e institucional en co-evolución. Los habitantes operan como <em>Homo sapiens oeconomicus</em>: creadores y usuarios de reglas adaptativas.</p>
-        </article>
-        <article class="slab">
-          <span class="micro-tag">Ackoff · Kroes</span>
-          <h3>Modelo Diseñado (Artefacto)</h3>
-          <p style="font-size:13.5px; color:var(--text-2); margin:0;">Abstracción formal, simulación hidráulica (HEC-RAS, SWMM) o estatuto normativo (POT/Decreto) construido con un propósito específico. Es símbolo, nunca la realidad misma.</p>
-        </article>
-        <article class="slab" style="border-color:rgba(255,90,54,0.4);">
-          <span class="micro-tag" style="color:var(--coral);">Patología · Mismatch</span>
-          <h3>Desacople Territorial</h3>
-          <p style="font-size:13.5px; color:var(--text-2); margin:0;">Al desconocer autoconstrucción o hidrología de cuenca, emergen asentamientos informales en amenaza alta, congestión crónica y degradación de rondas.</p>
-        </article>
+      <div class="epist-controls">
+        <div class="epist-pills" id="epist-modes">
+          <button type="button" class="epist-mode-btn active" data-mode="real" style="--c:#2dd4bf;"><i></i>01 · Sistema Real (Red Viva)</button>
+          <button type="button" class="epist-mode-btn" data-mode="model" style="--c:#38bdf8;"><i></i>02 · Modelo Diseñado (Retícula)</button>
+          <button type="button" class="epist-mode-btn" data-mode="mismatch" style="--c:#ff5a36;"><i></i>03 · Desacople (Mismatch)</button>
+        </div>
+        <div class="epist-rigidity">
+          <label for="epist-rig-slider">RIGIDEZ DEL MODELO</label>
+          <input type="range" id="epist-rig-slider" min="0" max="100" value="65">
+          <output id="epist-rig-out">65%</output>
+        </div>
+      </div>
+
+      <div class="viz-frame">
+        <canvas id="epist-network-canvas" class="crisp-canvas" width="1180" height="430" style="cursor:pointer;"></canvas>
+        <div class="viz-bar">
+          <span id="epist-node-callout" style="color:#fff;">NODO ACTIVO: Pasa o haz clic sobre cualquier nodo para inspeccionar su papel en la red sociotécnica.</span>
+          <span id="epist-mode-badge" style="color:var(--teal);">RED ADAPTATIVA · CO-EVOLUCIÓN</span>
+        </div>
+      </div>
+
+      <div class="epist-strip" id="epist-strip">
+        <div class="epist-col active" data-mode="real" style="--c:#2dd4bf;">
+          <div class="e-head"><i></i>Sistema Real · Geels, Kemp & Dopfer</div>
+          <p>Red viva donde agua, infraestructura, cultura y ciudadanos (<em>Homo sapiens oeconomicus</em>) se adaptan y co-evolucionan sin pausa.</p>
+        </div>
+        <div class="epist-col" data-mode="model" style="--c:#38bdf8;">
+          <div class="e-head"><i></i>Modelo Diseñado · Ackoff & Kroes</div>
+          <p>Abstracción simbólica (HEC-RAS, zonificación POT, Decreto) creada con un propósito puntual. Ordena, pero siempre simplifica.</p>
+        </div>
+        <div class="epist-col" data-mode="mismatch" style="--c:#ff5a36;">
+          <div class="e-head"><i></i>Desacople (Mismatch) · Emergencia</div>
+          <p>Cuando el modelo rígido ignora la red real, aparecen tensiones rojas: asentamientos en rondas, congestión e incumplimiento.</p>
+        </div>
       </div>
 
       <div class="slab bogota-split">
