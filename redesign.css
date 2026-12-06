@@ -791,6 +791,70 @@ table.data-table tbody th { background: transparent; }
 .nx-table tbody tr:hover, .nx-table tbody tr.on { background: rgba(40, 110, 255, 0.16); }
 .nx-ref { margin: 12px 0 0; font-size: 11.5px; color: var(--muted); }
 
+.nx-live-tag {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: 0.12em;
+  color: #5fe0b0; padding: 6px 12px; border-radius: 999px;
+  background: rgba(95, 224, 176, 0.12); border: 1px solid rgba(95, 224, 176, 0.32);
+}
+.nx-live-tag i { width: 6px; height: 6px; border-radius: 50%; background: #5fe0b0; box-shadow: 0 0 8px #5fe0b0; }
+
+.nx-hero-row { margin-bottom: 20px; }
+.nx-hero-row h2 { font-size: clamp(26px, 3vw, 38px); margin: 4px 0 6px; font-weight: 300; }
+.nx-hero-row p { margin: 0; color: var(--text-2); font-size: 14px; max-width: 68ch; }
+
+.nx-live-overview { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 18px; align-items: stretch; }
+.nx-card-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.nx-gis-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 0.95fr); gap: 18px; margin-bottom: 18px; align-items: stretch; }
+
+.nx-map-panel {
+  display: flex; flex-direction: column; border-radius: 16px; overflow: hidden;
+  background: rgba(6, 9, 32, 0.92); border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.nx-map-top {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 10px 14px; background: rgba(12, 16, 52, 0.85); border-bottom: 1px solid var(--line);
+}
+.nx-layer-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nx-lchip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  background: rgba(6, 9, 32, 0.72); border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 10px; cursor: pointer; transition: all 0.2s;
+}
+.nx-lchip i { width: 7px; height: 7px; border-radius: 50%; background: var(--lc, var(--violet)); opacity: 0.35; }
+.nx-lchip.on { color: #fff; border-color: color-mix(in srgb, var(--lc, var(--violet)) 65%, transparent); background: rgba(106, 92, 255, 0.2); }
+.nx-lchip.on i { opacity: 1; box-shadow: 0 0 8px var(--lc, var(--violet)); }
+.nx-zoom-btns { display: inline-flex; gap: 5px; }
+
+.nx-real-canvas { display: block; width: 100%; height: 470px; cursor: crosshair; background: radial-gradient(circle at 50% 45%, rgba(28, 36, 108, 0.28), #04061a 75%); }
+.nx-map-foot {
+  padding: 9px 14px; font-size: 10.5px; color: #c7d4ff;
+  background: rgba(10, 14, 44, 0.85); border-top: 1px solid var(--line);
+}
+
+.nx-kpi-sm b { display: block; font-size: 20px; font-weight: 700; color: #5fe0b0; font-family: 'JetBrains Mono', monospace; }
+.nx-kpi-sm span { font-size: 12px; color: var(--muted); }
+.nx-bars-real { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.nx-br-top { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-2); margin-bottom: 4px; }
+.nx-br-top b { color: #fff; }
+.nx-br-track { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.nx-br-track i { display: block; height: 100%; border-radius: 999px; }
+
+.nx-search {
+  background: rgba(5, 8, 28, 0.82); color: #fff; border: 1px solid var(--line-2);
+  border-radius: 999px; padding: 6px 13px; font-size: 12px; font-family: inherit; min-width: 200px;
+}
+.nx-search:focus { outline: none; border-color: var(--violet); }
+
+@media (max-width: 1080px) {
+  .nx-live-overview, .nx-gis-grid { grid-template-columns: 1fr; }
+  .nx-real-canvas { height: 360px; }
+}
+@media (max-width: 680px) {
+  .nx-card-stack { grid-template-columns: 1fr; }
+}
+
 .nx-foot {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
   padding: 13px 26px; border-top: 1px solid var(--line); background: rgba(6, 8, 30, 0.7);
