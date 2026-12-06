@@ -37,14 +37,6 @@
   document.getElementById('close-reader')?.addEventListener('click', () => readerDialog?.close());
   readerDialog?.addEventListener('click', (e) => { if (e.target === readerDialog) readerDialog.close(); });
 
-  // Fullscreen toggle for embedded Figma platform
-  const figmaShell = document.getElementById('figma-shell');
-  document.getElementById('figma-fs-btn')?.addEventListener('click', () => {
-    if (!figmaShell) return;
-    if (document.fullscreenElement) document.exitFullscreen?.();
-    else figmaShell.requestFullscreen?.();
-  });
-
   window.addEventListener('scroll', () => {
     const docH = document.documentElement.scrollHeight - window.innerHeight;
     const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
