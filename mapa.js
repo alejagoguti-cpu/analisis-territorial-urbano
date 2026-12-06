@@ -63,14 +63,18 @@
       this.labels = opts.labels !== false;
       this.hud = opts.hud !== false;
       this.focusUpl = null;
+      this.sel = opts.sel || null; // { layer, key, val }
       this.hover = null;
       this.t0 = performance.now();
       this.onHover = opts.onHover || null;
       this.ready = load().then((d) => { this.d = d; this.resize(); this.loop(); return d; });
-      new ResizeObserver(() => this.resize()).observe(canvas);
+      this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(canvas);
       canvas.addEventListener('pointermove', (e) => this.pick(e));
       canvas.addEventListener('pointerleave', () => { this.hover = null; this.onHover && this.onHover(null); });
     }
+    destroy() { this.dead = true; this.ro && this.ro.disconnect(); }
+    select(sel) { this.sel = sel; this.dirty = true; }
+    isSel(layer, f) { const s = this.sel; if (!s || s.layer !== layer) return null; return f[s.key] === s.val; }
     resize() {
       const r = this.cv.getBoundingClientRect(); const dpr = Math.min(window.devicePixelRatio || 1, 2);
       this.W = Math.max(10, r.width); this.H = Math.max(10, r.height);
@@ -110,6 +114,7 @@
     }
     loop() {
       const tick = (now) => {
+        if (this.dead) return;
         const k = 0.085; let moving = false;
         for (const key of ['cx', 'cy', 'w']) { const dv = this.view[key] - this.cur[key]; if (Math.abs(dv) > (key === 'w' ? 2 : 0.5)) { this.cur[key] += dv * k; moving = true; } else this.cur[key] = this.view[key]; }
         for (const l in this.layers) { const dv = this.layers[l] - (this.op[l] || 0); if (Math.abs(dv) > 0.01) { this.op[l] = (this.op[l] || 0) + dv * 0.12; moving = true; } else this.op[l] = this.layers[l]; }
@@ -136,7 +141,7 @@
       // suelo
       if (A('suelo') > 0.01) {
         c.globalAlpha = A('suelo');
-        for (const s of d.suelo) { this.path(s.g, true); c.fillStyle = s.k === 1 ? STYLE.urbano : s.k === 2 ? STYLE.expansion : STYLE.rural; c.fill('evenodd'); if (s.k === 1) { c.strokeStyle = STYLE.urbanoEdge; c.lineWidth = 1; c.stroke(); } }
+        for (const s of d.suelo) { const sl = this.isSel('suelo', s); c.globalAlpha = A('suelo') * (sl === false ? 0.3 : 1); this.path(s.g, true); c.fillStyle = sl ? (s.k === 1 ? 'rgba(120,150,255,.32)' : s.k === 2 ? 'rgba(255,181,71,.5)' : 'rgba(60,140,110,.45)') : (s.k === 1 ? STYLE.urbano : s.k === 2 ? STYLE.expansion : STYLE.rural); c.fill('evenodd'); if (s.k === 1 || sl) { c.strokeStyle = sl ? '#fff' : STYLE.urbanoEdge; c.lineWidth = sl ? 1.6 : 1; c.stroke(); } }
       }
       // EEP
       if (A('eep') > 0.01) {
@@ -158,7 +163,7 @@
       if (A('upl') > 0.01) {
         c.globalAlpha = A('upl');
         c.strokeStyle = STYLE.upl; c.lineWidth = 1;
-        for (const u of d.upl) { this.path(u.g, true); if (this.hover && this.hover.t && this.hover.t.endsWith(u.n)) { c.fillStyle = 'rgba(110,150,255,.16)'; c.fill(); } c.stroke(); }
+        for (const u of d.upl) { const sl = this.isSel('upl', u); this.path(u.g, true); if (sl || (this.hover && this.hover.t && this.hover.t.endsWith(u.n))) { c.fillStyle = sl ? 'rgba(110,150,255,.32)' : 'rgba(110,150,255,.16)'; c.fill(); } c.strokeStyle = sl ? '#fff' : STYLE.upl; c.lineWidth = sl ? 2 : 1; c.stroke(); }
         if (this.labels && px > 0.018) {
           c.font = '600 11px "Plus Jakarta Sans", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
           for (const u of d.upl) { if (u.area * px * px < 2600) continue; const [x, y] = this.toPx(u.cx, u.cy); c.fillStyle = 'rgba(220,228,255,.62)'; c.fillText(u.n, x, y); }
@@ -167,12 +172,13 @@
       // ríos
       if (A('rios') > 0.01) {
         c.globalAlpha = A('rios'); c.lineCap = 'round'; c.lineJoin = 'round';
-        for (const r of d.rios) { const main = /Bogotá|Tunjuel|Fucha|Salitre|Juan Amarillo|Torca/.test(r.n); this.path(r.g, false); c.strokeStyle = 'rgba(95,179,255,.25)'; c.lineWidth = main ? 6 : 3; c.stroke(); c.strokeStyle = STYLE.rio; c.lineWidth = main ? 2 : 1; c.stroke(); }
+        for (const r of d.rios) { const sl = this.isSel('rios', r); const main = /Bogotá|Tunjuel|Fucha|Salitre|Juan Amarillo|Torca/.test(r.n); c.globalAlpha = A('rios') * (sl === false ? 0.3 : 1); this.path(r.g, false); c.strokeStyle = sl ? 'rgba(140,200,255,.45)' : 'rgba(95,179,255,.25)'; c.lineWidth = sl ? 12 : main ? 6 : 3; c.stroke(); c.strokeStyle = sl ? '#cfe6ff' : STYLE.rio; c.lineWidth = sl ? 3.2 : main ? 2 : 1; c.stroke(); }
+        c.globalAlpha = A('rios');
       }
       // TransMilenio troncales
       if (A('tm') > 0.01) {
         c.globalAlpha = A('tm') * 0.9; c.strokeStyle = STYLE.tm; c.lineWidth = 1.4; c.setLineDash([]);
-        for (const f of d.tm) { this.path(f.g, false); c.stroke(); }
+        for (const f of d.tm) { const sl = this.isSel('tm', f); c.globalAlpha = A('tm') * (sl === false ? 0.25 : 0.9); c.lineWidth = sl ? 3.4 : 1.4; c.strokeStyle = sl ? '#fff' : STYLE.tm; this.path(f.g, false); c.stroke(); }
       }
       // red férrea
       if (A('ferrea') > 0.01) {
@@ -184,9 +190,11 @@
       if (A('metro') > 0.01) {
         c.globalAlpha = A('metro'); c.lineCap = 'round';
         for (const m of d.metro) {
-          this.path(m.g, false); c.strokeStyle = m.col; c.globalAlpha = A('metro') * 0.22; c.lineWidth = 8; c.stroke();
-          c.globalAlpha = A('metro'); c.lineWidth = 2.6; c.stroke();
+          const sl = this.isSel('metro', m); const k = sl === false ? 0.22 : 1;
+          this.path(m.g, false); c.strokeStyle = m.col; c.globalAlpha = A('metro') * 0.22 * k; c.lineWidth = sl ? 14 : 8; c.stroke();
+          c.globalAlpha = A('metro') * k; c.lineWidth = sl ? 4 : 2.6; c.stroke();
         }
+        c.globalAlpha = A('metro');
         c.fillStyle = '#fff';
         for (const m of d.metro) for (const l of m.g) {
           const L = lineLen(l); if (L < 500) continue;
@@ -206,6 +214,7 @@
       if (A('cuidado') > 0.01) {
         for (const m of d.cuidado) {
           const [x, y] = this.toPx(m.x, m.y); const ex = m.e === 'Existente';
+          if (this.cuidadoFiltro && !this.cuidadoFiltro(m)) continue;
           const pulse = (t * 0.6 + (m.x % 997) / 997) % 1;
           c.globalAlpha = A('cuidado') * (1 - pulse) * 0.6; c.strokeStyle = STYLE.cuidado; c.lineWidth = 1.2;
           c.beginPath(); c.arc(x, y, 4 + pulse * 16, 0, 7); c.stroke();
