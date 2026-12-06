@@ -46,7 +46,7 @@
   };
 
   let map = null, basemaps = {}, layerGroups = {}, SUBS = null;
-  let activeBasemap = 'dark';
+  let activeBasemap = 'sat';
   const initHash = location.hash.replace('#', '');
   let view = ['01', '02', '03', '04'].includes(initHash) ? initHash : '03';
   let activeLayers = [];
@@ -92,8 +92,8 @@
         </button>
         <div class="nx-lf-list" id="nx-lf-list"></div>
         <div class="nx-bm-row">
-          <button type="button" class="nx-bm-btn on" data-bm="dark">Oscuro</button>
-          <button type="button" class="nx-bm-btn" data-bm="sat">Satélite</button>
+          <button type="button" class="nx-bm-btn" data-bm="dark">Oscuro</button>
+          <button type="button" class="nx-bm-btn on" data-bm="sat">Satélite</button>
         </div>
       </div>
 
@@ -116,7 +116,7 @@
         map.removeLayer(basemaps[activeBasemap]);
         basemaps[next].addTo(map);
         activeBasemap = next;
-        document.body.classList.toggle('bm-dark', next === 'dark');
+        document.body.classList.toggle('bm-dark', next === 'dark'); document.body.classList.toggle('bm-sat', next === 'sat');
         root.querySelectorAll('[data-bm]').forEach((b) => b.classList.toggle('on', b.dataset.bm === next));
       });
     });
@@ -433,12 +433,12 @@
       attribution: '&copy; OpenStreetMap contributors · POT Bogotá Decreto 555'
     }),
     sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 18,
-      attribution: '&copy; Esri World Imagery · POT Bogotá Decreto 555'
+      maxZoom: 19, maxNativeZoom: 18,
+      attribution: 'Imagen satelital: Esri, Maxar, Earthstar Geographics · POT Bogotá Decreto 555'
     })
   };
-  document.body.classList.add('bm-dark');
-  basemaps.dark.addTo(map);
+  document.body.classList.add('bm-sat');
+  basemaps.sat.addTo(map);
 
   load().then((d) => {
     SUBS = buildSubs(d);
