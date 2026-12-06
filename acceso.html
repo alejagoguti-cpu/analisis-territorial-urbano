@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Ingreso · Sistemas Urbanos</title>
+  <meta name="description" content="Ingreso con código a la plataforma de análisis territorial y modelación sistémica de Bogotá.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="acceso.css">
+</head>
+<body>
+  <div id="hero">
+    <header class="top">
+      <span class="marca"><i></i>Sistemas Urbanos</span>
+      <span class="der">Análisis territorial · POT Bogotá Decreto 555 de 2021</span>
+    </header>
+    <main class="ingreso">
+      <form class="tarjeta" id="form" autocomplete="off">
+        <span class="cap">Acceso con código</span>
+        <h1>Bienvenida al <em class="l">territorio</em> conectado.</h1>
+        <p>Ingresa el código de acceso que te compartieron para entrar al panel de la plataforma.</p>
+        <div class="campo">
+          <input id="codigo" name="codigo" type="password" inputmode="text" placeholder="Código de acceso" aria-label="Código de acceso" required autofocus>
+          <button class="btn btn-l" type="submit">Entrar ↗</button>
+        </div>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </form>
+    </main>
+    <footer class="pie">
+      <span>Imagen satelital: Esri, Maxar, Earthstar Geographics · © OpenStreetMap</span>
+      <span>Plataforma académica</span>
+    </footer>
+  </div>
+  <script src="acceso.js"></script>
+  <script>
+    const destino = new URLSearchParams(location.search).get('next') || 'panel.html';
+    if (window.Acceso.activo()) location.replace(destino);
+    const form = document.getElementById('form'), msg = document.getElementById('msg'), inp = document.getElementById('codigo');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.className = 'msg'; msg.textContent = 'Verificando…';
+      if (await window.Acceso.probar(inp.value)) { msg.textContent = 'Código correcto. Entrando…'; setTimeout(() => location.replace(destino), 350); }
+      else { msg.className = 'msg err'; msg.textContent = 'Código incorrecto. Revisa e intenta de nuevo.'; form.classList.remove('sacude'); void form.offsetWidth; form.classList.add('sacude'); inp.select(); }
+    });
+  </script>
+  <script type="module" src="hero3d.js"></script>
+</body>
+</html>
