@@ -262,3 +262,18 @@ h2 { font-size: var(--f-h2) !important; line-height: 1.1 !important; letter-spac
 .sm-gap .sm-go { top: auto; right: clamp(18px, 2vw, 28px); }
 .sm-gap:hover .sm-go { color: #ff8a7a; }
 @media (max-width: 900px) { .sm-grid { grid-template-columns: 1fr; } .sm-go { position: static; display: block; margin-top: 12px; } .sm-gap { flex-wrap: wrap; } }
+
+/* Constructor del CLD (metodología 5.1) */
+.cld-pasos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 1.2vh; }
+.cp-t { font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #d4f25c; margin-right: 6px; }
+.cld-pasos button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 7px; border-radius: 999px; border: 1px solid rgba(230, 240, 232, .25); background: rgba(10, 20, 27, .7); color: #e8f0ea; font: 600 13px Montserrat, sans-serif; cursor: pointer; transition: all .25s; }
+.cld-pasos button b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(212, 242, 92, .15); color: #d4f25c; font-size: 12px; }
+.cld-pasos button.on { background: #d4f25c; color: #0d181f; border-color: #d4f25c; }
+.cld-pasos button.on b { background: #0d181f; color: #d4f25c; }
+.cld-cap { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 3; padding: 10px 14px; border-radius: 12px; background: rgba(10, 20, 27, .9); border: 1px solid rgba(212, 242, 92, .22); font: 500 13.5px Montserrat, sans-serif; color: rgba(220, 235, 225, .85); line-height: 1.5; opacity: 0; transition: opacity .3s; }
+.cld-cap.on { opacity: 1; }
+.cld-cap b { color: #d4f25c; } .cld-cap em { font-style: normal; color: #fff; font-weight: 600; background: rgba(212, 242, 92, .14); border-radius: 4px; padding: 0 4px; }
+.cp-fin { color: #ff8a7a; font-weight: 600; }
+.cv-var.fantasma { opacity: .18; }
+.cv-up { font-size: 12px; font-weight: 600; fill: #d4f25c; }
+.cld-svg { padding-bottom: 54px; box-sizing: content-box; }

@@ -52,7 +52,7 @@
         navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
         if (!triggered.has(sc)) {
           triggered.add(sc);
-          if (sc === 'cld') document.getElementById('cld-pulse-btn')?.click();
+          // (el CLD se recorre con su propio constructor paso a paso)
           if (sc === 'sim-complejo') document.getElementById('abm-storm')?.click();
         }
       }
