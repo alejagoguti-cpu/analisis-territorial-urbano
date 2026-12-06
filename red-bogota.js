@@ -45,7 +45,7 @@
       im.onerror = () => { if (--pend === 0 && mySat === sc) tint(); };
       im.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${Z}/${y}/${x}`;
     }
-    NODES.forEach((n) => { n.xy = n.geo ? fromBog(n.geo[0], n.geo[1]) : px(n.lon, n.lat); });
+    NODES.forEach((n) => { n.xy = n.geo ? fromBog(n.geo[0], n.geo[1]) : px(n.lon, n.lat); n.p = [n.xy[0], n.xy[1]]; n.v = [0, 0]; });
   }
   function tint() { sc.globalCompositeOperation = 'multiply'; sc.fillStyle = '#86a891'; sc.fillRect(0, 0, W, H); sc.globalCompositeOperation = 'source-over'; dirty = true; }
 
@@ -108,6 +108,53 @@
   }
   const degree = (E) => { const g = {}; NODES.forEach((n) => { g[n.id] = 0; }); E.forEach(([a, b, t]) => { if (t !== 'v') { g[a]++; g[b]++; } }); return g; };
 
+  function metrics(E) {
+    const ids = NODES.filter((n) => !hidden.has(n.id)).map((n) => n.id);
+    const adj = {}; ids.forEach((i) => { adj[i] = []; });
+    E.forEach(([a, b, k]) => { if (k === 'v' || k === 'x') return; adj[a].push(b); adj[b].push(a); });
+    const deg = {}; ids.forEach((i) => { deg[i] = adj[i].length; });
+    const bt = {}; ids.forEach((i) => { bt[i] = 0; });
+    ids.forEach((s0) => {
+      const S = [], P = {}, sg = {}, d = {}; ids.forEach((i) => { P[i] = []; sg[i] = 0; d[i] = -1; }); sg[s0] = 1; d[s0] = 0; const Q = [s0];
+      while (Q.length) { const v = Q.shift(); S.push(v); adj[v].forEach((w) => { if (d[w] < 0) { Q.push(w); d[w] = d[v] + 1; } if (d[w] === d[v] + 1) { sg[w] += sg[v]; P[w].push(v); } }); }
+      const dl = {}; ids.forEach((i) => { dl[i] = 0; });
+      while (S.length) { const w = S.pop(); P[w].forEach((v) => { dl[v] += sg[v] / sg[w] * (1 + dl[w]); }); if (w !== s0) bt[w] += dl[w]; }
+    });
+    const n = ids.length, norm = n > 2 ? (n - 1) * (n - 2) : 1;
+    ids.forEach((i) => { bt[i] = bt[i] / norm; });
+    const seen = new Set(); let comps = 0;
+    ids.forEach((i) => { if (seen.has(i)) return; comps++; const st = [i]; seen.add(i); while (st.length) { const v = st.pop(); adj[v].forEach((w) => { if (!seen.has(w)) { seen.add(w); st.push(w); } }); } });
+    const m = E.filter(([, , k]) => k !== 'v' && k !== 'x').length;
+    return { deg, bt, comps, m, n, dens: n > 1 ? 2 * m / (n * (n - 1)) : 0, aisl: ids.filter((i) => deg[i] === 0) };
+  }
+  // simulación de fuerzas: ancla geográfica + repulsión con etiquetas + resortes de vínculo
+  function simulate(E, M) {
+    const vis = NODES.filter((n) => !hidden.has(n.id));
+    const cx = vis.reduce((a, n) => a + n.p[0], 0) / vis.length, cy = vis.reduce((a, n) => a + n.p[1], 0) / vis.length;
+    vis.forEach((n) => {
+      const iso = M.deg[n.id] === 0;
+      const ka = iso ? 0.004 : 0.018;
+      n.v[0] += (n.xy[0] - n.p[0]) * ka; n.v[1] += (n.xy[1] - n.p[1]) * ka;
+      if (iso) { const dx = n.p[0] - cx, dy = n.p[1] - cy, L = Math.hypot(dx, dy) || 1; n.v[0] += dx / L * 0.9; n.v[1] += dy / L * 0.9; }
+    });
+    for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) {
+      const a = vis[i], b = vis[j]; let dx = b.p[0] - a.p[0], dy = b.p[1] - a.p[1]; let L = Math.hypot(dx, dy) || 0.01;
+      const need = (a.rr || 24) + (b.rr || 24) + 34 + ((a.id === 'hab' || b.id === 'hab') && dy > 0 === (a.id === 'hab') ? 26 : 0) + (Math.abs(dy) < 30 ? ((a.lw || 90) + (b.lw || 90)) * 0.45 : 0);
+      if (L < need) { const f = (need - L) / L * 0.09; dx *= f; dy *= f; a.v[0] -= dx; a.v[1] -= dy; b.v[0] += dx; b.v[1] += dy; }
+    }
+    E.forEach(([a, b, k]) => {
+      if (k === 'v' || k === 'x') return;
+      const A = NODES.find((n) => n.id === a), B = NODES.find((n) => n.id === b);
+      const dx = B.p[0] - A.p[0], dy = B.p[1] - A.p[1], L = Math.hypot(dx, dy) || 1, rest = 150;
+      const f = (L - rest) / L * 0.006; A.v[0] += dx * f; A.v[1] += dy * f; B.v[0] -= dx * f; B.v[1] -= dy * f;
+    });
+    vis.forEach((n) => {
+      if (n === drag) { n.v = [0, 0]; return; }
+      n.v[0] *= 0.82; n.v[1] *= 0.82; n.p[0] += n.v[0]; n.p[1] += n.v[1];
+      const m = (n.rr || 24) + 8; n.p[0] = Math.max(m, Math.min(W - m - (n.lw || 90), n.p[0])); n.p[1] = Math.max(m + 10, Math.min(H - m - 22, n.p[1]));
+    });
+  }
+  let drag = null, lastM = null;
   function draw(now) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
@@ -122,10 +169,12 @@
     const grad = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .7); grad.addColorStop(0, 'rgba(10,22,27,0)'); grad.addColorStop(1, 'rgba(10,22,27,.75)');
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
 
-    const E = edges(), deg = degree(E), t = now / 1000;
+    const E = edges(), M = metrics(E), deg = M.deg, t = now / 1000; lastM = M;
+    simulate(E, M);
+    const btMax = Math.max(0.0001, ...Object.values(M.bt));
     const N = (id) => NODES.find((n) => n.id === id);
     E.forEach(([a, b, k], i) => {
-      const A = N(a).xy, B = N(b).xy; const on = !sel || sel === a || sel === b;
+      const A = N(a).p, B = N(b).p; const on = !sel || sel === a || sel === b;
       ctx.globalAlpha = on ? 1 : .2;
       ctx.lineCap = 'round';
       if (k === 'x') { ctx.strokeStyle = '#ff6b5a'; ctx.lineWidth = 2; ctx.setLineDash([7, 6]); }
@@ -141,20 +190,29 @@
     });
     NODES.forEach((n) => {
       if (hidden.has(n.id)) return;
-      const [x, y] = n.xy; const g = deg[n.id]; const r = g >= 4 ? 34 : g >= 2 ? 26 : g >= 1 ? 20 : 16;
+      const [x, y] = n.p; const g = deg[n.id] || 0;
+      const target = g === 0 ? 14 : 16 + g * 4.5 + (M.bt[n.id] / btMax) * 14;
+      n.rr = (n.rr || target) + (target - (n.rr || target)) * 0.12; const r = n.rr; const iso = g === 0;
       const col = CAT[n.cat]; const on = !sel || sel === n.id || E.some(([a, b]) => (a === sel && b === n.id) || (b === sel && a === n.id));
-      ctx.globalAlpha = on ? 1 : .35;
-      ctx.fillStyle = 'rgba(12,26,32,.9)'; ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.shadowColor = col; ctx.shadowBlur = (hover === n.id || sel === n.id) ? 30 : 16;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.globalAlpha = iso ? .55 : (on ? 1 : .35);
+      ctx.fillStyle = 'rgba(12,26,32,.9)'; ctx.strokeStyle = iso ? 'rgba(220,235,225,.5)' : col; if (iso) ctx.setLineDash([4, 4]); ctx.lineWidth = 2.2; ctx.shadowColor = col; ctx.shadowBlur = (hover === n.id || sel === n.id) ? 30 : 16;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0; ctx.setLineDash([]);
       ctx.save(); ctx.translate(x - r * .5, y - r * .5); ctx.scale(r / 24, r / 24); ctx.strokeStyle = col; ctx.lineWidth = 1.7; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(new Path2D(IC[n.id])); ctx.restore();
       // etiqueta en cápsula
-      ctx.font = '600 13px Montserrat, sans-serif'; const tw = ctx.measureText(n.t).width + 22;
+      ctx.font = '600 13px Montserrat, sans-serif'; const lab = iso ? n.t + ' · sin conexión' : n.t; const tw = ctx.measureText(lab).width + 22; n.lw = tw;
       let lx = x + r + 6, ly = y - 13; if (n.id === 'hab') { lx = x - tw / 2; ly = y + r + 6; }
       if (lx + tw > W - 10 || (n.id !== 'hab' && x < W * 0.42)) lx = x - r - 6 - tw;
       { ctx.fillStyle = 'rgba(12,26,32,.88)'; ctx.strokeStyle = 'rgba(230,240,232,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(lx, ly, tw, 26, 13) : ctx.rect(lx, ly, tw, 26); ctx.fill(); ctx.stroke(); }
-      ctx.fillStyle = '#f2f6f3'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(n.t, lx + 11, ly + 13);
+      ctx.fillStyle = '#f2f6f3'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(lab, lx + 11, ly + 13);
       n.r = r; ctx.globalAlpha = 1;
     });
+    // métricas de la red (calculadas)
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const mt = [`${M.n} nodos`, `${M.m} vínculos`, `densidad ${M.dens.toFixed(2).replace('.', ',')}`, `${M.comps} componente${M.comps === 1 ? '' : 's'}`];
+    ctx.font = '600 11.5px Montserrat, sans-serif'; const mw = mt.reduce((a, q) => a + ctx.measureText(q).width + 24, 12);
+    ctx.fillStyle = 'rgba(12,26,32,.85)'; ctx.strokeStyle = M.comps > 1 ? '#ff6b5a' : 'rgba(212,242,92,.4)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(14, 14, mw, 30, 15) : ctx.rect(14, 14, mw, 30); ctx.fill(); ctx.stroke();
+    let mx2 = 26; mt.forEach((q, i) => { ctx.fillStyle = i === 3 && M.comps > 1 ? '#ff9a8c' : '#e8f0ea'; ctx.fillText(q, mx2, 34); mx2 += ctx.measureText(q).width + 24; });
     // norte
     ctx.fillStyle = '#f2f6f3'; ctx.beginPath(); ctx.moveTo(W - 34, 22); ctx.lineTo(W - 26, 42); ctx.lineTo(W - 34, 37); ctx.lineTo(W - 42, 42); ctx.closePath(); ctx.fill();
     ctx.font = '700 12px Montserrat, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('N', W - 34, 56);
@@ -164,14 +222,23 @@
   const loop = (now) => { const r = cv.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) draw(now); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 
-  const hit = (e) => { const r = cv.getBoundingClientRect(); const x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height; return NODES.find((n) => !hidden.has(n.id) && Math.hypot(n.xy[0] - x, n.xy[1] - y) < (n.r || 24) + 4); };
+  const hit = (e) => { const r = cv.getBoundingClientRect(); const x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height; return NODES.find((n) => !hidden.has(n.id) && Math.hypot(n.p[0] - x, n.p[1] - y) < (n.rr || 24) + 4); };
   const info = $('epist-node-callout');
   cv.addEventListener('pointermove', (e) => { const n = hit(e); hover = n ? n.id : null; cv.style.cursor = n ? 'pointer' : 'default'; });
   cv.addEventListener('click', (e) => {
     const n = hit(e); sel = n && sel !== n.id ? n.id : null;
     if (info) info.textContent = n ? `${n.t} · ${n.lugar} · ${degree(edges())[n.id]} conexiones en esta vista.` : 'Pasa o haz clic sobre un nodo para inspeccionarlo. Doble clic lo oculta.';
   });
-  cv.addEventListener('dblclick', (e) => { const n = hit(e); if (!n) return; hidden.add(n.id); sel = null; if (info) info.textContent = `${n.t} oculto: la red se reconfiguró. Usa «Restablecer red» para volver.`; });
+  cv.addEventListener('dblclick', (e) => {
+    const n = hit(e); if (!n) return; const before = lastM; hidden.add(n.id); sel = null;
+    NODES.forEach((q) => { q.v[0] += (Math.random() - 0.5) * 6; q.v[1] += (Math.random() - 0.5) * 6; });
+    const after = metrics(edges());
+    if (info) info.textContent = `Sin «${n.t}»: ${after.m} vínculos (antes ${before ? before.m : '—'}), ${after.comps} componente${after.comps === 1 ? '' : 's'}${after.aisl.length ? ', aislados: ' + after.aisl.map((i) => NODES.find((q) => q.id === i).t).join(', ') : ''}. Usa «Restablecer red» para volver.`;
+  });
+  const toCanvas = (e) => { const rc = cv.getBoundingClientRect(); return [(e.clientX - rc.left) * W / rc.width, (e.clientY - rc.top) * H / rc.height]; };
+  cv.addEventListener('pointerdown', (e) => { const n = hit(e); if (n) { drag = n; cv.setPointerCapture(e.pointerId); } });
+  cv.addEventListener('pointermove', (e) => { if (drag) { const [x, y] = toCanvas(e); drag.p = [x, y]; } });
+  cv.addEventListener('pointerup', () => { drag = null; });
   document.querySelectorAll('#epist-modes [data-mode]').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode; sel = null; }));
-  $('red-reset')?.addEventListener('click', () => { hidden.clear(); sel = null; });
+  $('red-reset')?.addEventListener('click', () => { hidden.clear(); sel = null; NODES.forEach((n) => { n.v = [0, 0]; }); });
 })();
