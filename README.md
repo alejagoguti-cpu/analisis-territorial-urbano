@@ -1,4 +1,6 @@
-# Análisis Territorial y Modelación Sistémica Urbana para Regiones
+# Desarrollo de infraestructura en sistemas socio-técnicos urbanos
+
+### Construcción responsable y sostenible
 
 [![GitHub Pages](https://img.shields.io/badge/Demo_Interactiva-GitHub_Pages-2dd4bf?style=for-the-badge)](https://alejagoguti-cpu.github.io/analisis-territorial-urbano/)
 [![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-38bdf8?style=for-the-badge)](LICENSE)

@@ -178,20 +178,20 @@
     cldPulses = nextPulses;
     if (cldPulses.length === 0 && Math.random() < 0.015) spawnCldPulse('crec');
 
-    // Draw nodes
+    // Draw nodes (crisp architectural 3px corners)
     cldNodes.forEach((n) => {
       const selected = cldSelected === n.id;
       cctx.save();
       cctx.beginPath();
-      cctx.roundRect(n.x - 74, n.y - 34, 148, 68, 12);
-      cctx.fillStyle = light ? '#ffffff' : '#101d2c';
+      cctx.roundRect(n.x - 74, n.y - 34, 148, 68, 3);
+      cctx.fillStyle = light ? '#ffffff' : '#0c131c';
       cctx.strokeStyle = selected ? '#2dd4bf' : n.color;
-      cctx.lineWidth = selected ? 3 : 2;
+      cctx.lineWidth = selected ? 2.5 : 1.4;
       cctx.fill();
       cctx.stroke();
 
-      cctx.fillStyle = light ? '#0f1c2e' : '#e6f0f8';
-      cctx.font = '700 12px Inter, system-ui, sans-serif';
+      cctx.fillStyle = light ? '#0b1522' : '#e6eef5';
+      cctx.font = '600 12px Manrope, system-ui, sans-serif';
       cctx.textAlign = 'center';
       cctx.textBaseline = 'middle';
       const lines = n.label.split('\n');
