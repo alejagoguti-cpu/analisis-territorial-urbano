@@ -45,7 +45,7 @@
     cuidado: { label: 'Manzanas Cuidado', col: '#ff8f7a' }
   };
 
-  let map = null, basemaps = {}, layerGroups = {}, SUBS = null;
+  let map = null, basemaps = {}, layerGroups = {}, highlightGroup = null, SUBS = null;
   let activeBasemap = 'sat';
   const initHash = location.hash.replace('#', '');
   let view = ['01', '02', '03', '04'].includes(initHash) ? initHash : '03';
@@ -184,6 +184,37 @@
     layerGroups = { suelo: gSuelo, eep: gEep, humedal: gHum, rios: gRios, inund: gInund, upl: gUpl, metro: gMetro, tm: gTm, ferrea: gFerrea, cable: gCable, cuidado: gCuidado };
   }
 
+  function highlightRow(row) {
+    if (!highlightGroup || !map) return;
+    highlightGroup.clearLayers();
+    if (!row) return;
+    const col = row.col || '#74b9ff';
+
+    if (row.point) {
+      // Triple glowing beacon for point features (Manzanas del Cuidado)
+      L.circleMarker(row.point, { radius: 22, color: col, weight: 0, fillColor: col, fillOpacity: 0.22 }).addTo(highlightGroup);
+      L.circleMarker(row.point, { radius: 13, color: col, weight: 2, fillColor: col, fillOpacity: 0.38 }).addTo(highlightGroup);
+      L.circleMarker(row.point, { radius: 6, color: '#ffffff', weight: 2.5, fillColor: col, fillOpacity: 1 })
+        .bindTooltip(`${row.name} · ${row.metric}`, { className: 'nx-tip', permanent: true, direction: 'top', offset: [0, -10] })
+        .addTo(highlightGroup);
+    } else if (row.geomType === 'poly' && row.geom) {
+      // Glowing polygon halo for UPLs
+      row.geom.forEach((r) => {
+        const pts = r.map(toLL);
+        L.polygon(pts, { color: col, weight: 8, opacity: 0.25, fillColor: col, fillOpacity: 0.22 }).addTo(highlightGroup);
+        L.polygon(pts, { color: '#ffffff', weight: 2.2, opacity: 0.95, fillOpacity: 0 }).addTo(highlightGroup);
+      });
+    } else if (row.geom) {
+      // Triple neon line glow for Metro lines, Cables & Rivers
+      row.geom.forEach((l) => {
+        const pts = l.map(toLL);
+        L.polyline(pts, { color: col, weight: 14, opacity: 0.25, lineCap: 'round' }).addTo(highlightGroup);
+        L.polyline(pts, { color: col, weight: 7, opacity: 0.6, lineCap: 'round' }).addTo(highlightGroup);
+        L.polyline(pts, { color: '#ffffff', weight: 2.8, opacity: 1, lineCap: 'round' }).addTo(highlightGroup);
+      });
+    }
+  }
+
   function applyLayersToMap() {
     Object.entries(layerGroups).forEach(([k, grp]) => {
       if (activeLayers.includes(k)) { if (!map.hasLayer(grp)) grp.addTo(map); }
@@ -213,7 +244,7 @@
         ],
         priority: 'Cruzar la mancha real de amenaza por inundación con bordes urbanos y exigir estudios 1:2.000 (Decreto 1077/15).',
         rows: [...C.rios]
-          .map((r, i) => ({ id: `r-${i}`, name: r.n || `Cauce ${i + 1}`, sub: 'Red Hídrica POT 555', metric: `${fmt(lineKm(r), 1)} km`, bounds: polyBounds(r.g) }))
+          .map((r, i) => ({ id: `r-${i}`, name: r.n || `Cauce ${i + 1}`, sub: 'Red Hídrica POT 555', metric: `${fmt(lineKm(r), 1)} km`, bounds: polyBounds(r.g), geom: r.g, geomType: 'line', col: '#60a5fa' }))
           .sort((a, b) => parseFloat(b.metric.replace(',', '.')) - parseFloat(a.metric.replace(',', '.')))
           .slice(0, 14)
       },
@@ -235,7 +266,7 @@
         priority: 'Contrastar densidad por UPL con zonas de amenaza por inundación y proximidad a transporte y cuidado.',
         rows: [...C.upl]
           .sort((a, b) => b.area - a.area)
-          .map((u, i) => ({ id: `u-${i}`, name: u.n || `UPL ${i + 1}`, sub: 'Unidad de Planeamiento Local', metric: `${fmt(u.area / 1e6, 2)} km²`, bounds: polyBounds(u.g) }))
+          .map((u, i) => ({ id: `u-${i}`, name: u.n || `UPL ${i + 1}`, sub: 'Unidad de Planeamiento Local', metric: `${fmt(u.area / 1e6, 2)} km²`, bounds: polyBounds(u.g), geom: u.g, geomType: 'poly', col: '#74b9ff' }))
       },
       '03': {
         code: '03', name: 'Movilidad', icon: IC.train, layersTitle: 'Capas de movilidad',
@@ -255,8 +286,8 @@
         ],
         priority: 'Integrar corredores férreos y cables con movilidad activa para reducir tiempos en bordes periféricos.',
         rows: [
-          ...C.metro.map((m, i) => ({ id: `m-${i}`, name: m.n || `Línea Metro ${i + 1}`, sub: 'Red Metro Proyectada', metric: `${fmt(m.len / 1000, 1)} km`, bounds: polyBounds(m.g) })),
-          ...C.cable.map((cb, i) => ({ id: `c-${i}`, name: cb.n || `Cable Aéreo ${i + 1}`, sub: 'Cable Aéreo POT 555', metric: `${fmt(lineKm(cb), 1)} km`, bounds: polyBounds(cb.g) }))
+          ...C.metro.map((m, i) => ({ id: `m-${i}`, name: m.n || `Línea Metro ${i + 1}`, sub: 'Red Metro Proyectada', metric: `${fmt(m.len / 1000, 1)} km`, bounds: polyBounds(m.g), geom: m.g, geomType: 'line', col: m.col || '#74b9ff' })),
+          ...C.cable.map((cb, i) => ({ id: `c-${i}`, name: cb.n || `Cable Aéreo ${i + 1}`, sub: 'Cable Aéreo POT 555', metric: `${fmt(lineKm(cb), 1)} km`, bounds: polyBounds(cb.g), geom: cb.g, geomType: 'line', col: '#fbbf24' }))
         ]
       },
       '04': {
@@ -279,7 +310,7 @@
           id: `k-${i}`, name: c.n || `Manzana ${i + 1}`,
           sub: `${c.e || 'Proyectada'} · ${c.l || 'Bogotá D.C.'}`,
           metric: c.e === 'Existente' ? 'Activa' : 'POT 555',
-          point: toLL([c.x, c.y])
+          point: toLL([c.x, c.y]), col: '#ff8f7a'
         }))
       }
     };
@@ -327,6 +358,7 @@
     dock.querySelector('#nx-zout').addEventListener('click', () => map?.zoomOut());
     dock.querySelector('#nx-zrst').addEventListener('click', () => {
       selectedId = null;
+      highlightRow(null);
       document.querySelectorAll('.nx-item').forEach((x) => x.classList.remove('on'));
       map?.flyTo([4.648, -74.085], 11.4, { duration: 0.8 });
     });
@@ -362,6 +394,7 @@
           if (!row || !map) return;
           selectedId = row.id;
           list.querySelectorAll('[data-fly]').forEach((x) => x.classList.toggle('on', x.dataset.fly === selectedId));
+          highlightRow(row);
           if (row.point) map.flyTo(row.point, 14.5, { duration: 0.9 });
           else if (row.bounds) map.flyToBounds(row.bounds, { paddingTopLeft: [320, 90], paddingBottomRight: [420, 80], maxZoom: 14, duration: 0.9 });
         });
@@ -410,6 +443,7 @@
     view = next;
     selectedId = null;
     searchQ = '';
+    highlightRow(null);
     activeLayers = [...SUBS[view].defaultLayers];
     history.replaceState(null, '', `#${view}`);
     applyLayersToMap();
@@ -439,6 +473,7 @@
   };
   document.body.classList.add('bm-sat');
   basemaps.sat.addTo(map);
+  highlightGroup = L.layerGroup().addTo(map);
 
   load().then((d) => {
     SUBS = buildSubs(d);
