@@ -3,7 +3,7 @@
    fondo de portada = ciudad 3D real (hero3d.js). Se carga después de redesign.css.
    ========================================================================== */
 :root {
-  --bg: #1b200c;
+  --bg: #0d181f;
   --lima: #d4f25c;
   --lima-2: #b6e04a;
   --lima-d: rgba(212, 242, 92, .14);
@@ -11,15 +11,15 @@
   --text: #eef3f0; --text-2: rgba(226, 236, 230, .74); --muted: rgba(200, 216, 208, .5);
   --line: rgba(190, 220, 200, .12); --line-2: rgba(190, 220, 200, .24);
   --blue: #d4f25c; --blue-2: #d4f25c; --indigo: #b6e04a; --violet: #d4f25c; --cyan: #d4f25c;
-  --glass: linear-gradient(180deg, rgba(43, 50, 22, .55), rgba(22, 27, 10, .75));
+  --glass: linear-gradient(180deg, rgba(22, 40, 50, .55), rgba(11, 21, 26, .75));
   --glass-edge: rgba(200, 230, 210, .14);
   --font: 'Montserrat', 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 html, body { background: var(--bg) !important; font-family: var(--font); }
-::selection { background: rgba(212, 242, 92, .35); color: #1b200c; }
+::selection { background: rgba(212, 242, 92, .35); color: #0d181f; }
 
 /* fondo general (fuera de la portada) */
-#aurora { background: radial-gradient(110% 70% at 80% -10%, #2e3715 0%, rgba(27, 32, 12, 0) 60%), radial-gradient(70% 50% at 0% 100%, rgba(80, 120, 40, .18), transparent 70%), #1b200c !important; }
+#aurora { background: radial-gradient(110% 70% at 80% -10%, #162a36 0%, rgba(13, 24, 31, 0) 60%), radial-gradient(70% 50% at 0% 100%, rgba(40, 90, 140, .22), transparent 70%), #0d181f !important; }
 #aurora .g1 { background: radial-gradient(circle, rgba(140, 200, 80, .16), transparent 65%) !important; }
 #aurora .g2 { background: radial-gradient(circle, rgba(99, 120, 40, .25), transparent 65%) !important; }
 #aurora .arc { border-color: rgba(200, 235, 200, .08) !important; box-shadow: none !important; }
@@ -28,14 +28,14 @@ html, body { background: var(--bg) !important; font-family: var(--font); }
 /* ciudad 3D detrás de la portada */
 #ciudad3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; transition: opacity .3s; }
 #ciudad-velo { position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(27, 32, 12, .96) 0%, rgba(27, 32, 12, .78) 34%, rgba(27, 32, 12, .18) 62%, rgba(27, 32, 12, .05) 100%),
-              linear-gradient(180deg, rgba(27, 32, 12, .85) 0%, rgba(27, 32, 12, 0) 22%, rgba(27, 32, 12, 0) 70%, rgba(27, 32, 12, .9) 100%); }
+  background: linear-gradient(90deg, rgba(13, 24, 31, .96) 0%, rgba(13, 24, 31, .78) 34%, rgba(13, 24, 31, .18) 62%, rgba(13, 24, 31, .05) 100%),
+              linear-gradient(180deg, rgba(13, 24, 31, .85) 0%, rgba(13, 24, 31, 0) 22%, rgba(13, 24, 31, 0) 70%, rgba(13, 24, 31, .9) 100%); }
 #aurora { z-index: 0; }
 .hero-fx .hx-arc, .hero-fx .hx-arc2 { display: none !important; }
 
 /* cabecera como la referencia: fondo transparente, filete inferior */
 #top { top: 0 !important; left: 0 !important; transform: none !important; width: 100% !important; height: 78px !important; border-radius: 0 !important;
-  background: linear-gradient(180deg, rgba(27, 32, 12, .92), rgba(27, 32, 12, .55)) !important; border: 0 !important; box-shadow: none !important;
+  background: linear-gradient(180deg, rgba(13, 24, 31, .92), rgba(13, 24, 31, .55)) !important; border: 0 !important; box-shadow: none !important;
   padding: 0 clamp(20px, 5vw, 96px) !important; }
 #top::after { content: ''; position: absolute; left: clamp(20px, 5vw, 96px); right: clamp(20px, 5vw, 96px); bottom: 0; height: 1px; background: rgba(220, 235, 225, .16); }
 .brand { font-family: var(--font) !important; font-weight: 700 !important; font-size: 19px !important; letter-spacing: -.01em !important; text-transform: none !important; gap: 12px !important; }
@@ -46,9 +46,9 @@ html, body { background: var(--bg) !important; font-family: var(--font); }
 .nav-links a { font-size: 15px !important; color: rgba(236, 244, 239, .86) !important; font-weight: 500 !important; background: none !important; box-shadow: none !important; }
 .nav-links a:hover, .nav-links a.active { color: var(--lima) !important; background: none !important; box-shadow: none !important; }
 .nav-ghost { display: inline-flex !important; font-size: 15px !important; padding: 11px 22px !important; border: 1px solid rgba(236, 244, 239, .45) !important; color: #fff !important; border-radius: 999px !important; background: transparent !important; }
-.nav-cta, .btn-white, .hm-chips button.on { background: var(--lima) !important; color: #1b200c !important; border: 0 !important; box-shadow: 0 0 0 0 transparent, 0 10px 30px -10px rgba(212, 242, 92, .6) !important; font-weight: 600 !important; }
+.nav-cta, .btn-white, .hm-chips button.on { background: var(--lima) !important; color: #0d181f !important; border: 0 !important; box-shadow: 0 0 0 0 transparent, 0 10px 30px -10px rgba(212, 242, 92, .6) !important; font-weight: 600 !important; }
 .nav-cta { font-size: 15px !important; padding: 11px 22px !important; border-radius: 999px !important; }
-.nav-cta:hover, .btn-white:hover { background: #e4fb7d !important; color: #1b200c !important; }
+.nav-cta:hover, .btn-white:hover { background: #e4fb7d !important; color: #0d181f !important; }
 #scroll-line { background: var(--lima) !important; box-shadow: 0 0 10px rgba(212, 242, 92, .7) !important; animation: none !important; }
 @media (max-width: 1520px) { .nav-ghost { display: none !important; } }
 
@@ -61,13 +61,13 @@ h1 strong, h2 strong, .mot-title strong, .fx h1 strong .fx-wi, .fx h2 strong .fx
   color: var(--lima) !important; -webkit-text-fill-color: var(--lima) !important; animation: none !important; }
 .hero-sub { font-family: 'JetBrains Mono', monospace !important; text-transform: uppercase !important; letter-spacing: .32em !important; font-size: clamp(13px, 1.15vw, 18px) !important; color: #f2f6f3 !important; font-weight: 400 !important; position: relative; padding-bottom: 26px; margin-bottom: 30px !important; }
 .hero-sub::after { content: ''; position: absolute; left: 0; bottom: 0; width: 46px; height: 3px; border-radius: 3px; background: var(--lima); }
-.eyebrow { background: rgba(27, 32, 12, .55) !important; border: 1px solid rgba(236, 244, 239, .3) !important; color: #f2f6f3 !important; font-family: var(--font) !important; font-size: 14px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; padding: 9px 18px 9px 14px !important; }
+.eyebrow { background: rgba(13, 24, 31, .55) !important; border: 1px solid rgba(236, 244, 239, .3) !important; color: #f2f6f3 !important; font-family: var(--font) !important; font-size: 14px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; padding: 9px 18px 9px 14px !important; }
 .eyebrow::before { background: var(--lima) !important; box-shadow: 0 0 10px var(--lima) !important; width: 9px !important; height: 9px !important; }
 .subline, .lead, .txt-item p { color: var(--text-2) !important; }
 .txt-kicker, .core-kicker, .sup-grid h5 { color: var(--lima) !important; }
 
 /* botones cápsula */
-.btn { border-radius: 999px !important; font-family: var(--font) !important; font-size: 15px !important; font-weight: 500 !important; padding: 13px 28px !important; border: 1px solid rgba(236, 244, 239, .5) !important; background: rgba(27, 32, 12, .35) !important; color: #fff !important; }
+.btn { border-radius: 999px !important; font-family: var(--font) !important; font-size: 15px !important; font-weight: 500 !important; padding: 13px 28px !important; border: 1px solid rgba(236, 244, 239, .5) !important; background: rgba(13, 24, 31, .35) !important; color: #fff !important; }
 .btn-white { padding: 14px 34px !important; }
 .btn-sm { padding: 9px 18px !important; font-size: 13px !important; }
 .btn:hover { border-color: var(--lima) !important; }
@@ -94,18 +94,18 @@ h1 strong, h2 strong, .mot-title strong, .fx h1 strong .fx-wi, .fx h2 strong .fx
 .core-kicker { color: rgba(236, 244, 239, .8) !important; letter-spacing: .3em !important; font-family: 'JetBrains Mono', monospace !important; }
 .orbit-core strong { font-family: var(--font) !important; font-weight: 500 !important; font-size: clamp(20px, 2.1vw, 34px) !important; line-height: 1.1 !important; }
 .core-sub { color: var(--lima) !important; font-size: 14px !important; }
-.onode-ic { width: 70px !important; height: 70px !important; background: radial-gradient(circle at 40% 30%, #1d362a, #1d220f 70%) !important; border: 1.5px solid rgba(212, 242, 92, .55) !important; color: var(--lima) !important; box-shadow: 0 0 22px rgba(170, 220, 70, .18), inset 0 1px 0 rgba(255, 255, 255, .08) !important; }
+.onode-ic { width: 70px !important; height: 70px !important; background: radial-gradient(circle at 40% 30%, #1d362a, #0f1b22 70%) !important; border: 1.5px solid rgba(212, 242, 92, .55) !important; color: var(--lima) !important; box-shadow: 0 0 22px rgba(170, 220, 70, .18), inset 0 1px 0 rgba(255, 255, 255, .08) !important; }
 .onode-ic svg { width: 30px !important; height: 30px !important; }
 .onode-lb b { font-size: 16px !important; font-weight: 500 !important; color: #f2f6f3; }
 .onode.on .onode-ic { border-color: var(--lima) !important; box-shadow: 0 0 0 6px rgba(212, 242, 92, .12), 0 0 40px rgba(212, 242, 92, .6) !important; }
 .onode-lb em, .onode-lb small { color: var(--lima) !important; }
-.hero-metrics { background: rgba(27, 32, 12, .55) !important; border-color: rgba(236, 244, 239, .14) !important; }
+.hero-metrics { background: rgba(13, 24, 31, .55) !important; border-color: rgba(236, 244, 239, .14) !important; }
 .hm-item b { color: #fff; }
 
 /* paneles, KPIs, bordes de luz en lima */
 .stage-box::before, .table-wrapper::before, .sim-hud::before, .trio-item::before, .supuestos::before, .hero-metrics::before, .nx-panel-box::before, .nx-card::before, .kpi-line > div::before, .cld-loops .loop::before {
   background: conic-gradient(from var(--ang), transparent 0deg, transparent 250deg, rgba(212, 242, 92, .85) 305deg, rgba(255, 255, 255, .9) 322deg, rgba(160, 210, 70, .7) 340deg, transparent 360deg) !important; }
-.stage-box, .mot-tree-box { background: linear-gradient(180deg, rgba(41, 48, 20, .55), rgba(21, 25, 9, .8)) !important; }
+.stage-box, .mot-tree-box { background: linear-gradient(180deg, rgba(20, 38, 48, .55), rgba(10, 19, 24, .8)) !important; }
 .txt-item::before, .pipe-node.active::before { background: var(--lima) !important; box-shadow: 0 0 10px var(--lima) !important; }
 .pipe-node span { color: var(--lima) !important; background: var(--lima-d) !important; border-color: rgba(212, 242, 92, .35) !important; }
 .pipe-node.active { border-color: rgba(212, 242, 92, .55) !important; }
@@ -121,7 +121,7 @@ input[type="range"]::-moz-range-progress { background: #d4f25c !important; }
 .hud-bar span[style*="--teal"], #epist-mode-badge { color: var(--lima) !important; }
 
 /* footer */
-footer.site-footer { background: #161b0a !important; }
+footer.site-footer { background: #0b151a !important; }
 .footer-status { color: var(--lima) !important; border-color: rgba(212, 242, 92, .35) !important; }
 .footer-status i { background: var(--lima) !important; box-shadow: 0 0 8px var(--lima) !important; }
 .footer-col a:hover { color: var(--lima) !important; }
@@ -129,9 +129,9 @@ footer.site-footer { background: #161b0a !important; }
 /* Bogotá real de fondo en toda la página */
 .con-ciudad #aurora { opacity: 0 !important; }
 #ciudad-velo { --fuera: 0; }
-#ciudad-velo::after { content: ''; position: absolute; inset: 0; background: rgba(22, 27, 10, .72); opacity: var(--fuera); transition: opacity .2s; }
+#ciudad-velo::after { content: ''; position: absolute; inset: 0; background: rgba(11, 21, 26, .72); opacity: var(--fuera); transition: opacity .2s; }
 .fuente-mapa { position: absolute; right: 16px; bottom: 10px; z-index: 5; font: 500 10px var(--font); color: rgba(220, 235, 225, .45); pointer-events: none; }
-.btn.btn-white { background: var(--lima) !important; color: #1b200c !important; border: 0 !important; font-weight: 600 !important; }
+.btn.btn-white { background: var(--lima) !important; color: #0d181f !important; border: 0 !important; font-weight: 600 !important; }
 .btn.btn-white:hover { background: #e4fb7d !important; }
 h1, #hero h1 { font-size: clamp(40px, 4.6vw, 76px) !important; max-width: 13ch !important; }
 .nav-links { gap: clamp(6px, 1.6vw, 26px) !important; }

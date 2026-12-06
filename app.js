@@ -228,7 +228,7 @@
           ectx.globalAlpha = hi ? 0.14 : 0.04;
           ectx.beginPath(); ectx.arc(n.x, n.y, activeId === n.id ? 28 : 20, 0, Math.PI * 2); ectx.fillStyle = n.color; ectx.fill();
           ectx.globalAlpha = hi ? 1 : 0.3;
-          ectx.fillStyle = '#1e240e'; ectx.strokeStyle = n.color; ectx.lineWidth = activeId === n.id ? 2.5 : 1.6;
+          ectx.fillStyle = '#0f1c23'; ectx.strokeStyle = n.color; ectx.lineWidth = activeId === n.id ? 2.5 : 1.6;
           ectx.beginPath(); ectx.arc(n.x, n.y, 12, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
           ectx.fillStyle = n.color; ectx.beginPath(); ectx.arc(n.x, n.y, 4, 0, Math.PI * 2); ectx.fill();
           ectx.fillStyle = '#f5faf8'; ectx.font = '600 12.5px Manrope, sans-serif'; ectx.textAlign = 'center';
@@ -259,7 +259,7 @@
           const hi = !activeId || activeId === n.id;
           ectx.save();
           ectx.globalAlpha = hi ? 1 : 0.3;
-          ectx.fillStyle = '#1e240e'; ectx.strokeStyle = '#c1f040'; ectx.lineWidth = activeId === n.id ? 2.4 : 1.5;
+          ectx.fillStyle = '#0f1c23'; ectx.strokeStyle = '#c1f040'; ectx.lineWidth = activeId === n.id ? 2.4 : 1.5;
           ectx.fillRect(n.gx - 12, n.gy - 12, 24, 24); ectx.strokeRect(n.gx - 12, n.gy - 12, 24, 24);
           ectx.fillStyle = '#c1f040'; ectx.fillRect(n.gx - 3.5, n.gy - 3.5, 7, 7);
           ectx.fillStyle = '#f5faf8'; ectx.font = '600 12.5px Manrope, sans-serif'; ectx.textAlign = 'center';
@@ -281,12 +281,12 @@
           ectx.strokeStyle = `rgba(255, 90, 54, ${0.35 + rig * 0.6})`;
           ectx.lineWidth = 1.8; ectx.setLineDash([4, 4]); ectx.stroke(); ectx.setLineDash([]);
 
-          ectx.fillStyle = '#1e240e'; ectx.strokeStyle = '#c1f040'; ectx.lineWidth = 1.5;
+          ectx.fillStyle = '#0f1c23'; ectx.strokeStyle = '#c1f040'; ectx.lineWidth = 1.5;
           ectx.fillRect(m.gx - 9, my - 9, 18, 18); ectx.strokeRect(m.gx - 9, my - 9, 18, 18);
           ectx.fillStyle = '#c1f040'; ectx.font = '600 10px "JetBrains Mono", monospace'; ectx.textAlign = 'center';
           ectx.fillText(m.label, m.gx, my - 15);
 
-          ectx.fillStyle = '#1e240e'; ectx.strokeStyle = r.color; ectx.lineWidth = 1.5;
+          ectx.fillStyle = '#0f1c23'; ectx.strokeStyle = r.color; ectx.lineWidth = 1.5;
           ectx.beginPath(); ectx.arc(r.x, ry, 9, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
           ectx.fillStyle = '#f5faf8'; ectx.font = '600 10.5px Manrope, sans-serif';
           ectx.fillText(r.label, r.x, ry + 22);
@@ -463,7 +463,7 @@
 
         // Output Node Emblem
         mctx.globalAlpha = active ? 1 : 0.3;
-        mctx.fillStyle = '#1e240e';
+        mctx.fillStyle = '#0f1c23';
         mctx.strokeStyle = o.col;
         mctx.lineWidth = 2;
         mctx.beginPath(); mctx.arc(o.x - 24, o.y, 13, 0, Math.PI * 2); mctx.fill(); mctx.stroke();

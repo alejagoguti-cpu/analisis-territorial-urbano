@@ -230,7 +230,7 @@
         const { px: hx, py: hy, t: tt, s } = this.hover;
         c.font = '700 12.5px "Plus Jakarta Sans", sans-serif'; const w1 = c.measureText(tt).width; c.font = '500 11.5px "Plus Jakarta Sans", sans-serif'; const w2 = c.measureText(s).width;
         const w = Math.max(w1, w2) + 22, h = 44; let bx = hx + 14, by = hy - h - 10; if (bx + w > this.W - 8) bx = hx - w - 14; if (by < 8) by = hy + 14;
-        c.fillStyle = 'rgba(31, 38, 14, .92)'; c.strokeStyle = 'rgba(223, 247, 158, .35)'; c.lineWidth = 1;
+        c.fillStyle = 'rgba(15, 29, 37, .92)'; c.strokeStyle = 'rgba(223, 247, 158, .35)'; c.lineWidth = 1;
         c.beginPath(); c.roundRect ? c.roundRect(bx, by, w, h, 10) : c.rect(bx, by, w, h); c.fill(); c.stroke();
         c.textAlign = 'left'; c.textBaseline = 'alphabetic';
         c.fillStyle = '#fff'; c.font = '700 12.5px "Plus Jakarta Sans", sans-serif'; c.fillText(tt, bx + 11, by + 18);

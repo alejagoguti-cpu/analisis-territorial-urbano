@@ -136,7 +136,7 @@
     el('polyline', { points: front.map((p) => `${X(p.x)},${Y(p.y)}`).join(' '), class: 'front', stroke: COL.aqua }, svg);
     const lp = front[Math.floor(front.length * 0.62)];
     const fl = el('text', { x: X(lp.x) - 8, y: Y(lp.y) - 10, 'text-anchor': 'end', class: 'dlab' }, svg); fl.textContent = 'Frontera de Pareto';
-    el('circle', { cx: X(m.hab), cy: Y(m.dQ), r: 7, fill: COL.blue, stroke: '#272e12', 'stroke-width': 2 }, svg);
+    el('circle', { cx: X(m.hab), cy: Y(m.dQ), r: 7, fill: COL.blue, stroke: '#13242d', 'stroke-width': 2 }, svg);
     const cl = el('text', { x: X(m.hab) + 12, y: Y(m.dQ) + 4, class: 'dlab' }, svg); cl.textContent = 'Política actual';
     const t = tip(host1);
     svg.addEventListener('pointermove', (e) => {

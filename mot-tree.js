@@ -82,8 +82,8 @@
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'mot-svg' });
   const defs = el('defs', {}, svg);
   defs.innerHTML = `
-    <linearGradient id="mt-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c9a2a" stop-opacity=".55"/><stop offset="1" stop-color="#2d3615" stop-opacity=".85"/></linearGradient>
-    <linearGradient id="mt-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#59701a" stop-opacity=".9"/><stop offset="1" stop-color="#1e240d" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="mt-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c9a2a" stop-opacity=".55"/><stop offset="1" stop-color="#162a35" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="mt-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#284d62" stop-opacity=".9"/><stop offset="1" stop-color="#0e1b23" stop-opacity=".9"/></linearGradient>
     <radialGradient id="mt-root" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#c4f04c" stop-opacity=".45"/><stop offset="1" stop-color="#c4f04c" stop-opacity="0"/></radialGradient>
     <linearGradient id="mt-pill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#add835"/><stop offset="1" stop-color="#6d8a1d"/></linearGradient>
     <filter id="mt-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
@@ -165,7 +165,7 @@
     tag(g, [key]);
     const cp = el('clipPath', { id: 'mt-clip-' + key }, defs); el('circle', { cx, cy: LY, r: LR }, cp);
     el('circle', { cx, cy: LY, r: LR + 10, fill: c.col, opacity: .08, filter: 'url(#mt-glow)' }, g);
-    el('circle', { cx, cy: LY, r: LR, fill: '#1b210c' }, g);
+    el('circle', { cx, cy: LY, r: LR, fill: '#0d1920' }, g);
     const img = el('image', { x: cx - LR, y: LY - LR, width: LR * 2, height: LR * 2, 'clip-path': `url(#mt-clip-${key})`, preserveAspectRatio: 'xMidYMid slice' }, g);
     el('circle', { cx, cy: LY, r: LR, fill: 'none', stroke: c.col, 'stroke-opacity': .6, 'stroke-width': 1.4, class: 'mt-plate' }, g);
     const lg = txt('', { x: cx, y: LY + LR + 22, 'text-anchor': 'middle', class: 'mt-in' }, g);

@@ -121,7 +121,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.globalAlpha = 0.8; ctx.drawImage(base, 0, 0, W, H); ctx.globalAlpha = 1;
-    ctx.fillStyle = 'rgba(21, 25, 10,.35)'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(10, 19, 25,.35)'; ctx.fillRect(0, 0, W, H);
     const E = EDGES();
     // aristas
     E.forEach(([a, b, s]) => {
@@ -135,7 +135,7 @@
       ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.moveTo(fx + Math.cos(ang) * 6, fy + Math.sin(ang) * 6); ctx.lineTo(fx + Math.cos(ang + 2.5) * 8, fy + Math.sin(ang + 2.5) * 8); ctx.lineTo(fx + Math.cos(ang - 2.5) * 8, fy + Math.sin(ang - 2.5) * 8); ctx.fill();
       // polaridad
       const [qx, qy] = qpt(c, 0.5);
-      ctx.fillStyle = '#272e12'; ctx.beginPath(); ctx.arc(qx, qy, 9, 0, 7); ctx.fill(); ctx.strokeStyle = s === '−' ? '#e66767' : '#ddf797'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = '#13242d'; ctx.beginPath(); ctx.arc(qx, qy, 9, 0, 7); ctx.fill(); ctx.strokeStyle = s === '−' ? '#e66767' : '#ddf797'; ctx.lineWidth = 1.2; ctx.stroke();
       ctx.fillStyle = '#fff'; ctx.font = '700 12px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, qx, qy + 0.5);
       ctx.globalAlpha = 1;
     });
@@ -169,7 +169,7 @@
       ctx.globalAlpha = on ? 1 : 0.35;
       ctx.strokeStyle = n.col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.stroke();
       ctx.fillStyle = n.col; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 7); ctx.fill();
-      ctx.fillStyle = 'rgba(31, 38, 14,.92)'; ctx.strokeStyle = n.col; ctx.lineWidth = 1;
+      ctx.fillStyle = 'rgba(15, 29, 37,.92)'; ctx.strokeStyle = n.col; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(q.bx, q.by, BW, BH, 10) : ctx.rect(q.bx, q.by, BW, BH); ctx.fill(); ctx.stroke();
       ctx.fillStyle = n.col; ctx.fillRect(q.bx, q.by + 8, 3, BH - 16);
       ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';

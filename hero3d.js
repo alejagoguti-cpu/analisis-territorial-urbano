@@ -14,9 +14,9 @@ if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('con-ciudad');
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
-  renderer.setClearColor(0x1b200c, 1);
+  renderer.setClearColor(0x0d181f, 1);
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x1b200c, 0.00012);
+  scene.fog = new THREE.FogExp2(0x0d181f, 0.00012);
   const cam = new THREE.PerspectiveCamera(38, 1, 5, 9000);
 
   const data = await fetch('datos/ciudad.json').then((r) => r.json());
@@ -31,7 +31,7 @@ if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const latOf = (y) => { const n = Math.PI - 2 * Math.PI * y / 2 ** Z; return 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))); };
   const x0 = Math.floor(tx(lon0)) - N / 2, y0 = Math.floor(ty(lat0)) - N / 2;
   const sat = document.createElement('canvas'); sat.width = sat.height = 256 * N;
-  const sc = sat.getContext('2d'); sc.fillStyle = '#171c0b'; sc.fillRect(0, 0, sat.width, sat.height);
+  const sc = sat.getContext('2d'); sc.fillStyle = '#0b161c'; sc.fillRect(0, 0, sat.width, sat.height);
   const satTex = new THREE.CanvasTexture(sat); satTex.colorSpace = THREE.SRGBColorSpace; satTex.anisotropy = 8;
   const W0 = (lonOf(x0) - lon0) * kx, W1 = (lonOf(x0 + N) - lon0) * kx;
   const N0 = (latOf(y0) - lat0) * ky, N1 = (latOf(y0 + N) - lat0) * ky;
@@ -44,7 +44,7 @@ if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     im.onload = () => {
       sc.filter = 'saturate(0.7) brightness(0.62) contrast(1.2)'; sc.drawImage(im, i * 256, j * 256); sc.filter = 'none';
       if (--pending % 10 === 0 || pending === 0) {
-        if (pending === 0) { sc.globalCompositeOperation = 'multiply'; sc.fillStyle = '#8fb39a'; sc.fillRect(0, 0, sat.width, sat.height); sc.globalCompositeOperation = 'source-over'; }
+        if (pending === 0) { sc.globalCompositeOperation = 'multiply'; sc.fillStyle = '#8fa8c2'; sc.fillRect(0, 0, sat.width, sat.height); sc.globalCompositeOperation = 'source-over'; }
         satTex.needsUpdate = true;
       }
     };
@@ -76,7 +76,7 @@ if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   g.setAttribute('aH', new THREE.Float32BufferAttribute(hgt, 1));
   g.setAttribute('aS', new THREE.Float32BufferAttribute(seed, 1));
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uT: { value: 0 }, uFog: { value: new THREE.Color(0x1b200c) }, uDens: { value: 0.00032 } },
+    uniforms: { uT: { value: 0 }, uFog: { value: new THREE.Color(0x0d181f) }, uDens: { value: 0.00032 } },
     vertexShader: `
       attribute float aH; attribute float aS; varying vec3 vW; varying vec3 vN; varying float vS; varying float vD;
       void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; vN = normal; vS = aS;

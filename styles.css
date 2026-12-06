@@ -165,7 +165,7 @@ body[data-scene="sim-complejo"] #stage-vignette {
 #layer-dock {
   position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 70;
   display: flex; align-items: center; gap: 4px; padding: 5px 7px;
-  background: rgba(11, 13, 5, 0.85); backdrop-filter: blur(14px);
+  background: rgba(5, 10, 13, 0.85); backdrop-filter: blur(14px);
   border: 1px solid var(--line-2); border-radius: 4px; max-width: calc(100vw - 24px); overflow-x: auto;
 }
 .dock-label {
@@ -263,7 +263,7 @@ h2 strong { font-weight: 600; color: var(--cyan); }
 }
 .iso-card {
   position: relative; width: 204px; height: 304px; margin: 0 -22px; border-radius: 12px;
-  background: linear-gradient(170deg, rgba(14, 28, 21, 0.92) 0%, rgba(7, 8, 3, 0.98) 100%);
+  background: linear-gradient(170deg, rgba(14, 28, 21, 0.92) 0%, rgba(3, 6, 8, 0.98) 100%);
   border: 1px solid color-mix(in srgb, var(--c, #c1f040) 38%, rgba(255, 255, 255, 0.08));
   padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
   cursor: pointer; transform: translateY(var(--ty, 0px)) rotate(var(--rot, 0deg));
@@ -307,7 +307,7 @@ h2 strong { font-weight: 600; color: var(--cyan); }
 
 /* ── Visual Stage Frameless (Sin cajas pesadas, solo hilo 1px) ── */
 .stage-box {
-  background: rgba(7, 9, 3, 0.85);
+  background: rgba(3, 7, 9, 0.85);
   border-top: 1px solid var(--line-2);
   border-bottom: 1px solid var(--line);
   position: relative;
@@ -403,7 +403,7 @@ canvas.crisp-canvas, svg.crisp-svg { display: block; width: 100%; height: auto; 
   padding: 8px 10px; font-family: inherit; font-size: 13px;
 }
 .field:focus { outline: none; border-bottom-color: var(--cyan); }
-select.field option { background: #0e1007; color: #fff; }
+select.field option { background: #070d10; color: #fff; }
 
 .table-wrapper {
   overflow: auto; max-inline-size: 100%; max-block-size: min(480px, 68vh);
@@ -461,12 +461,12 @@ table.data-table tbody tr:hover td, table.data-table tbody tr:hover th { backgro
 dialog.reader {
   margin: 0 0 0 auto;
   height: 100vh; max-height: 100vh; width: min(740px, 96vw); max-width: 96vw;
-  background: #090b05; color: var(--text); border: 0; border-left: 1px solid var(--line-2);
+  background: #05090b; color: var(--text); border: 0; border-left: 1px solid var(--line-2);
   padding: 0; overflow: hidden;
 }
 dialog.reader::backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); }
 .reader-head {
-  position: sticky; top: 0; background: #090b05; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; background: #05090b; border-bottom: 1px solid var(--line);
   padding: 18px 26px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
 }
 .reader-body {
@@ -479,14 +479,14 @@ dialog.reader::backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur
 .reader-body ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 
 dialog.lightbox {
-  max-width: 94vw; max-height: 92vh; padding: 14px; background: #090b05; color: #fff; border: 1px solid var(--line-2); border-radius: 4px;
+  max-width: 94vw; max-height: 92vh; padding: 14px; background: #05090b; color: #fff; border: 1px solid var(--line-2); border-radius: 4px;
 }
 dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.92); }
 dialog.lightbox img { max-width: 100%; max-height: 82vh; display: block; }
 
 /* ── Footer Arquitectónico Profesional ── */
 footer.site-footer {
-  position: relative; z-index: 10; background: #040502;
+  position: relative; z-index: 10; background: #020405;
   border-top: 1px solid var(--line-2); padding: 68px clamp(20px, 4.5vw, 60px) 104px;
 }
 .footer-inner { max-width: 1380px; margin: 0 auto; }
