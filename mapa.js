@@ -46,10 +46,10 @@
   }
 
   const STYLE = {
-    rural: 'rgba(40, 70, 60, 0.20)', urbano: 'rgba(120, 140, 255, 0.07)', urbanoEdge: 'rgba(150, 175, 255, 0.35)', expansion: 'rgba(255, 181, 71, 0.16)',
+    rural: 'rgba(60, 110, 90, 0.22)', urbano: 'rgba(212, 242, 92, 0.05)', urbanoEdge: 'rgba(212, 242, 92, 0.45)', expansion: 'rgba(255, 181, 71, 0.16)',
     eep: 'rgba(63, 191, 138, 0.30)', eepEdge: 'rgba(95, 224, 176, 0.55)', humedal: 'rgba(95, 212, 230, 0.55)',
     rio: '#5fb3ff', inund: ['', 'rgba(255, 210, 90, 0.45)', 'rgba(255, 150, 70, 0.55)', 'rgba(255, 90, 80, 0.62)'],
-    upl: 'rgba(170, 195, 255, 0.30)', tm: 'rgba(230, 236, 255, 0.55)', ferrea: '#e6ecff', cable: '#ff8f7a', cuidado: '#ff8f7a',
+    upl: 'rgba(220, 240, 200, 0.32)', tm: 'rgba(230, 236, 255, 0.55)', ferrea: '#e6ecff', cable: '#ff8f7a', cuidado: '#ff8f7a',
   };
 
   class Mapa {

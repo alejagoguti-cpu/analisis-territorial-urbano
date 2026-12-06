@@ -16,7 +16,7 @@ if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0x0c1a20, 1);
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0c1a20, 0.00032);
+  scene.fog = new THREE.FogExp2(0x0c1a20, 0.00012);
   const cam = new THREE.PerspectiveCamera(38, 1, 5, 9000);
 
   const data = await fetch('datos/ciudad.json').then((r) => r.json());
@@ -24,7 +24,7 @@ if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   // suelo: imagen satelital REAL de Bogotá (Esri World Imagery), en clave nocturna
   const [lon0, lat0] = data.origen;
   const kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110574;
-  const Z = 15, N = 8;
+  const Z = 16, N = 12;
   const tx = (lon) => (lon + 180) / 360 * 2 ** Z;
   const ty = (lat) => { const r = lat * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** Z; };
   const lonOf = (x) => x / 2 ** Z * 360 - 180;
@@ -42,7 +42,7 @@ if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
     const im = new Image(); im.crossOrigin = 'anonymous';
     im.onload = () => {
-      sc.filter = 'saturate(0.6) brightness(0.72) contrast(1.15)'; sc.drawImage(im, i * 256, j * 256); sc.filter = 'none';
+      sc.filter = 'saturate(0.7) brightness(0.62) contrast(1.2)'; sc.drawImage(im, i * 256, j * 256); sc.filter = 'none';
       if (--pending % 10 === 0 || pending === 0) {
         if (pending === 0) { sc.globalCompositeOperation = 'multiply'; sc.fillStyle = '#8fb39a'; sc.fillRect(0, 0, sat.width, sat.height); sc.globalCompositeOperation = 'source-over'; }
         satTex.needsUpdate = true;
@@ -105,7 +105,7 @@ if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         gl_FragColor = vec4(mix(col, uFog, clamp(fog,0.0,1.0)), 1.0);
       }`,
   });
-  scene.add(new THREE.Mesh(g, mat));
+  // edificios 3D desactivados: el fondo es la imagen satelital real vista desde arriba
 
   // vías con luz (aditivo)
   const seg = { 1: [], 2: [], 3: [] };
@@ -142,10 +142,9 @@ if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     if (vis && !document.hidden) {
       const t = clock.getElapsedTime();
       mat.uniforms.uT.value = t;
-      const ang = -2.25 + t * 0.012 + mx * 0.08;
-      const R = 1750, H = 640 + my * 60;
-      cam.position.set(Math.cos(ang) * R + 350, H, Math.sin(ang) * R - 150);
-      cam.lookAt(350 + mx * 80, 40, -150);
+      const cx = 300 + Math.sin(t * 0.02) * 500 + mx * 120, cz = -120 + Math.cos(t * 0.017) * 380 + my * 90;
+      cam.position.set(cx - 260, 2300, cz + 900);
+      cam.lookAt(cx, 0, cz);
       cars.forEach((c, i) => { c.t = (c.t + c.v) % 1; const p = along(c.a, c.t); pp[i * 3] = p.x; pp[i * 3 + 1] = p.y; pp[i * 3 + 2] = p.z; });
       pg.attributes.position.needsUpdate = true;
       renderer.render(scene, cam);

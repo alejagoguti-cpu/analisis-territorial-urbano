@@ -32,8 +32,23 @@
       };
       map.cur = { ...whole }; map.view = { ...whole };
       const stage = document.getElementById('hero-stage');
+      const TIT = { agua: 'Cuenca · agua y Estructura Ecológica', suelo: 'Suelo · clasificación del POT', movilidad: 'Movilidad · red de transporte', riesgo: 'Riesgo · amenaza por inundación', upl: 'Gobernanza · Unidades de Planeamiento Local', cuidado: 'Cuidado · manzanas del cuidado' };
+      const A = (c, t) => `<span class="lg"><i class="a" style="background:${c}"></i>${t}</span>`;
+      const Li = (c, t, d) => `<span class="lg"><i class="l${d ? ' ' + d : ''}" style="--c:${c}"></i>${t}</span>`;
+      const P = (c, t, ring) => `<span class="lg"><i class="p${ring ? ' r' : ''}" style="--c:${c}"></i>${t}</span>`;
+      const URB = '<span class="lg"><i class="a o"></i>Suelo urbano</span>';
+      const LEG = {
+        agua: [A('rgba(63,191,138,.55)', 'Estructura Ecológica Principal'), A('rgba(95,212,230,.75)', 'Humedales'), Li('#5fb3ff', 'Ríos'), URB],
+        suelo: ['<span class="lg"><i class="a o f"></i>Suelo urbano</span>', A('rgba(255,181,71,.55)', 'Suelo de expansión'), A('rgba(60,110,90,.6)', 'Suelo rural')],
+        movilidad: [Li('#ffb547', 'Metro línea 1'), Li('#5fe0b0', 'Otras líneas de metro (POT)'), Li('#e6ecff', 'Red férrea · RegioTram', 'd'), Li('#ff8f7a', 'Cable aéreo', 'p'), Li('rgba(230,236,255,.6)', 'Troncales TransMilenio'), URB],
+        riesgo: [A('rgba(255,90,80,.75)', 'Amenaza categoría 3'), A('rgba(255,150,70,.7)', 'Amenaza categoría 2'), A('rgba(255,210,90,.6)', 'Amenaza categoría 1'), Li('#5fb3ff', 'Ríos'), URB],
+        upl: [Li('rgba(220,240,200,.6)', 'Límite de UPL'), URB],
+        cuidado: [P('#ff8f7a', 'Manzana existente'), P('#ff8f7a', 'Manzana proyectada', true), Li('rgba(220,240,200,.6)', 'Límite de UPL'), URB],
+      };
       const show = (k) => {
         const s = SC[k]; map.set(s.l, s.v);
+        document.getElementById('hm-title').textContent = TIT[k];
+        document.getElementById('hm-legend').innerHTML = '<b>Convenciones</b>' + LEG[k].join('') + '<span class="lg esc">Escala gráfica y norte en el plano</span>';
         chips.forEach((b) => b.classList.toggle('on', b.dataset.k === k));
         big.textContent = s.big; lab.textContent = s.lab; src.textContent = s.src;
         big.parentElement.classList.remove('flash'); void big.offsetWidth; big.parentElement.classList.add('flash');

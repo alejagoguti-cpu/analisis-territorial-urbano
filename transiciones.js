@@ -70,7 +70,7 @@
     const heroInner = hero.querySelector('.hero-grid');
     window.addEventListener('scroll', () => {
       const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.9)));
-      if (heroInner) { heroInner.style.transform = `translateY(${p * 80}px) scale(${1 - p * 0.06})`; heroInner.style.opacity = String(1 - p * 0.85); heroInner.style.filter = p > 0.02 ? `blur(${p * 6}px)` : ''; }
+      if (heroInner) { heroInner.style.opacity = String(1 - p * 0.6); }
     }, { passive: true });
   }
 })();
