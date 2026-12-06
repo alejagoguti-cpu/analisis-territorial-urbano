@@ -1,139 +1,175 @@
 /* ==========================================================================
-   nexo-app.js — Plataforma Real NEXO / Observatorio Urbano
-   Implementación funcional de las 5 pantallas del prototipo Ingeniería y
-   Urbanismo (Panel + 01 Físico-Hídrico, 02 Uso del Suelo, 03 Movilidad,
-   04 Gobernanza) con estética morado–índigo y vidrio de la landing.
+   nexo-app.js — Plataforma Real NEXO / Observatorio Urbano (100% Interactiva)
+   5 pantallas funcionales (Panel + 01–04), escenario conmutable (Base vs MOT),
+   barras horarias clicables, filtro bidireccional gráfico↔tabla y CSV.
    ========================================================================== */
 
 (() => {
   const root = document.getElementById('nexo-root');
   if (!root) return;
 
-  const DATA = {
+  const SCENARIOS = {
+    base: {
+      label: 'Escenario base · Demo',
+      '01': {
+        kpi1Val: '12', kpi1Lbl: 'microcuencas',
+        kpi2Val: '84%', kpi2Lbl: 'cobertura de monitoreo',
+        priority: 'Cruzar la cobertura de monitoreo con las áreas de ocupación urbana.',
+        rows: [
+          { id: 'norte', vals: ['Norte', '4', '92%', 'Cobertura alta'] },
+          { id: 'centro', vals: ['Centro', '3', '88%', 'Cobertura alta'] },
+          { id: 'oriente', vals: ['Oriente', '3', '80%', 'Ampliar monitoreo'] },
+          { id: 'sur', vals: ['Sur', '2', '76%', 'Ampliar monitoreo'] }
+        ]
+      },
+      '02': {
+        kpi1Val: '2.450 ha', kpi1Lbl: 'superficie urbana',
+        kpi2Val: '38%', kpi2Lbl: 'suelo residencial',
+        priority: 'Contrastar los usos residenciales con las zonas de protección hídrica.',
+        rows: [
+          { id: 'res', vals: ['Residencial', '931 ha', '38%', 'Uso predominante'] },
+          { id: 'pro', vals: ['Protección', '661,5 ha', '27%', 'Estructura ecológica'] },
+          { id: 'mix', vals: ['Mixto', '514,5 ha', '21%', 'Diversidad de usos'] },
+          { id: 'dot', vals: ['Dotacional', '343 ha', '14%', 'Servicios urbanos'] }
+        ]
+      },
+      '03': {
+        kpi1Val: '32 min', kpi1Lbl: 'tiempo medio de viaje',
+        kpi2Val: '18,4 mil', kpi2Lbl: 'viajes por día',
+        priority: 'Priorizar el análisis del corredor Norte → Centro en la hora pico.',
+        rows: [
+          { id: 'nc', vals: ['Norte → Centro', '4.200', '38 min', 'Demanda en hora pico'] },
+          { id: 'sc', vals: ['Sur → Centro', '3.800', '30 min', 'Conexión urbana'] },
+          { id: 'oc', vals: ['Oriente → Centro', '5.600', '28 min', 'Mayor volumen diario'] },
+          { id: 'wc', vals: ['Occidente → Centro', '4.800', '32 min', 'Conexión urbana'] }
+        ]
+      },
+      '04': {
+        kpi1Val: '48', kpi1Lbl: 'actores identificados',
+        kpi2Val: '6', kpi2Lbl: 'mesas de trabajo',
+        priority: 'Integrar las mesas sectoriales para coordinar las decisiones territoriales.',
+        rows: [
+          { id: 'pub', vals: ['Público', '18', '2', 'Coordinación institucional'] },
+          { id: 'com', vals: ['Comunidad', '16', '2', 'Participación territorial'] },
+          { id: 'pri', vals: ['Privado', '14', '2', 'Articulación productiva'] }
+        ]
+      }
+    },
+    mot: {
+      label: 'Escenario MOT · Con SUDS y Red Activa',
+      '01': {
+        kpi1Val: '12', kpi1Lbl: 'microcuencas',
+        kpi2Val: '95%', kpi2Lbl: 'cobertura con alertas SUDS',
+        priority: 'Mantener telemetría en tiempo real y parques inundables en sectores Oriente y Sur.',
+        rows: [
+          { id: 'norte', vals: ['Norte', '4', '98%', 'Monitoreo continuo'] },
+          { id: 'centro', vals: ['Centro', '3', '96%', 'Monitoreo continuo'] },
+          { id: 'oriente', vals: ['Oriente', '3', '94%', 'SUDS integrados'] },
+          { id: 'sur', vals: ['Sur', '2', '92%', 'Alerta temprana activa'] }
+        ]
+      },
+      '02': {
+        kpi1Val: '2.450 ha', kpi1Lbl: 'superficie urbana',
+        kpi2Val: '33%', kpi2Lbl: 'protección y estructura verde',
+        priority: 'Consolidar mezcla de usos cerca a nodos de movilidad y proteger rondas hídricas.',
+        rows: [
+          { id: 'res', vals: ['Residencial', '833 ha', '34%', 'Densificación ordenada'] },
+          { id: 'pro', vals: ['Protección', '808,5 ha', '33%', 'EEP ampliada (+6%)'] },
+          { id: 'mix', vals: ['Mixto', '465,5 ha', '19%', 'Proximidad y cuidado'] },
+          { id: 'dot', vals: ['Dotacional', '343 ha', '14%', 'Manzanas del Cuidado'] }
+        ]
+      },
+      '03': {
+        kpi1Val: '24 min', kpi1Lbl: 'tiempo medio (−25%)',
+        kpi2Val: '21,2 mil', kpi2Lbl: 'viajes sostenibles / día',
+        priority: 'Sostener integración modal Metro–Cables–Peatonal en el corredor Norte → Centro.',
+        rows: [
+          { id: 'nc', vals: ['Norte → Centro', '5.100', '27 min', 'Red férrea activa'] },
+          { id: 'sc', vals: ['Sur → Centro', '4.400', '23 min', 'Cable + alimentador'] },
+          { id: 'oc', vals: ['Oriente → Centro', '6.200', '22 min', 'Corredor verde'] },
+          { id: 'wc', vals: ['Occidente → Centro', '5.500', '24 min', 'Conexión multimodal'] }
+        ]
+      },
+      '04': {
+        kpi1Val: '64', kpi1Lbl: 'actores articulados',
+        kpi2Val: '9', kpi2Lbl: 'mesas co-diseño UPL',
+        priority: 'Escalar la modelación participativa en consejos de cuenca y cabildos UPL.',
+        rows: [
+          { id: 'pub', vals: ['Público', '20', '3', 'Articulación CAR–Distrito'] },
+          { id: 'com', vals: ['Comunidad', '28', '4', 'Co-diseño vinculante'] },
+          { id: 'pri', vals: ['Privado', '16', '2', 'Cargas SUDS y hábitat'] }
+        ]
+      }
+    }
+  };
+
+  const META = {
     '01': {
-      code: '01',
-      name: 'Físico-Hídrico',
-      badge: 'Seguimiento',
-      domain: 'POMCA',
+      code: '01', name: 'Físico-Hídrico', badge: 'Seguimiento', domain: 'POMCA',
       shortSub: 'POMCA · Cuencas y estructura ecológica',
       subtitle: 'Cuencas, conectividad ecológica y seguimiento del recurso hídrico.',
-      cta: 'Explorar cuencas',
-      vizTitle: 'Estructura hídrica del territorio',
+      cta: 'Explorar cuencas', vizTitle: 'Estructura hídrica del territorio',
       summary: '12 microcuencas organizadas en cuatro sectores de análisis.',
-      caption: 'Esquema territorial · Haz clic en un sector o fila para resaltarlo',
-      kpi1Val: '12', kpi1Lbl: 'microcuencas',
-      kpi2Val: '84%', kpi2Lbl: 'cobertura de monitoreo',
-      priority: 'Cruzar la cobertura de monitoreo con las áreas de ocupación urbana.',
-      tableTitle: 'Seguimiento por sector',
-      cols: ['SECTOR', 'MICROCUENCAS', 'COBERTURA', 'LECTURA'],
-      rows: [
-        { id: 'norte', vals: ['Norte', '4', '92%', 'Cobertura alta'] },
-        { id: 'centro', vals: ['Centro', '3', '88%', 'Cobertura alta'] },
-        { id: 'oriente', vals: ['Oriente', '3', '80%', 'Ampliar monitoreo'] },
-        { id: 'sur', vals: ['Sur', '2', '76%', 'Ampliar monitoreo'] }
-      ],
+      caption: 'Haz clic en un sector del mapa o en una fila de la tabla para inspeccionarlo.',
+      tableTitle: 'Seguimiento por sector', cols: ['SECTOR', 'MICROCUENCAS', 'COBERTURA', 'LECTURA'],
       ref: 'Referencia temática: POMCA · Cuencas y estructura ecológica.'
     },
     '02': {
-      code: '02',
-      name: 'Uso del Suelo',
-      badge: 'Planificación',
-      domain: 'POT',
+      code: '02', name: 'Uso del Suelo', badge: 'Planificación', domain: 'POT',
       shortSub: 'POT · Ordenamiento y ocupación',
       subtitle: 'Una lectura de la distribución del suelo y su vocación territorial.',
-      cta: 'Explorar usos del suelo',
-      vizTitle: 'Mosaico de usos del suelo',
+      cta: 'Explorar usos del suelo', vizTitle: 'Mosaico de usos del suelo',
       summary: '2.450 hectáreas distribuidas en cuatro categorías de uso.',
-      caption: 'Distribución esquemática · Cada celda representa una manzana (clic para filtrar)',
-      kpi1Val: '2.450 ha', kpi1Lbl: 'superficie urbana',
-      kpi2Val: '38%', kpi2Lbl: 'suelo residencial',
-      priority: 'Contrastar los usos residenciales con las zonas de protección hídrica.',
-      tableTitle: 'Distribución por categoría',
-      cols: ['CATEGORÍA', 'SUPERFICIE', 'PARTICIPACIÓN', 'LECTURA'],
-      rows: [
-        { id: 'res', vals: ['Residencial', '931 ha', '38%', 'Uso predominante'] },
-        { id: 'pro', vals: ['Protección', '661,5 ha', '27%', 'Estructura ecológica'] },
-        { id: 'mix', vals: ['Mixto', '514,5 ha', '21%', 'Diversidad de usos'] },
-        { id: 'dot', vals: ['Dotacional', '343 ha', '14%', 'Servicios urbanos'] }
-      ],
+      caption: 'Cada celda representa una manzana. Haz clic en una celda, leyenda o fila para filtrar.',
+      tableTitle: 'Distribución por categoría', cols: ['CATEGORÍA', 'SUPERFICIE', 'PARTICIPACIÓN', 'LECTURA'],
       ref: 'Referencia temática: POT · Clasificación ilustrativa, no normativa.'
     },
     '03': {
-      code: '03',
-      name: 'Movilidad',
-      badge: 'Hora pico',
-      domain: 'TRÁFICO / ORIGEN-DESTINO',
+      code: '03', name: 'Movilidad', badge: 'Hora pico', domain: 'TRÁFICO / ORIGEN-DESTINO',
       shortSub: 'Tráfico / Origen-Destino',
       subtitle: 'Demanda de viajes y conexiones entre los sectores de la ciudad.',
-      cta: 'Explorar flujos',
-      vizTitle: 'Perfil diario de la demanda',
-      summary: '18.400 viajes diarios en las cuatro relaciones origen-destino.',
-      caption: 'Perfil de intensidad relativo · Pico de demanda a las 08:00 (clic en corredor)',
-      kpi1Val: '32 min', kpi1Lbl: 'tiempo medio de viaje',
-      kpi2Val: '18,4 mil', kpi2Lbl: 'viajes por día',
-      priority: 'Priorizar el análisis del corredor Norte → Centro en la hora pico.',
-      tableTitle: 'Relaciones origen-destino',
-      cols: ['CORREDOR', 'VIAJES / DÍA', 'TIEMPO MEDIO', 'LECTURA'],
-      rows: [
-        { id: 'nc', vals: ['Norte → Centro', '4.200', '38 min', 'Demanda en hora pico'] },
-        { id: 'sc', vals: ['Sur → Centro', '3.800', '30 min', 'Conexión urbana'] },
-        { id: 'oc', vals: ['Oriente → Centro', '5.600', '28 min', 'Mayor volumen diario'] },
-        { id: 'wc', vals: ['Occidente → Centro', '4.800', '32 min', 'Conexión urbana'] }
-      ],
+      cta: 'Explorar flujos', vizTitle: 'Perfil diario de la demanda',
+      summary: 'Demanda horaria (06:00–20:00) y relaciones origen-destino.',
+      caption: 'Haz clic en cualquier barra horaria o en un corredor de la tabla para inspeccionarlo.',
+      tableTitle: 'Relaciones origen-destino', cols: ['CORREDOR', 'VIAJES / DÍA', 'TIEMPO MEDIO', 'LECTURA'],
       ref: 'Referencia temática: movilidad · Demanda y tiempos ilustrativos.'
     },
     '04': {
-      code: '04',
-      name: 'Gobernanza',
-      badge: 'Articulación',
-      domain: 'STAKEHOLDERS',
+      code: '04', name: 'Gobernanza', badge: 'Articulación', domain: 'STAKEHOLDERS',
       shortSub: 'Stakeholders · Actores y articulación',
       subtitle: 'Actores, vínculos de colaboración y espacios de decisión compartida.',
-      cta: 'Explorar actores',
-      vizTitle: 'Red de articulación territorial',
-      summary: '48 actores agrupados por sector en seis mesas de trabajo.',
-      caption: 'Red esquemática · Los nodos representan grupos de actores (clic para filtrar)',
-      kpi1Val: '48', kpi1Lbl: 'actores identificados',
-      kpi2Val: '6', kpi2Lbl: 'mesas de trabajo',
-      priority: 'Integrar las mesas sectoriales para coordinar las decisiones territoriales.',
-      tableTitle: 'Participación por sector',
-      cols: ['SECTOR', 'ACTORES', 'MESAS', 'ROL EN LA RED'],
-      rows: [
-        { id: 'pub', vals: ['Público', '18', '2', 'Coordinación institucional'] },
-        { id: 'com', vals: ['Comunidad', '16', '2', 'Participación territorial'] },
-        { id: 'pri', vals: ['Privado', '14', '2', 'Articulación productiva'] }
-      ],
+      cta: 'Explorar actores', vizTitle: 'Red de articulación territorial',
+      summary: 'Actores agrupados por sector en mesas de trabajo territoriales.',
+      caption: 'Haz clic en un nodo, en la leyenda o en una fila para filtrar su rol en la red.',
+      tableTitle: 'Participación por sector', cols: ['SECTOR', 'ACTORES', 'MESAS', 'ROL EN LA RED'],
       ref: 'Referencia temática: stakeholders · Red de colaboración ilustrativa.'
     }
   };
 
-  // 36 cells (9x4): 14 res (38%), 10 pro (27%), 7 mix (21%), 5 dot (14%)
   const MOSAIC = [
     'pro','pro','res','res','res','mix','res','res','pro',
     'pro','res','res','mix','dot','mix','res','pro','pro',
     'res','res','mix','dot','dot','mix','res','res','pro',
     'pro','res','res','mix','dot','mix','dot','res','pro'
   ];
-  const MOSAIC_COLORS = {
-    res: '#7c6cff',
-    pro: '#5fe0b0',
-    mix: '#5b8cff',
-    dot: '#c4b5fd'
-  };
-
-  // 15 hourly bars (06:00 to 20:00)
+  const MOSAIC_COLORS = { res: '#7c6cff', pro: '#5fe0b0', mix: '#5b8cff', dot: '#c4b5fd' };
   const DEMAND_BARS = [34, 58, 96, 82, 64, 52, 60, 56, 48, 54, 68, 84, 92, 66, 40];
 
-  let view = 'panel'; // 'panel' | '01' | '02' | '03' | '04'
+  let scenario = 'base';
+  let view = 'panel';
   let activeRow = null;
+  let activeHour = 2; // 08:00 default
+
+  const getD = (code) => ({ ...META[code], ...SCENARIOS[scenario][code] });
 
   function renderViz01(compact = false) {
+    const d = getD('01');
     const h = compact ? 116 : 190;
     const pts = [
-      { id: 'norte', x: 64, y: 38, lbl: 'Norte · 92%' },
-      { id: 'centro', x: 136, y: 74, lbl: 'Centro · 88%' },
-      { id: 'oriente', x: 204, y: 54, lbl: 'Oriente · 80%' },
-      { id: 'sur', x: 256, y: 112, lbl: 'Sur · 76%' }
+      { id: 'norte', x: 64, y: 38, lbl: `Norte · ${d.rows[0].vals[2]}` },
+      { id: 'centro', x: 136, y: 74, lbl: `Centro · ${d.rows[1].vals[2]}` },
+      { id: 'oriente', x: 204, y: 54, lbl: `Oriente · ${d.rows[2].vals[2]}` },
+      { id: 'sur', x: 256, y: 112, lbl: `Sur · ${d.rows[3].vals[2]}` }
     ];
     return `
       <div class="nx-viz-split ${compact ? 'is-mini' : ''}">
@@ -148,17 +184,17 @@
           <path d="M32 42 C92 48, 114 82, 168 78 C220 74, 240 108, 286 116" fill="none" stroke="url(#nx-rv)" stroke-width="3.2" stroke-linecap="round"/>
           ${pts.map((p) => {
             const on = activeRow === p.id;
-            return `<g class="nx-hit" data-pick="${p.id}" style="cursor:pointer;">
-              <circle cx="${p.x}" cy="${p.y}" r="${on ? 12 : 8}" fill="rgba(155,140,255,${on ? 0.35 : 0.16})"/>
-              <circle cx="${p.x}" cy="${p.y}" r="${on ? 5 : 3.8}" fill="${on ? '#5fd4e6' : '#9b8cff'}" stroke="#fff" stroke-width="1"/>
+            return `<g ${compact ? '' : `class="nx-hit" data-pick="${p.id}" style="cursor:pointer;"`}>
+              <circle cx="${p.x}" cy="${p.y}" r="${on ? 13 : 8}" fill="rgba(155,140,255,${on ? 0.4 : 0.16})"/>
+              <circle cx="${p.x}" cy="${p.y}" r="${on ? 5.2 : 3.8}" fill="${on ? '#5fd4e6' : '#9b8cff'}" stroke="#fff" stroke-width="1"/>
               ${compact ? '' : `<text x="${p.x}" y="${p.y - 12}" text-anchor="middle" fill="#eef1ff" font-size="9.5" font-weight="600">${p.lbl}</text>`}
             </g>`;
           }).join('')}
         </svg>
         <div class="nx-viz-meta">
           <span class="nx-micro">RED HÍDRICA</span>
-          <b class="nx-big-num">12</b>
-          <span class="nx-muted">microcuencas</span>
+          <b class="nx-big-num">${d.kpi1Val}</b>
+          <span class="nx-muted">${d.kpi1Lbl}</span>
           <span class="nx-leg"><i style="background:#9b8cff;"></i>Cauce principal</span>
         </div>
       </div>
@@ -166,49 +202,59 @@
   }
 
   function renderViz02(compact = false) {
+    const d = getD('02');
     return `
       <div class="nx-viz-split ${compact ? 'is-mini' : ''}">
         <div class="nx-mosaic">
           ${MOSAIC.map((cat) => {
-            const dim = activeRow && activeRow !== cat;
-            return `<button type="button" class="nx-cell ${dim ? 'dim' : ''}" data-pick="${cat}" style="background:${MOSAIC_COLORS[cat]};" aria-label="Uso ${cat}"></button>`;
+            const dim = !compact && activeRow && activeRow !== cat;
+            return compact
+              ? `<span class="nx-cell" style="background:${MOSAIC_COLORS[cat]};"></span>`
+              : `<button type="button" class="nx-cell ${dim ? 'dim' : ''}" data-pick="${cat}" style="background:${MOSAIC_COLORS[cat]};" aria-label="Filtrar ${cat}"></button>`;
           }).join('')}
         </div>
         <div class="nx-viz-meta">
           <span class="nx-micro">DISTRIBUCIÓN</span>
-          <span class="nx-leg nx-hit ${activeRow === 'res' ? 'on' : ''}" data-pick="res"><i style="background:${MOSAIC_COLORS.res};"></i>Residencial <b>38%</b></span>
-          <span class="nx-leg nx-hit ${activeRow === 'pro' ? 'on' : ''}" data-pick="pro"><i style="background:${MOSAIC_COLORS.pro};"></i>Protección <b>27%</b></span>
-          <span class="nx-leg nx-hit ${activeRow === 'mix' ? 'on' : ''}" data-pick="mix"><i style="background:${MOSAIC_COLORS.mix};"></i>Mixto <b>21%</b></span>
-          <span class="nx-leg nx-hit ${activeRow === 'dot' ? 'on' : ''}" data-pick="dot"><i style="background:${MOSAIC_COLORS.dot};"></i>Dotacional <b>14%</b></span>
+          ${d.rows.map((r) => `
+            <span class="nx-leg ${!compact ? 'nx-hit' : ''} ${activeRow === r.id ? 'on' : ''}" ${!compact ? `data-pick="${r.id}"` : ''}>
+              <i style="background:${MOSAIC_COLORS[r.id]};"></i>${r.vals[0]} <b>${r.vals[2]}</b>
+            </span>
+          `).join('')}
         </div>
       </div>
     `;
   }
 
   function renderViz03(compact = false) {
-    const corr = DATA['03'].rows.find((r) => r.id === activeRow) || DATA['03'].rows[0];
+    const d = getD('03');
+    const corr = d.rows.find((r) => r.id === activeRow) || d.rows[0];
+    const hourStr = `${String(6 + activeHour).padStart(2, '0')}:00`;
+    const hourInt = DEMAND_BARS[activeHour];
     return `
       <div class="nx-viz-split ${compact ? 'is-mini' : ''}">
         <div class="nx-bars-wrap">
           <div class="nx-bars">
             ${DEMAND_BARS.map((v, i) => {
-              const peak = i === 2 || i === 12;
-              return `<span class="nx-bar ${peak ? 'peak' : ''}" style="height:${v}%;" title="${6 + i}:00 · intensidad ${v}%"></span>`;
+              const peak = compact ? (i === 2 || i === 12) : (i === activeHour);
+              return compact
+                ? `<span class="nx-bar ${peak ? 'peak' : ''}" style="height:${v}%;"></span>`
+                : `<button type="button" class="nx-bar ${peak ? 'peak' : ''}" data-hour="${i}" style="height:${v}%;" title="${6 + i}:00 · intensidad ${v}%"></button>`;
             }).join('')}
           </div>
           <div class="nx-axis mono"><span>06:00</span><span>12:00</span><span>20:00</span></div>
         </div>
         <div class="nx-viz-meta">
-          <span class="nx-micro">CORREDOR EN HORA PICO</span>
+          <span class="nx-micro">${compact ? 'CORREDOR EN HORA PICO' : `HORA ${hourStr} · INTENSIDAD ${hourInt}%`}</span>
           <b style="font-size:15px; color:#fff;">${corr.vals[0]}</b>
           <span style="color:var(--violet); font-weight:700; font-size:13px;">${corr.vals[1]} viajes / día</span>
-          <span class="nx-muted">Pico de demanda · 08:00</span>
+          <span class="nx-muted">Tiempo medio · ${corr.vals[2]}</span>
         </div>
       </div>
     `;
   }
 
   function renderViz04(compact = false) {
+    const d = getD('04');
     const h = compact ? 116 : 190;
     const nodes = [
       { id: 'pub', x: 96, y: 38, col: '#9b8cff', lbl: 'Público' },
@@ -223,14 +269,14 @@
       <div class="nx-viz-split ${compact ? 'is-mini' : ''}">
         <svg viewBox="0 0 320 150" class="nx-svg" style="height:${h}px">
           ${nodes.map((n) => {
-            const dim = activeRow && activeRow !== n.id;
+            const dim = !compact && activeRow && activeRow !== n.id;
             return `<line x1="160" y1="78" x2="${n.x}" y2="${n.y}" stroke="${n.col}" stroke-opacity="${dim ? 0.12 : 0.45}" stroke-width="1.4"/>`;
           }).join('')}
           <circle cx="160" cy="78" r="16" fill="rgba(106,92,255,0.28)" stroke="#9b8cff" stroke-width="2"/>
           <circle cx="160" cy="78" r="5" fill="#fff"/>
           ${nodes.map((n) => {
-            const dim = activeRow && activeRow !== n.id;
-            return `<g class="nx-hit" data-pick="${n.id}" style="cursor:pointer; opacity:${dim ? 0.25 : 1};">
+            const dim = !compact && activeRow && activeRow !== n.id;
+            return `<g ${compact ? '' : `class="nx-hit" data-pick="${n.id}" style="cursor:pointer;"`} opacity="${dim ? 0.25 : 1}">
               <circle cx="${n.x}" cy="${n.y}" r="7" fill="#090d28" stroke="${n.col}" stroke-width="1.8"/>
               ${compact ? '' : `<text x="${n.x}" y="${n.y - 10}" text-anchor="middle" fill="#eef1ff" font-size="9" font-weight="600">${n.lbl}</text>`}
             </g>`;
@@ -238,9 +284,12 @@
         </svg>
         <div class="nx-viz-meta">
           <span class="nx-micro">RED DE ACTORES</span>
-          <span class="nx-leg nx-hit ${activeRow === 'pub' ? 'on' : ''}" data-pick="pub"><i style="background:#9b8cff;"></i>Público <b>18</b></span>
-          <span class="nx-leg nx-hit ${activeRow === 'com' ? 'on' : ''}" data-pick="com"><i style="background:#5fe0b0;"></i>Comunidad <b>16</b></span>
-          <span class="nx-leg nx-hit ${activeRow === 'pri' ? 'on' : ''}" data-pick="pri"><i style="background:#5b8cff;"></i>Privado <b>14</b></span>
+          ${d.rows.map((r, idx) => {
+            const col = idx === 0 ? '#9b8cff' : idx === 1 ? '#5fe0b0' : '#5b8cff';
+            return `<span class="nx-leg ${!compact ? 'nx-hit' : ''} ${activeRow === r.id ? 'on' : ''}" ${!compact ? `data-pick="${r.id}"` : ''}>
+              <i style="background:${col};"></i>${r.vals[0]} <b>${r.vals[1]}</b>
+            </span>`;
+          }).join('')}
         </div>
       </div>
     `;
@@ -264,27 +313,30 @@
         <span class="nx-hint mono">Selecciona una tarjeta para explorar ↗</span>
       </div>
       <div class="nx-card-grid">
-        ${Object.values(DATA).map((d) => `
-          <article class="nx-card" data-nav="${d.code}" tabindex="0" role="button">
-            <div class="nx-card-head">
-              <div><span class="nx-code mono">${d.code}</span><h3>${d.name}</h3></div>
-              <span class="nx-pill">${d.badge}</span>
-            </div>
-            <p class="nx-card-sub">${d.shortSub}</p>
-            <div class="nx-mini-box">${renderViz(d.code, true)}</div>
-            <div class="nx-card-kpis">
-              <div><b>${d.kpi1Val}</b><span>${d.kpi1Lbl}</span></div>
-              <div><b style="color:var(--violet);">${d.kpi2Val}</b><span>${d.kpi2Lbl}</span></div>
-            </div>
-            <div class="nx-card-foot"><span>${d.cta}</span><span>↗</span></div>
-          </article>
-        `).join('')}
+        ${['01', '02', '03', '04'].map((code) => {
+          const d = getD(code);
+          return `
+            <article class="nx-card" data-nav="${d.code}" tabindex="0" role="button">
+              <div class="nx-card-head">
+                <div><span class="nx-code mono">${d.code}</span><h3>${d.name}</h3></div>
+                <span class="nx-pill">${d.badge}</span>
+              </div>
+              <p class="nx-card-sub">${d.shortSub}</p>
+              <div class="nx-mini-box">${renderViz(d.code, true)}</div>
+              <div class="nx-card-kpis">
+                <div><b>${d.kpi1Val}</b><span>${d.kpi1Lbl}</span></div>
+                <div><b style="color:var(--violet);">${d.kpi2Val}</b><span>${d.kpi2Lbl}</span></div>
+              </div>
+              <div class="nx-card-foot"><span>${d.cta}</span><span>↗</span></div>
+            </article>
+          `;
+        }).join('')}
       </div>
     `;
   }
 
   function renderDetail(code) {
-    const d = DATA[code];
+    const d = getD(code);
     return `
       <div class="nx-det-head">
         <div>
@@ -296,9 +348,9 @@
       </div>
 
       <div class="nx-tabs" role="tablist">
-        ${Object.values(DATA).map((t) => `
-          <button type="button" class="nx-tab ${t.code === code ? 'active' : ''}" data-nav="${t.code}" role="tab" aria-selected="${t.code === code}">
-            <span class="mono">${t.code}</span> ${t.name}
+        ${['01', '02', '03', '04'].map((c) => `
+          <button type="button" class="nx-tab ${c === code ? 'active' : ''}" data-nav="${c}" role="tab" aria-selected="${c === code}">
+            <span class="mono">${c}</span> ${META[c].name}
           </button>
         `).join('')}
       </div>
@@ -307,7 +359,10 @@
         <div class="nx-panel-box">
           <div class="nx-box-head">
             <h3>${d.vizTitle}</h3>
-            <span class="mono nx-micro">LECTURA DEL SUBSISTEMA / ${d.code}</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              ${activeRow ? '<button type="button" class="nx-mini-btn" id="nx-clear-pick">Limpiar filtro</button>' : ''}
+              <span class="mono nx-micro">LECTURA DEL SUBSISTEMA / ${d.code}</span>
+            </div>
           </div>
           <div class="nx-viz-stage">${renderViz(d.code, false)}</div>
           <p class="nx-summary">${d.summary}</p>
@@ -329,7 +384,7 @@
       <div class="nx-panel-box nx-table-box">
         <div class="nx-box-head">
           <h3>${d.tableTitle}</h3>
-          <span class="mono nx-micro">ESCENARIO DEMO</span>
+          <button type="button" class="nx-mini-btn" id="nx-export-csv">Exportar CSV ↗</button>
         </div>
         <div class="nx-tbl-scroll">
           <table class="nx-table">
@@ -361,7 +416,7 @@
           <button type="button" class="nx-rail-btn ${view === 'panel' ? 'active' : ''}" data-nav="panel" title="Panel general">⊞</button>
           <span class="nx-rail-sep"></span>
           ${['01', '02', '03', '04'].map((c) => `
-            <button type="button" class="nx-rail-btn mono ${view === c ? 'active' : ''}" data-nav="${c}" title="${DATA[c].name}">${c}</button>
+            <button type="button" class="nx-rail-btn mono ${view === c ? 'active' : ''}" data-nav="${c}" title="${META[c].name}">${c}</button>
           `).join('')}
           <span class="nx-rail-urb mono">URB</span>
         </aside>
@@ -373,7 +428,9 @@
               <span class="mono">/ OBSERVATORIO URBANO</span>
             </div>
             <div class="nx-top-right">
-              <span class="nx-scope-pill mono">Ámbito urbano · Escenario demo</span>
+              <button type="button" class="nx-scope-pill mono" id="nx-toggle-scen" title="Cambiar escenario de simulación">
+                ${SCENARIOS[scenario].label} ⇄
+              </button>
             </div>
           </header>
 
@@ -383,37 +440,75 @@
 
           <footer class="nx-foot">
             <span><strong>NEXO</strong> / Inteligencia para el territorio</span>
-            <span class="mono">Datos ilustrativos · Plataforma interactiva en vivo</span>
+            <span class="mono">Plataforma interactiva en vivo · Haz clic en escenario, tarjetas y gráficos</span>
           </footer>
         </div>
       </div>
     `;
 
     root.querySelectorAll('[data-nav]').forEach((el) => {
-      el.addEventListener('click', () => {
+      const go = () => {
         const next = el.dataset.nav;
         if (next !== view) { view = next; activeRow = null; render(); }
+      };
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
       });
     });
 
     root.querySelectorAll('[data-pick]').forEach((el) => {
       el.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (view === 'panel') return;
         const id = el.dataset.pick;
         activeRow = activeRow === id ? null : id;
         render();
       });
     });
+
+    root.querySelectorAll('[data-hour]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        activeHour = Number(el.dataset.hour);
+        render();
+      });
+    });
+
+    root.querySelector('#nx-toggle-scen')?.addEventListener('click', () => {
+      scenario = scenario === 'base' ? 'mot' : 'base';
+      render();
+    });
+
+    root.querySelector('#nx-clear-pick')?.addEventListener('click', () => {
+      activeRow = null;
+      render();
+    });
+
+    root.querySelector('#nx-export-csv')?.addEventListener('click', () => {
+      if (view === 'panel') return;
+      const d = getD(view);
+      const lines = [d.cols.join(',')].concat(
+        d.rows.map((r) => r.vals.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+      );
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `nexo-${d.code}-${scenario}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
   }
 
   render();
 
-  // Fullscreen button wiring
-  document.getElementById('figma-fs-btn')?.addEventListener('click', () => {
+  const fsBtn = document.getElementById('figma-fs-btn');
+  fsBtn?.addEventListener('click', () => {
     const shell = document.getElementById('nexo-app-shell');
     if (!shell) return;
     if (document.fullscreenElement) document.exitFullscreen?.();
     else shell.requestFullscreen?.();
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (fsBtn) fsBtn.textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa';
   });
 })();
