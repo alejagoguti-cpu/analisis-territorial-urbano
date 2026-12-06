@@ -61,3 +61,12 @@ em.l { font-style: italic; font-weight: 700; color: var(--lima); }
 @media (max-width: 1000px) { body { overflow: auto; } #hero { height: auto; min-height: 100vh; } .rejilla { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; grid-auto-rows: 150px; } .it.grande { grid-row: span 2; } }
 @media (max-width: 560px) { .rejilla { grid-template-columns: 1fr; } .it.grande { grid-column: auto; } .panel-head { flex-direction: column; align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .it { animation: none; opacity: 1; transform: none; } }
+
+/* título del proyecto */
+.tarjeta { width: min(560px, 100%) !important; }
+.tarjeta h1 { font-size: clamp(26px, 4.2vh, 36px) !important; margin: 18px 0 10px !important; }
+.sub { display: inline-block; position: relative; font: 500 clamp(10.5px, 1.5vh, 12.5px) 'JetBrains Mono', monospace; letter-spacing: .3em; text-transform: uppercase; color: #f2f6f3; padding-bottom: 12px; margin-bottom: 18px; }
+.sub::after { content: ''; position: absolute; left: 0; bottom: 0; width: 40px; height: 3px; border-radius: 3px; background: var(--lima); }
+.panel-head .proyecto { margin: 1.2vh 0 .6vh; font-size: clamp(18px, 3vh, 28px); font-weight: 400; color: #fff; letter-spacing: -.01em; line-height: 1.15; }
+.panel-head .sub { margin-bottom: 1vh; padding-bottom: 1vh; }
+.panel-head h1 { margin-top: .6vh !important; font-size: clamp(20px, 3.2vh, 32px) !important; color: rgba(242, 246, 243, .88); }
