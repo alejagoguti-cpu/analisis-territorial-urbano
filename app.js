@@ -18,9 +18,24 @@
 
   // 1. SCROLL CHOREOGRAPHY & ACTIVE SCENE (Drives Three.js camera!)
   const scrollLine = document.getElementById('scroll-line');
-  const navLinks = document.querySelectorAll('.nav-brackets a');
+  const navLinks = document.querySelectorAll('.nav-links a');
   const scenes = document.querySelectorAll('section.scene');
   const triggered = new Set();
+
+  // Slide-over Doctoral Reader
+  const readerDialog = document.getElementById('doctoral-reader');
+  document.querySelectorAll('[data-open-doc]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!readerDialog) return;
+      readerDialog.showModal();
+      const targetId = el.dataset.openDoc;
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  document.getElementById('close-reader')?.addEventListener('click', () => readerDialog?.close());
+  readerDialog?.addEventListener('click', (e) => { if (e.target === readerDialog) readerDialog.close(); });
 
   window.addEventListener('scroll', () => {
     const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -80,8 +95,7 @@
     const ectx = epCanvas.getContext('2d');
     ectx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const modeBtns = document.querySelectorAll('#epist-modes .epist-mode-btn');
-    const stripCols = document.querySelectorAll('#epist-strip .epist-col');
+    const modeBtns = document.querySelectorAll('#epist-modes .mode-btn');
     const rigSlider = document.getElementById('epist-rig-slider');
     const rigOut = document.getElementById('epist-rig-out');
     const nodeCallout = document.getElementById('epist-node-callout');
@@ -124,7 +138,6 @@
     function setEpMode(mode) {
       epMode = mode;
       modeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
-      stripCols.forEach((c) => c.classList.toggle('active', c.dataset.mode === mode));
       if (mode === 'real') {
         modeBadge.textContent = 'SISTEMA REAL · RED ADAPTATIVA EN CO-EVOLUCIÓN';
         modeBadge.style.color = '#2dd4bf';
@@ -138,7 +151,6 @@
     }
 
     modeBtns.forEach((b) => b.addEventListener('click', () => setEpMode(b.dataset.mode)));
-    stripCols.forEach((c) => c.addEventListener('click', () => setEpMode(c.dataset.mode)));
     rigSlider.addEventListener('input', () => {
       rigOut.textContent = `${rigSlider.value}%`;
       if (Number(rigSlider.value) > 70 && epMode === 'real') setEpMode('mismatch');
@@ -323,7 +335,7 @@
   }
 
   // 3. BOGOTÁ HOTSPOTS & LIGHTBOX
-  const hotspotBtns = document.querySelectorAll('#bogota-hotspots .hot-btn');
+  const hotspotBtns = document.querySelectorAll('#bogota-hotspots .hot-item');
   const hotspotDetail = document.getElementById('hotspot-detail');
   hotspotBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -348,7 +360,7 @@
 
   function drawScaleLens() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const W = 680, H = 400;
+    const W = 1180, H = 400;
     if (scaleCanvas.width !== W * dpr) {
       scaleCanvas.width = W * dpr;
       scaleCanvas.height = H * dpr;
@@ -408,8 +420,8 @@
     // Detailed 1:5000 & 1:2000 urban blocks & parcels emerging with zoom!
     if (v > 0.25) {
       const alpha = Math.min(1, (v - 0.25) * 1.6);
-      for (let gx = 180; gx <= 500; gx += 26) {
-        for (let gy = 110; gy <= 290; gy += 22) {
+      for (let gx = 320; gx <= 860; gx += 26) {
+        for (let gy = 105; gy <= 295; gy += 22) {
           const ry = H * 0.5 + Math.sin(gx * 0.015) * 44;
           const dist = Math.abs(gy - ry);
           if (dist < 18) continue;
@@ -461,111 +473,77 @@
   const popSlider = document.getElementById('pop-slider');
   const popOut = document.getElementById('pop-out');
   const instBadge = document.getElementById('inst-badge');
-  const instName = document.getElementById('inst-name');
-  const instDesc = document.getElementById('inst-desc');
 
   function updatePop() {
     const pop = Number(popSlider.value);
     popOut.textContent = `${pop.toLocaleString('es-CO')} hab.`;
-    if (pop > 100000) {
-      instBadge.textContent = 'POT';
-      instName.textContent = 'Plan de Ordenamiento Territorial';
-      instDesc.textContent = 'Municipios > 100.000 hab. Armonización multiescalar con POMCA y planes maestros.';
-    } else if (pop > 30000) {
-      instBadge.textContent = 'PBOT';
-      instName.textContent = 'Plan Básico de Ordenamiento Territorial';
-      instDesc.textContent = 'Municipios de 30.001 a 100.000 hab. Alta sensibilidad presupuestal para estudios 1:2.000.';
-    } else {
-      instBadge.textContent = 'EOT';
-      instName.textContent = 'Esquema de Ordenamiento Territorial';
-      instDesc.textContent = 'Municipios < 30.000 hab. Requiere cofinanciación directa con la CAR para cartografía de riesgo.';
-    }
+    instBadge.textContent = pop > 100000 ? 'POT' : pop > 30000 ? 'PBOT' : 'EOT';
   }
   popSlider.addEventListener('input', updatePop);
   updatePop();
 
-  // 5. 4-PHASE CHECKLIST + STAKEHOLDER POWER-INTEREST SVG
+  // 5. 4-PHASE VISUAL PIPELINE + STAKEHOLDER POWER-INTEREST SVG
   const phases = [
     {
-      title: 'Fase 1: Delimitación y Recopilación',
+      title: 'FASE 01 · DELIMITACIÓN Y RECOPILACIÓN',
       desc: 'Caracterización técnica y legal del municipio y su cuenca hidrográfica.',
       items: [
-        'Paso 1.1: Seleccionar municipio, cuenca y CAR competente (CAR, Corantioquia, CVC, Cortolima).',
-        'Paso 1.2: Descargar el POT, PBOT o EOT vigente en la Secretaría de Planeación.',
-        'Paso 1.3: Extraer zonificación ambiental y amenazas del POMCA (1:25.000) en la CAR.',
-        'Paso 1.4: Recopilar Planes Maestros (Acueducto, Movilidad) y Gestión del Riesgo.'
+        'Paso 1.1 · Seleccionar municipio, cuenca y CAR competente (CAR, Corantioquia, CVC, Cortolima).',
+        'Paso 1.2 · Descargar POT, PBOT o EOT vigente en la Secretaría de Planeación.',
+        'Paso 1.3 · Extraer zonificación ambiental y amenazas del POMCA (1:25.000).',
+        'Paso 1.4 · Recopilar Planes Maestros (Acueducto, Movilidad) y Gestión del Riesgo.'
       ]
     },
     {
-      title: 'Fase 2: Diagnóstico de los 4 Subsistemas',
-      desc: 'Caracterización del sistema real en sus cuatro dimensiones interdependientes.',
+      title: 'FASE 02 · DIAGNÓSTICO DE 4 SUBSISTEMAS',
+      desc: 'Evaluación estructurada del sistema real en sus cuatro dimensiones interdependientes.',
       items: [
-        'Físico-Hídrico: cuencas, rondas hídricas, recarga de acuíferos y Estructura Ecológica Principal.',
-        'Físico-Construido: clases de suelo, densidades, edificabilidad y polígonos informales.',
-        'Movilidad e Infraestructura: jerarquía vial, transporte público, logística y servicios.',
-        'Social y Gobernanza: vulnerabilidad socioeconómica, organizaciones comunitarias y capacidad local.'
+        'Físico-Hídrico · Cuencas, rondas hídricas, recarga de acuíferos y EEP.',
+        'Físico-Construido · Clases de suelo, densidades, edificabilidad y polígonos informales.',
+        'Movilidad e Infraestructura · Jerarquía vial, transporte público y servicios.',
+        'Social y Gobernanza · Vulnerabilidad, organizaciones comunitarias y capacidad local.'
       ]
     },
     {
-      title: 'Fase 3: Modelos y Desacoples (Mismatch)',
+      title: 'FASE 03 · MODELOS Y DESACOPLES (MISMATCH)',
       desc: 'Detección de brechas entre los modelos diseñados y la dinámica territorial real.',
       items: [
-        'Hídrico: modelos HEC-RAS/SWMM vs. mapa 1:25.000 y conflictos con barrios consolidados.',
-        'Movilidad: contraste entre matrices O-D, transporte informal y espacio peatonal efectivo.',
-        'Suelo y Riesgo: predios bloqueados por falta de estudios 1:2.000 que impulsan informalidad.'
+        'Hídrico · Modelos HEC-RAS/SWMM vs. mapa 1:25.000 y barrios consolidados.',
+        'Movilidad · Matrices O-D formales frente a transporte informal y aceras.',
+        'Suelo y Riesgo · Predios paralizados por falta de estudios 1:2.000 que impulsan informalidad.'
       ]
     },
     {
-      title: 'Fase 4: Modelación Sistémica Integrada y Propuesta de Solución',
+      title: 'FASE 04 · MODELACIÓN SISTÉMICA INTEGRADA',
       desc: 'Síntesis causal y diseño participativo de puntos de palanca territoriales.',
       items: [
-        'Construir Diagramas de Bucle Causal (CLD) siguiendo a Daniel Kim, Jan Adamowski e Irène Pluchinotta, identificando bucles reforzadores (R) y balanceadores (B).',
-        'Mapeo de Actores (Modelling with Stakeholders de Alexey Voinov y François Bousquet): matriz Poder–Interés y puntos de palanca (leverage points).',
-        'Validar escenarios con los simuladores de la Sección 6.1 (Trade-off de Kroes / Desacople de Ackoff) y 6.2 (Simulación compleja ABM y Redes).'
+        'CLD · Diagramas de Bucle Causal (Daniel Kim, Jan Adamowski e Irène Pluchinotta) con bucles R y B.',
+        'Actores · Modelling with Stakeholders (Alexey Voinov y François Bousquet) y leverage points.',
+        'Simulación · Validación en Trade-off de Kroes / Ackoff (6.1) y ABM + Redes (6.2).'
       ]
     }
   ];
 
-  let checkedState = JSON.parse(localStorage.getItem('atu-checklist') || '{}');
   const phaseTitle = document.getElementById('phase-title');
   const phaseDesc = document.getElementById('phase-desc');
-  const phaseList = document.getElementById('phase-checklist');
-  const progressPill = document.getElementById('progress-pill');
-
-  function updateProgress() {
-    const total = phases.reduce((a, p) => a + p.items.length, 0);
-    const done = Object.values(checkedState).filter(Boolean).length;
-    progressPill.textContent = `PROGRESO: ${Math.round((done / total) * 100)}% (${done}/${total})`;
-  }
+  const phaseSteps = document.getElementById('phase-steps-visual');
 
   function renderPhase(idx) {
     const p = phases[idx];
     phaseTitle.textContent = p.title;
     phaseDesc.textContent = p.desc;
-    phaseList.innerHTML = '';
-    p.items.forEach((text, i) => {
-      const key = `${idx}-${i}`;
-      const isDone = Boolean(checkedState[key]);
-      const li = document.createElement('li');
-      if (isDone) li.classList.add('done');
-      li.innerHTML = `<input type="checkbox" id="chk-${key}" ${isDone ? 'checked' : ''}><label for="chk-${key}" style="cursor:pointer; flex:1;">${text}</label>`;
-      li.querySelector('input').addEventListener('change', (e) => {
-        checkedState[key] = e.target.checked;
-        li.classList.toggle('done', e.target.checked);
-        localStorage.setItem('atu-checklist', JSON.stringify(checkedState));
-        updateProgress();
-      });
-      phaseList.appendChild(li);
-    });
-    updateProgress();
+    phaseSteps.innerHTML = p.items.map((text, i) => `
+      <div style="display:flex; gap:12px; align-items:baseline; padding:10px 0; border-bottom:1px solid var(--line); font-size:13px; color:var(--text-2);">
+        <span class="mono" style="color:var(--cyan); font-size:11px;">0${i + 1}</span>
+        <span>${text}</span>
+      </div>
+    `).join('');
   }
 
-  document.querySelectorAll('#phase-tabs .tab-btn').forEach((btn) => {
+  document.querySelectorAll('#phase-tabs .pipe-node').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('#phase-tabs .tab-btn').forEach((b) => {
-        b.classList.remove('active'); b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('#phase-tabs .pipe-node').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
       renderPhase(Number(btn.dataset.phase));
     });
   });

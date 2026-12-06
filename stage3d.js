@@ -15,27 +15,27 @@ if (canvas) {
   renderer.toneMappingExposure = 1.15;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x000000, 0.022);
+  scene.fog = new THREE.FogExp2(0x000000, 0.015);
 
   const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 200);
-  camera.position.set(18, 15, 22);
+  camera.position.set(17, 13.5, 20);
 
-  // Subtle architectural lighting
-  scene.add(new THREE.AmbientLight(0x88b8d8, 0.55));
-  const dirLight = new THREE.DirectionalLight(0x38bdf8, 1.35);
+  // Crisp luminous architectural lighting
+  scene.add(new THREE.AmbientLight(0x93c5fd, 0.85));
+  const dirLight = new THREE.DirectionalLight(0x38bdf8, 2.0);
   dirLight.position.set(14, 28, 16);
   scene.add(dirLight);
-  const rimLight = new THREE.DirectionalLight(0xff5a36, 0.75);
-  rimLight.position.set(-18, 10, -14);
+  const rimLight = new THREE.DirectionalLight(0xff5a36, 1.15);
+  rimLight.position.set(-18, 12, -14);
   scene.add(rimLight);
 
   const world = new THREE.Group();
-  world.position.set(4.2, -1.5, 0);
+  world.position.set(5.4, -1.2, 0);
   scene.add(world);
 
   // ── CAPA 1: CUENCA & TOPOGRAFÍA ──
   const gCuenca = new THREE.Group();
-  const gridHelper = new THREE.GridHelper(34, 34, 0x1e3a52, 0x0b1622);
+  const gridHelper = new THREE.GridHelper(34, 34, 0x265273, 0x102233);
   gridHelper.position.y = -0.05;
   gCuenca.add(gridHelper);
 
@@ -46,15 +46,15 @@ if (canvas) {
   }
   const riverCurve = new THREE.CatmullRomCurve3(riverPts);
   const riverTube = new THREE.Mesh(
-    new THREE.TubeGeometry(riverCurve, 80, 0.42, 8, false),
-    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.75 })
+    new THREE.TubeGeometry(riverCurve, 80, 0.48, 8, false),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.92 })
   );
   gCuenca.add(riverTube);
 
   // Ronda hídrica wireframe band
   const rondaTube = new THREE.Mesh(
-    new THREE.TubeGeometry(riverCurve, 64, 1.35, 6, false),
-    new THREE.MeshBasicMaterial({ color: 0x2dd4bf, wireframe: true, transparent: true, opacity: 0.16 })
+    new THREE.TubeGeometry(riverCurve, 64, 1.45, 6, false),
+    new THREE.MeshBasicMaterial({ color: 0x2dd4bf, wireframe: true, transparent: true, opacity: 0.28 })
   );
   gCuenca.add(rondaTube);
   world.add(gCuenca);
@@ -62,19 +62,19 @@ if (canvas) {
   // ── CAPA 2: EDIFICABILIDAD (BLOQUES URBANOS 3D) ──
   const gSuelo = new THREE.Group();
   const blockMat = new THREE.MeshStandardMaterial({
-    color: 0x0d1b2a,
-    emissive: 0x071a2b,
-    roughness: 0.4,
-    metalness: 0.65
+    color: 0x12263a,
+    emissive: 0x0b253d,
+    roughness: 0.35,
+    metalness: 0.6
   });
-  const edgeMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.32 });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.58 });
   const riskBlockMat = new THREE.MeshStandardMaterial({
-    color: 0x261010,
-    emissive: 0x5c1810,
-    roughness: 0.5,
+    color: 0x361414,
+    emissive: 0x7c1d13,
+    roughness: 0.4,
     metalness: 0.35
   });
-  const riskEdgeMat = new THREE.LineBasicMaterial({ color: 0xff5a36, transparent: true, opacity: 0.65 });
+  const riskEdgeMat = new THREE.LineBasicMaterial({ color: 0xff5a36, transparent: true, opacity: 0.85 });
 
   const buildings = [];
   for (let x = -11; x <= 11; x += 2.1) {
