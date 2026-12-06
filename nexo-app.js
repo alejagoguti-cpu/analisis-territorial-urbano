@@ -43,6 +43,8 @@
       return { id: r.n, km: r.g.reduce((s, l) => s + lineLen(l), 0) / 1000, amz };
     });
     const maxAmz = Math.max(...rios.map((r) => r.amz));
+    const rank = [...rios].sort((a, b) => b.amz - a.amz);
+    const topRio = rank[0].id, segRio = rank[1].id;
     const rowsRios = rios.map((r) => ({ id: r.id, sel: { layer: 'rios', key: 'n', val: r.id }, vals: [r.id, `${fmt(r.km, 1)} km`, `${fmt(r.amz)} ha`, r.amz === maxAmz ? 'Mayor mancha de amenaza' : r.amz > 0 ? 'Amenaza en su ronda' : 'Sin amenaza mapeada'] }));
 
     // 02 · clasificación del suelo
@@ -69,14 +71,14 @@
     SCEN = {
       base: {
         label: 'Existente · Bogotá hoy',
-        '01': { layers: ['suelo', 'humedal', 'rios'], kpi1Val: `${S.rios}`, kpi1Lbl: 'ríos con nombre en el encuadre', kpi2Val: `${S.humedales}`, kpi2Lbl: 'humedales', priority: 'Cruzar las rondas de los ríos con la ocupación urbana: el Tunjuelo concentra la mayor mancha de amenaza.', rows: rowsRios },
+        '01': { layers: ['suelo', 'humedal', 'rios'], kpi1Val: `${S.rios}`, kpi1Lbl: 'ríos con nombre en el encuadre', kpi2Val: `${S.humedales}`, kpi2Lbl: 'humedales', priority: `Cruzar las rondas de los ríos con la ocupación urbana: el ${topRio} concentra la mayor mancha de amenaza, seguido del ${segRio}.`, rows: rowsRios },
         '02': { layers: ['suelo'], kpi1Val: `${fmt(su.u)} ha`, kpi1Lbl: 'suelo urbano', kpi2Val: `${fmt(su.e)} ha`, kpi2Lbl: 'suelo de expansión', priority: 'Contrastar la expansión con la Estructura Ecológica Principal y las zonas de amenaza.', rows: rowsSuelo },
         '03': { layers: ['suelo', 'tm', 'cable'], kpi1Val: `${fmt(S.tmKm)} km`, kpi1Lbl: 'troncales TransMilenio', kpi2Val: `${S.tmN}`, kpi2Lbl: 'troncales con trazado', priority: 'La red hoy depende de troncales BRT: la cobertura del sur y el occidente es la más débil.', rows: rowsTM },
         '04': { layers: ['suelo', 'upl', 'cuidado'], cuidado: exist, kpi1Val: `${S.upl}`, kpi1Lbl: 'UPL en el encuadre urbano', kpi2Val: `${S.cuidadoExist}`, kpi2Lbl: 'manzanas del cuidado existentes', priority: 'Identificar las UPL sin manzana del cuidado para priorizar su localización.', rows: uplRows(exist) },
       },
       mot: {
         label: 'MOT · POT 555 proyectado',
-        '01': { layers: ['suelo', 'eep', 'humedal', 'inund', 'rios'], kpi1Val: `${fmt(S.eep)} km²`, kpi1Lbl: 'Estructura Ecológica Principal', kpi2Val: `${fmt(S.inund, 1)} km²`, kpi2Lbl: 'amenaza por inundación', priority: 'La EEP del POT protege rondas y humedales; la amenaza por desbordamiento se concentra en el Tunjuelo y el río Bogotá.', rows: rowsRios },
+        '01': { layers: ['suelo', 'eep', 'humedal', 'inund', 'rios'], kpi1Val: `${fmt(S.eep)} km²`, kpi1Lbl: 'Estructura Ecológica Principal', kpi2Val: `${fmt(S.inund, 1)} km²`, kpi2Lbl: 'amenaza por inundación', priority: `La EEP del POT protege rondas y humedales; la amenaza por desbordamiento se concentra en el ${topRio} y el ${segRio}.`, rows: rowsRios },
         '02': { layers: ['suelo', 'eep'], kpi1Val: `${fmt(su.u)} ha`, kpi1Lbl: 'suelo urbano', kpi2Val: `${fmt(S.eep)} km²`, kpi2Lbl: 'EEP superpuesta', priority: 'El POT condiciona el suelo con la Estructura Ecológica Principal antes de habilitar expansión.', rows: rowsSuelo },
         '03': { layers: ['suelo', 'tm', 'ferrea', 'metro', 'cable'], kpi1Val: `${fmt(S.metroKm)} km`, kpi1Lbl: `red metro en ${S.metroN} trazados`, kpi2Val: `${S.cableN}`, kpi2Lbl: 'cables aéreos POT', priority: 'Metro, RegioTram y cables reestructuran la red hacia el sur y el occidente.', rows: rowsMetro },
         '04': { layers: ['suelo', 'upl', 'cuidado'], cuidado: () => true, kpi1Val: `${S.upl}`, kpi1Lbl: 'UPL en el encuadre urbano', kpi2Val: `${S.cuidado}`, kpi2Lbl: 'manzanas existentes + proyectadas', priority: 'El MOT completa la red del cuidado con manzanas a corto, mediano y largo plazo.', rows: uplRows(() => true) },
