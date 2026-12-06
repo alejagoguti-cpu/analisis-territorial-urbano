@@ -165,7 +165,7 @@
         c.strokeStyle = STYLE.upl; c.lineWidth = 1;
         for (const u of d.upl) { const sl = this.isSel('upl', u); this.path(u.g, true); if (sl || (this.hover && this.hover.t && this.hover.t.endsWith(u.n))) { c.fillStyle = sl ? 'rgba(110,150,255,.32)' : 'rgba(110,150,255,.16)'; c.fill(); } c.strokeStyle = sl ? '#fff' : STYLE.upl; c.lineWidth = sl ? 2 : 1; c.stroke(); }
         if (this.labels && px > 0.018) {
-          c.font = '600 11px "Plus Jakarta Sans", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.font = '600 11px "IBM Plex Sans", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
           for (const u of d.upl) { if (u.area * px * px < 2600) continue; const [x, y] = this.toPx(u.cx, u.cy); c.fillStyle = 'rgba(220,228,255,.62)'; c.fillText(u.n, x, y); }
         }
       }
@@ -228,13 +228,13 @@
       if (this.hud) this.drawHud(px);
       if (this.hover) {
         const { px: hx, py: hy, t: tt, s } = this.hover;
-        c.font = '700 12.5px "Plus Jakarta Sans", sans-serif'; const w1 = c.measureText(tt).width; c.font = '500 11.5px "Plus Jakarta Sans", sans-serif'; const w2 = c.measureText(s).width;
+        c.font = '700 12.5px "IBM Plex Sans", sans-serif'; const w1 = c.measureText(tt).width; c.font = '500 11.5px "IBM Plex Sans", sans-serif'; const w2 = c.measureText(s).width;
         const w = Math.max(w1, w2) + 22, h = 44; let bx = hx + 14, by = hy - h - 10; if (bx + w > this.W - 8) bx = hx - w - 14; if (by < 8) by = hy + 14;
         c.fillStyle = 'rgba(8, 12, 44, .92)'; c.strokeStyle = 'rgba(150, 175, 255, .35)'; c.lineWidth = 1;
         c.beginPath(); c.roundRect ? c.roundRect(bx, by, w, h, 10) : c.rect(bx, by, w, h); c.fill(); c.stroke();
         c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-        c.fillStyle = '#fff'; c.font = '700 12.5px "Plus Jakarta Sans", sans-serif'; c.fillText(tt, bx + 11, by + 18);
-        c.fillStyle = 'rgba(200,210,255,.75)'; c.font = '500 11.5px "Plus Jakarta Sans", sans-serif'; c.fillText(s, bx + 11, by + 34);
+        c.fillStyle = '#fff'; c.font = '700 12.5px "IBM Plex Sans", sans-serif'; c.fillText(tt, bx + 11, by + 18);
+        c.fillStyle = 'rgba(200,210,255,.75)'; c.font = '500 11.5px "IBM Plex Sans", sans-serif'; c.fillText(s, bx + 11, by + 34);
       }
     }
     drawHud(px) {
@@ -245,7 +245,7 @@
       const bw = step * px; const x0 = 18, y0 = this.H - 22;
       c.fillStyle = 'rgba(220,228,255,.85)'; c.fillRect(x0, y0, bw / 2, 3); c.fillStyle = 'rgba(220,228,255,.3)'; c.fillRect(x0 + bw / 2, y0, bw / 2, 3);
       c.strokeStyle = 'rgba(220,228,255,.6)'; c.lineWidth = 1; c.strokeRect(x0, y0, bw, 3);
-      c.font = '600 10.5px "Plus Jakarta Sans", sans-serif'; c.textAlign = 'left'; c.fillStyle = 'rgba(220,228,255,.8)';
+      c.font = '600 10.5px "IBM Plex Sans", sans-serif'; c.textAlign = 'left'; c.fillStyle = 'rgba(220,228,255,.8)';
       c.fillText('0', x0 - 2, y0 - 6); c.textAlign = 'right'; c.fillText(step >= 1000 ? `${step / 1000} km` : `${step} m`, x0 + bw + 4, y0 - 6);
       // escala numérica aproximada (96 dpi)
       const ratio = Math.round(1 / (px * 0.0254 / 96) / 500) * 500;
@@ -253,9 +253,9 @@
       // norte
       const nx = this.W - 26, ny = 30;
       c.fillStyle = 'rgba(220,228,255,.85)'; c.beginPath(); c.moveTo(nx, ny - 13); c.lineTo(nx + 6, ny + 6); c.lineTo(nx, ny + 2); c.lineTo(nx - 6, ny + 6); c.closePath(); c.fill();
-      c.textAlign = 'center'; c.font = '700 10px "Plus Jakarta Sans", sans-serif'; c.fillText('N', nx, ny + 19);
+      c.textAlign = 'center'; c.font = '700 10px "IBM Plex Sans", sans-serif'; c.fillText('N', nx, ny + 19);
       // fuente
-      c.textAlign = 'right'; c.font = '500 9.5px "Plus Jakarta Sans", sans-serif'; c.fillStyle = 'rgba(200,210,255,.42)';
+      c.textAlign = 'right'; c.font = '500 9.5px "IBM Plex Sans", sans-serif'; c.fillStyle = 'rgba(200,210,255,.42)';
       c.fillText('POT Bogotá · Decreto 555 de 2021 · TransMilenio · © OpenStreetMap', this.W - 12, this.H - 10);
     }
   }
