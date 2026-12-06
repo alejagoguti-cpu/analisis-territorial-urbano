@@ -277,3 +277,17 @@ h2 { font-size: var(--f-h2) !important; line-height: 1.1 !important; letter-spac
 .cv-var.fantasma { opacity: .18; }
 .cv-up { font-size: 12px; font-weight: 600; fill: #d4f25c; }
 .cld-svg { padding-bottom: 54px; box-sizing: content-box; }
+
+/* construcción progresiva */
+.cv-var.nuevo { animation: cv-in .7s cubic-bezier(.2, .8, .2, 1); transform-box: fill-box; transform-origin: center; }
+@keyframes cv-in { from { opacity: 0; transform: scale(.85); } }
+.cv-e.traza { stroke-dasharray: 1; stroke-dashoffset: 1; animation: cv-traza .9s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes cv-traza { to { stroke-dashoffset: 0; } }
+.cv-pol.tarde, .cv-e.traza ~ .cv-del { animation: cv-tarde .4s .75s both; }
+@keyframes cv-tarde { from { opacity: 0; } }
+.cv-loop.pop { animation: cv-pop .7s cubic-bezier(.3, 1.6, .5, 1) both; transform-box: fill-box; }
+@keyframes cv-pop { from { opacity: 0; scale: .3; } }
+.cp-re { margin-left: 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(212, 242, 92, .5); background: transparent; color: #d4f25c; font: 600 12px Montserrat, sans-serif; cursor: pointer; }
+.cp-re:hover { background: #d4f25c; color: #0d181f; }
+.cld-cap { position: relative !important; left: auto !important; right: auto !important; bottom: auto !important; margin: 0 16px 14px; }
+.cld-svg { padding-bottom: 0 !important; }

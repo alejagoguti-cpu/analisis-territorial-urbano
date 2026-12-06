@@ -19,17 +19,33 @@
   const cap = document.createElement('div'); cap.className = 'cld-cap'; box.appendChild(cap);
   const TXT = { 1: '<b>Paso 1 · Identificación de variables.</b> Magnitudes o conceptos que pueden aumentar o disminuir.', 2: '<b>Paso 2 · Polaridades.</b> (+) la variable afectada cambia en la misma dirección; (−) relación inversa. ‖ indica retardo.', 3: '<b>Paso 3 · Bucles.</b> Reforzador (R): número par de relaciones negativas. Balanceador (B): número impar. Calculados automáticamente.' };
   function setStep(n) {
-    clearTimeout(narrT); step = Math.min(n, 3); narr = -1;
+    clearTimeout(narrT); step = Math.min(n, 3); narr = -1; visV = null; visE = null; nuevo = null;
     pasos.querySelectorAll('button').forEach((b) => b.classList.toggle('on', +b.dataset.step === n));
-    if (n === 4) { mode = 'mec'; narrar(0); return; }
+    if (n === 4) { construir(); return; }
     cap.innerHTML = TXT[n]; cap.classList.add('on'); draw();
   }
-  function narrar(i) {
-    narr = i; step = 3; draw();
-    cap.innerHTML = '<b>Narrativa 5.2 · ' + (i + 1) + '/' + NARR.length + '</b> ' + NARR.slice(0, i + 1).map((n, j) => j === i ? '<em>' + n[2] + '</em>' : n[2]).join(' ');
-    cap.classList.add('on');
-    if (i < NARR.length - 1) narrT = setTimeout(() => narrar(i + 1), 2600);
-    else narrT = setTimeout(() => { narr = -1; draw(); cap.innerHTML += ' <span class="cp-fin">→ El bucle B alivia localmente, pero el pico se transfiere aguas abajo.</span>'; }, 3200);
+  // construcción progresiva estilo Vensim
+  function construir() {
+    clearTimeout(narrT); mode = 'mec'; sel = null; loopSel = null; step = 3;
+    const SEQ = [];
+    NARR.forEach(([v, from, txt]) => { SEQ.push({ v, e: from ? from + v : null, txt }); });
+    SEQ.push({ e: 'TS', txt: 'Cierre del bucle: al aumentar el tránsito del agua disminuye localmente la superación del cauce (−).' });
+    SEQ.push({ loops: true, txt: 'Bucle balanceador detectado: una relación negativa → B1 «Alivio local por canalización». La cadena hacia los municipios colindantes queda por fuera del bucle.' });
+    visV = new Set(); visE = new Set(); nuevo = null; let k = 0;
+    const paso = () => {
+      const it = SEQ[k]; nuevo = it.v || it.e || 'loops';
+      if (it.v) visV.add(it.v); if (it.e) visE.add(it.e);
+      if (it.loops) { visV = null; visE = null; }
+      narr = k; draw();
+      const hecho = SEQ.slice(0, k + 1).map((q, j) => (j === k ? '<em>' + q.txt + '</em>' : q.txt));
+      cap.innerHTML = '<b>Construcción ' + (k + 1) + '/' + SEQ.length + '</b> ' + hecho.slice(-3).join(' ');
+      cap.classList.add('on');
+      pasos.querySelectorAll('button').forEach((b) => b.classList.toggle('on', +b.dataset.step === (it.loops ? 3 : it.e ? 2 : 1)));
+      k++;
+      if (k < SEQ.length) narrT = setTimeout(paso, it.v ? 1500 : 1300);
+      else narrT = setTimeout(() => { narr = -1; nuevo = null; draw(); cap.innerHTML = '<b>Diagrama completo.</b> Haz clic en una variable para ver su árbol de efectos, en el bucle para aislarlo, o cambia al enfoque SUDS. <button type="button" class="cp-re">↺ Repetir construcción</button>'; cap.querySelector('.cp-re').onclick = construir; pasos.querySelectorAll('button').forEach((b) => b.classList.toggle('on', +b.dataset.step === 4)); }, 3500);
+    };
+    paso();
   }
   pasos.addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (b) setStep(+b.dataset.step); });
   const tip = document.createElement('div'); tip.className = 'cld-tip'; box.appendChild(tip);
@@ -75,7 +91,7 @@
     ['A', 'T', 'Sin embargo, acelerar el flujo transfiere el pico de creciente aguas abajo,'],
     ['M', 'A', 'exacerbando las inundaciones en municipios colindantes de la misma cuenca.'],
   ];
-  let mode = 'mec', sel = null, loopSel = null, data = null, step = 3, narr = -1, narrT = null;
+  let mode = 'mec', sel = null, loopSel = null, data = null, step = 3, narr = -1, narrT = null, visV = null, visE = null, nuevo = null;
   const act = () => E.filter((e) => !e[5] || e[5] === mode);
   const vars = () => Object.keys(V).filter((k) => (mode === 'sis' ? !['C', 'T', 'A', 'M'].includes(k) : !V[k].suds));
 
@@ -121,7 +137,8 @@
     const vs = vars();
     const narrSet = new Set(NARR.slice(0, narr + 1).map((n) => n[0]));
     vs.forEach((k) => {
-      const v = V[k]; const g = el('g', { class: 'cv-var' + (sel === k ? ' on' : '') + (narr >= 0 && !narrSet.has(k) ? ' fantasma' : '') + (narr >= 0 && NARR[narr][0] === k ? ' on' : ''), 'data-k': k, tabindex: 0 }, gV);
+      if (visV && !visV.has(k)) return;
+      const v = V[k]; const g = el('g', { class: 'cv-var' + (sel === k ? ' on' : '') + (nuevo === k ? ' nuevo on' : ''), 'data-k': k, tabindex: 0 }, gV);
       const hit = el('rect', { class: 'cv-hit', rx: 8 }, g);
       const lines = v.t.split('\n'); const t = el('text', { x: v.x, y: v.y - (lines.length - 1) * 11 + 6, 'text-anchor': 'middle', class: 'cv-t' }, g);
       lines.forEach((ln, i) => { const ts = el('tspan', { x: v.x, dy: i ? 22 : 0 }, t); ts.textContent = ln; });
@@ -136,24 +153,25 @@
     const L = loops(); const inLoop = loopSel ? L.find((l) => l.key === loopSel) : null;
     ed.forEach(([a, b, s, del, k]) => {
       if (!vs.includes(a) || !vs.includes(b) || step < 2) return;
-      if (narr >= 0 && !(narrSet.has(a) && narrSet.has(b) && NARR.some((n) => n[0] === b && n[1] === a))) { if (narr >= 0) return; }
+      if (visE && !visE.has(a + b)) return;
+      const esNuevo = nuevo === a + b;
       const c = curve(a, b, k); const pts = []; for (let t = c.t0; t < c.t1; t += 0.02) pts.push(c.P(t).map((n) => n.toFixed(1)).join(',')); pts.push(c.P(c.t1).map((n) => n.toFixed(1)).join(','));
       const inL = inLoop && inLoop.path.includes(a) && inLoop.path.indexOf(b) === (inLoop.path.indexOf(a) + 1) % inLoop.path.length;
       const hot = inL || (!inLoop && sel && (a === sel || down.has(a)) && down.has(b));
       const dim = (sel || inLoop) && !hot;
-      el('polyline', { points: pts.join(' '), class: 'cv-e' + (s === '−' ? ' neg' : '') + (hot ? ' hot' : '') + (dim ? ' dim' : ''), 'marker-end': `url(#${hot ? 'cl-ah' : s === '−' ? 'cl-an' : 'cl-ap'})` }, gE);
+      el('polyline', { points: pts.join(' '), class: 'cv-e' + (s === '−' ? ' neg' : '') + (hot || esNuevo ? ' hot' : '') + (dim ? ' dim' : '') + (esNuevo ? ' traza' : ''), pathLength: 1, 'marker-end': `url(#${hot ? 'cl-ah' : s === '−' ? 'cl-an' : 'cl-ap'})` }, gE);
       const [px1, py1] = c.P(c.t1 - 0.08), [px2, py2] = c.P(c.t1 - 0.03); const nx = -(py2 - py1), ny = px2 - px1, nl = Math.hypot(nx, ny) || 1;
-      const sp = el('text', { x: (px1 + nx / nl * 14).toFixed(1), y: (py1 + ny / nl * 14 + 6).toFixed(1), 'text-anchor': 'middle', class: 'cv-pol' + (s === '−' ? ' neg' : '') + (dim ? ' dim' : '') }, gE); sp.textContent = s;
+      const sp = el('text', { x: (px1 + nx / nl * 14).toFixed(1), y: (py1 + ny / nl * 14 + 6).toFixed(1), 'text-anchor': 'middle', class: 'cv-pol' + (s === '−' ? ' neg' : '') + (dim ? ' dim' : '') + (esNuevo ? ' tarde' : '') }, gE); sp.textContent = s;
       if (del) { const tm = (c.t0 + c.t1) / 2; const [mx, my] = c.P(tm), [mx2, my2] = c.P(tm + 0.01); const tx = mx2 - mx, ty = my2 - my, tl = Math.hypot(tx, ty) || 1; const ux = -ty / tl * 8, uy = tx / tl * 8; [-3, 3].forEach((o) => el('line', { x1: mx + tx / tl * o - ux, y1: my + ty / tl * o - uy, x2: mx + tx / tl * o + ux, y2: my + ty / tl * o + uy, class: 'cv-del' + (dim ? ' dim' : '') }, gE)); }
     });
     const count = { R: 0, B: 0 };
     L.forEach((l) => {
       count[l.type]++; l.id = l.type + count[l.type];
-      if (step < 3 || narr >= 0) return;
+      if (step < 3 || visV) return;
       let x = 0, y = 0; l.path.forEach((k) => { x += V[k].x; y += V[k].y; }); x /= l.path.length; y /= l.path.length;
       const FIX = { 'Alivio local por canalización': [835, 330], 'Control en la fuente': [760, 225], 'Desimpermeabilización': [430, 230] };
       if (FIX[l.name]) [x, y] = FIX[l.name];
-      const g = el('g', { class: 'cv-loop ' + l.type + (loopSel === l.key ? ' on' : ''), transform: `translate(${x.toFixed(0)},${y.toFixed(0)})`, tabindex: 0 }, gL);
+      const g = el('g', { class: 'cv-loop ' + l.type + (loopSel === l.key ? ' on' : '') + (nuevo === 'loops' ? ' pop' : ''), transform: `translate(${x.toFixed(0)},${y.toFixed(0)})`, tabindex: 0 }, gL);
       el('circle', { r: 26, class: 'cv-loop-bg' }, g);
       el('path', { d: 'M -14 -9 A 17 17 0 1 1 -9 14', class: 'cv-loop-arc' }, g);
       el('path', { d: 'M -15 9 L -9 14 L -7 7', class: 'cv-loop-arc' }, g);
@@ -195,6 +213,10 @@
 
   $('cld-mode-btn')?.addEventListener('click', () => { clearTimeout(narrT); narr = -1; step = 3; mode = mode === 'mec' ? 'sis' : 'mec'; sel = null; loopSel = null; $('cld-mode-btn').textContent = mode === 'sis' ? 'Volver a canalización' : 'Cambiar a enfoque SUDS'; draw(); });
   $('cld-pulse-btn')?.addEventListener('click', () => pulse(sel || 'U'));
-  const start = () => { setStep(3); };
+  const start = () => {
+    setStep(3);
+    let hecho = false;
+    new IntersectionObserver((ents, ob) => { if (!hecho && ents.some((e) => e.isIntersecting)) { hecho = true; ob.disconnect(); setTimeout(construir, 500); } }, { threshold: 0.45 }).observe(box);
+  };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
 })();
