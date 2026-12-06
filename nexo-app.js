@@ -32,17 +32,17 @@
   };
 
   const LAYER_META = {
-    suelo: { label: 'Suelo POT', col: '#d5f57e' },
-    eep: { label: 'Estructura Ecológica', col: '#38d9a9' },
-    humedal: { label: 'Humedales', col: '#b7ed23' },
-    rios: { label: 'Red Hídrica', col: '#cef367' },
-    inund: { label: 'Amenaza Inundación', col: '#ff6b5a' },
-    upl: { label: '32 UPL', col: '#cbe1d6' },
-    metro: { label: 'Red Metro', col: '#d5f57e' },
-    tm: { label: 'TransMilenio', col: '#def799' },
+    suelo: { label: 'Suelo POT', col: '#5eb8ff' },
+    eep: { label: 'Estructura Ecológica', col: '#2dd4bf' },
+    humedal: { label: 'Humedales', col: '#38bdf8' },
+    rios: { label: 'Red Hídrica', col: '#60a5fa' },
+    inund: { label: 'Amenaza Inundación', col: '#fb7185' },
+    upl: { label: '32 UPL', col: '#cbd5e1' },
+    metro: { label: 'Red Metro', col: '#5eb8ff' },
+    tm: { label: 'TransMilenio', col: '#7dd3fc' },
     ferrea: { label: 'Red Férrea', col: '#f59e0b' },
     cable: { label: 'Cables Aéreos', col: '#fbbf24' },
-    cuidado: { label: 'Manzanas Cuidado', col: '#ff8f7a' }
+    cuidado: { label: 'Manzanas Cuidado', col: '#a78bfa' }
   };
 
   let map = null, basemaps = {}, layerGroups = {}, highlightGroup = null, SUBS = null;
@@ -112,16 +112,18 @@
     root.querySelector('#nx-lf-toggle').addEventListener('click', () => root.querySelector('#nx-layers-float').classList.toggle('collapsed'));
     root.querySelector('#nx-toggle-insp').addEventListener('click', () => document.body.classList.toggle('insp-closed'));
 
-    root.querySelectorAll('[data-bm]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const next = btn.dataset.bm;
-        if (next === activeBasemap || !map) return;
-        map.removeLayer(basemaps[activeBasemap]);
-        basemaps[next].addTo(map);
-        activeBasemap = next;
-        document.body.classList.toggle('bm-dark', next === 'dark'); document.body.classList.toggle('bm-sat', next === 'sat');
-        root.querySelectorAll('[data-bm]').forEach((b) => b.classList.toggle('on', b.dataset.bm === next));
-      });
+    const setBasemap = (next) => {
+      if (next === activeBasemap || !map) return;
+      map.removeLayer(basemaps[activeBasemap]);
+      basemaps[next].addTo(map);
+      activeBasemap = next;
+      document.body.classList.toggle('bm-dark', next === 'dark');
+      document.body.classList.toggle('bm-sat', next === 'sat');
+      root.querySelectorAll('[data-bm]').forEach((b) => b.classList.toggle('on', b.dataset.bm === next));
+    };
+    root.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-bm]');
+      if (btn) setBasemap(btn.dataset.bm);
     });
   }
 
@@ -131,46 +133,46 @@
 
     const gSuelo = L.layerGroup();
     C.suelo.forEach((s) => {
-      const col = s.k === 1 ? '#d5f57e' : s.k === 2 ? '#f59e0b' : '#38d9a9';
-      s.g.forEach((r) => L.polygon(r.map(toLL), { renderer, color: col, weight: 0.8, opacity: 0.45, fillColor: col, fillOpacity: s.k === 2 ? 0.25 : 0.08 }).addTo(gSuelo));
+      const col = s.k === 1 ? '#5eb8ff' : s.k === 2 ? '#f59e0b' : '#2dd4bf';
+      s.g.forEach((r) => L.polygon(r.map(toLL), { renderer, color: col, weight: 0.9, opacity: 0.5, fillColor: col, fillOpacity: s.k === 2 ? 0.26 : 0.1 }).addTo(gSuelo));
     });
 
     const gEep = L.layerGroup();
-    C.eep.forEach((f) => f.g.forEach((r) => L.polygon(r.map(toLL), { renderer, color: '#38d9a9', weight: 1, opacity: 0.65, fillColor: '#38d9a9', fillOpacity: 0.24 }).addTo(gEep)));
+    C.eep.forEach((f) => f.g.forEach((r) => L.polygon(r.map(toLL), { renderer, color: '#2dd4bf', weight: 1, opacity: 0.68, fillColor: '#2dd4bf', fillOpacity: 0.24 }).addTo(gEep)));
 
     const gHum = L.layerGroup();
     C.humedal.forEach((f) => f.g.forEach((r) => {
-      const p = L.polygon(r.map(toLL), { renderer, color: '#b7ed23', weight: 1.4, fillColor: '#b7ed23', fillOpacity: 0.45 }).addTo(gHum);
+      const p = L.polygon(r.map(toLL), { renderer, color: '#38bdf8', weight: 1.5, fillColor: '#38bdf8', fillOpacity: 0.48 }).addTo(gHum);
       if (f.n) p.bindTooltip(`Humedal · ${f.n}`, { className: 'nx-tip', sticky: true });
     }));
 
     const gRios = L.layerGroup();
     C.rios.forEach((f) => f.g.forEach((l) => {
-      const pl = L.polyline(l.map(toLL), { renderer, color: '#cef367', weight: 2.2, opacity: 0.88 }).addTo(gRios);
+      const pl = L.polyline(l.map(toLL), { renderer, color: '#60a5fa', weight: 2.2, opacity: 0.9 }).addTo(gRios);
       if (f.n) pl.bindTooltip(`Río · ${f.n}`, { className: 'nx-tip', sticky: true });
     }));
 
     const gInund = L.layerGroup();
-    const inCol = ['', '#fbbf24', '#fb923c', '#ff6b5a'];
-    C.inund.forEach((f) => f.g.forEach((r) => L.polygon(r.map(toLL), { renderer, color: inCol[f.k] || '#ff6b5a', weight: 0.9, fillColor: inCol[f.k] || '#ff6b5a', fillOpacity: 0.42 }).addTo(gInund)));
+    const inCol = ['', '#fbbf24', '#fb923c', '#fb7185'];
+    C.inund.forEach((f) => f.g.forEach((r) => L.polygon(r.map(toLL), { renderer, color: inCol[f.k] || '#fb7185', weight: 0.9, fillColor: inCol[f.k] || '#fb7185', fillOpacity: 0.44 }).addTo(gInund)));
 
     const gUpl = L.layerGroup();
     C.upl.forEach((u) => u.g.forEach((r) => {
-      const p = L.polygon(r.map(toLL), { renderer, color: 'rgba(203, 225, 214, 0.55)', weight: 1.1, fillOpacity: 0.02 }).addTo(gUpl);
+      const p = L.polygon(r.map(toLL), { renderer, color: 'rgba(203, 213, 225, 0.52)', weight: 1.1, fillOpacity: 0.03 }).addTo(gUpl);
       if (u.n) p.bindTooltip(`UPL · ${u.n} (${fmt(u.area / 1e6, 1)} km²)`, { className: 'nx-tip', sticky: true });
     }));
 
     const gMetro = L.layerGroup();
     C.metro.forEach((m) => m.g.forEach((l) => {
-      const pl = L.polyline(l.map(toLL), { renderer, color: m.col || '#d5f57e', weight: 3.4, opacity: 0.95 }).addTo(gMetro);
+      const pl = L.polyline(l.map(toLL), { renderer, color: m.col || '#5eb8ff', weight: 3.5, opacity: 0.96 }).addTo(gMetro);
       if (m.n) pl.bindTooltip(`${m.n} (${fmt(m.len / 1000, 1)} km)`, { className: 'nx-tip', sticky: true });
     }));
 
     const gTm = L.layerGroup();
-    C.tm.forEach((t) => t.g.forEach((l) => L.polyline(l.map(toLL), { renderer, color: '#def799', weight: 1.6, opacity: 0.55 }).addTo(gTm)));
+    C.tm.forEach((t) => t.g.forEach((l) => L.polyline(l.map(toLL), { renderer, color: '#7dd3fc', weight: 1.6, opacity: 0.58 }).addTo(gTm)));
 
     const gFerrea = L.layerGroup();
-    C.ferrea.forEach((f) => f.g.forEach((l) => L.polyline(l.map(toLL), { renderer, color: '#f59e0b', weight: 2.6, dashArray: '6 5', opacity: 0.9 }).addTo(gFerrea)));
+    C.ferrea.forEach((f) => f.g.forEach((l) => L.polyline(l.map(toLL), { renderer, color: '#f59e0b', weight: 2.6, dashArray: '6 5', opacity: 0.92 }).addTo(gFerrea)));
 
     const gCable = L.layerGroup();
     C.cable.forEach((c) => c.g.forEach((l) => {
@@ -180,7 +182,7 @@
 
     const gCuidado = L.layerGroup();
     C.cuidado.forEach((c) => {
-      const mk = L.circleMarker(toLL([c.x, c.y]), { renderer, radius: 6, color: '#fff', weight: 1.5, fillColor: '#ff8f7a', fillOpacity: 0.9 }).addTo(gCuidado);
+      const mk = L.circleMarker(toLL([c.x, c.y]), { renderer, radius: 6, color: '#fff', weight: 1.5, fillColor: '#a78bfa', fillOpacity: 0.92 }).addTo(gCuidado);
       mk.bindTooltip(`Manzana del Cuidado · ${c.n} (${c.e || 'POT'})`, { className: 'nx-tip' });
     });
 
@@ -231,89 +233,89 @@
 
     return {
       '01': {
-        code: '01', name: 'Físico-Hídrico', icon: IC.water, layersTitle: 'Capas hídricas',
+        code: '01', name: 'Físico-Hídrico', accent: '#2dd4bf', icon: IC.water, layersTitle: 'Capas hídricas',
         subtitle: 'Estructura Ecológica Principal, ríos, humedales y amenaza por inundación.',
         defaultLayers: ['eep', 'humedal', 'rios', 'inund'],
         availableLayers: ['eep', 'humedal', 'rios', 'inund', 'suelo', 'upl'],
         kpis: [
-          { v: `${fmt(S.eep, 1)} km²`, l: 'EEP oficial', c: '#38d9a9' },
-          { v: `${fmt(S.inund, 1)} km²`, l: 'Amenaza', c: '#ff6b5a' },
-          { v: `${S.humedales} · ${S.rios}`, l: 'Hum. / Ríos', c: '#d5f57e' }
+          { v: `${fmt(S.eep, 1)} km²`, l: 'EEP oficial', c: '#2dd4bf' },
+          { v: `${fmt(S.inund, 1)} km²`, l: 'Amenaza', c: '#fb7185' },
+          { v: `${S.humedales} · ${S.rios}`, l: 'Hum. / Ríos', c: '#38bdf8' }
         ],
         bars: [
-          { l: 'Estructura Ecológica', v: `${fmt(S.eep, 1)} km²`, pct: 100, col: '#38d9a9' },
-          { l: 'Amenaza Inundación', v: `${fmt(S.inund, 1)} km²`, pct: Math.min(100, (S.inund / S.eep) * 100), col: '#ff6b5a' },
-          { l: 'Humedales POT', v: `${S.humedales} hum.`, pct: 64, col: '#d5f57e' }
+          { l: 'Estructura Ecológica', v: `${fmt(S.eep, 1)} km²`, pct: 100, col: '#2dd4bf' },
+          { l: 'Amenaza Inundación', v: `${fmt(S.inund, 1)} km²`, pct: Math.min(100, (S.inund / S.eep) * 100), col: '#fb7185' },
+          { l: 'Humedales POT', v: `${S.humedales} hum.`, pct: 64, col: '#38bdf8' }
         ],
         priority: 'Cruzar la mancha real de amenaza por inundación con bordes urbanos y exigir estudios 1:2.000 (Decreto 1077/15).',
         rows: [...C.rios]
-          .map((r, i) => ({ id: `r-${i}`, name: r.n || `Cauce ${i + 1}`, sub: 'Red Hídrica POT 555', metric: `${fmt(lineKm(r), 1)} km`, bounds: polyBounds(r.g), geom: r.g, geomType: 'line', col: '#60a5fa' }))
+          .map((r, i) => ({ id: `r-${i}`, name: r.n || `Cauce ${i + 1}`, sub: 'Red Hídrica POT 555', metric: `${fmt(lineKm(r), 1)} km`, bounds: polyBounds(r.g), geom: r.g, geomType: 'line', col: '#38bdf8' }))
           .sort((a, b) => parseFloat(b.metric.replace(',', '.')) - parseFloat(a.metric.replace(',', '.')))
           .slice(0, 14)
       },
       '02': {
-        code: '02', name: 'Uso del Suelo', icon: IC.layers, layersTitle: 'Capas de suelo',
+        code: '02', name: 'Uso del Suelo', accent: '#f59e0b', icon: IC.layers, layersTitle: 'Capas de suelo',
         subtitle: 'Clasificación real del suelo urbano, expansión y 32 Unidades de Planeamiento Local.',
         defaultLayers: ['suelo', 'upl', 'eep'],
         availableLayers: ['suelo', 'upl', 'eep', 'inund', 'rios', 'cuidado'],
         kpis: [
-          { v: `${fmt(S.urbano, 1)} km²`, l: 'Urbano', c: '#d5f57e' },
+          { v: `${fmt(S.urbano, 1)} km²`, l: 'Urbano', c: '#5eb8ff' },
           { v: `${fmt(S.expansion, 1)} km²`, l: 'Expansión', c: '#f59e0b' },
-          { v: `${S.upl} UPL`, l: 'Unidades', c: '#38d9a9' }
+          { v: `${S.upl} UPL`, l: 'Unidades', c: '#2dd4bf' }
         ],
         bars: [
-          { l: 'Estructura Ecológica', v: `${fmt(S.eep, 1)} km²`, pct: 100, col: '#38d9a9' },
-          { l: 'Suelo Urbano', v: `${fmt(S.urbano, 1)} km²`, pct: (S.urbano / S.eep) * 100, col: '#d5f57e' },
+          { l: 'Estructura Ecológica', v: `${fmt(S.eep, 1)} km²`, pct: 100, col: '#2dd4bf' },
+          { l: 'Suelo Urbano', v: `${fmt(S.urbano, 1)} km²`, pct: (S.urbano / S.eep) * 100, col: '#5eb8ff' },
           { l: 'Suelo Expansión', v: `${fmt(S.expansion, 1)} km²`, pct: Math.max(10, (S.expansion / S.eep) * 100), col: '#f59e0b' }
         ],
         priority: 'Contrastar densidad por UPL con zonas de amenaza por inundación y proximidad a transporte y cuidado.',
         rows: [...C.upl]
           .sort((a, b) => b.area - a.area)
-          .map((u, i) => ({ id: `u-${i}`, name: u.n || `UPL ${i + 1}`, sub: 'Unidad de Planeamiento Local', metric: `${fmt(u.area / 1e6, 2)} km²`, bounds: polyBounds(u.g), geom: u.g, geomType: 'poly', col: '#74b9ff' }))
+          .map((u, i) => ({ id: `u-${i}`, name: u.n || `UPL ${i + 1}`, sub: 'Unidad de Planeamiento Local', metric: `${fmt(u.area / 1e6, 2)} km²`, bounds: polyBounds(u.g), geom: u.g, geomType: 'poly', col: '#f59e0b' }))
       },
       '03': {
-        code: '03', name: 'Movilidad', icon: IC.train, layersTitle: 'Capas de movilidad',
+        code: '03', name: 'Movilidad', accent: '#5eb8ff', icon: IC.train, layersTitle: 'Capas de movilidad',
         subtitle: 'Red metro proyectada, corredores férreos, cables aéreos y troncales TransMilenio.',
         defaultLayers: ['metro', 'tm', 'ferrea', 'cable'],
         availableLayers: ['metro', 'tm', 'ferrea', 'cable', 'suelo', 'upl'],
         kpis: [
-          { v: `${fmt(S.metroKm, 1)} km`, l: `Metro (${S.metroN})`, c: '#d5f57e' },
-          { v: `${fmt(S.tmKm, 1)} km`, l: 'TransMilenio', c: '#def799' },
+          { v: `${fmt(S.metroKm, 1)} km`, l: `Metro (${S.metroN})`, c: '#5eb8ff' },
+          { v: `${fmt(S.tmKm, 1)} km`, l: 'TransMilenio', c: '#7dd3fc' },
           { v: `${fmt(S.ferreaKm, 1)} km`, l: `Férrea (${S.cableN} cab.)`, c: '#f59e0b' }
         ],
         bars: [
-          { l: 'Troncales TransMilenio', v: `${fmt(S.tmKm, 1)} km`, pct: 100, col: '#d5f57e' },
-          { l: 'Red Metro Proyectada', v: `${fmt(S.metroKm, 1)} km`, pct: (S.metroKm / S.tmKm) * 100, col: '#c9f25a' },
-          { l: 'Red Férrea Regional', v: `${fmt(S.ferreaKm, 1)} km`, pct: (S.ferreaKm / S.tmKm) * 100, col: '#def799' },
+          { l: 'Troncales TransMilenio', v: `${fmt(S.tmKm, 1)} km`, pct: 100, col: '#7dd3fc' },
+          { l: 'Red Metro Proyectada', v: `${fmt(S.metroKm, 1)} km`, pct: (S.metroKm / S.tmKm) * 100, col: '#5eb8ff' },
+          { l: 'Red Férrea Regional', v: `${fmt(S.ferreaKm, 1)} km`, pct: (S.ferreaKm / S.tmKm) * 100, col: '#93c5fd' },
           { l: 'Cables Aéreos', v: `${fmt(S.cableKm, 1)} km`, pct: Math.max(12, (S.cableKm / S.tmKm) * 100), col: '#f59e0b' }
         ],
         priority: 'Integrar corredores férreos y cables con movilidad activa para reducir tiempos en bordes periféricos.',
         rows: [
-          ...C.metro.map((m, i) => ({ id: `m-${i}`, name: m.n || `Línea Metro ${i + 1}`, sub: 'Red Metro Proyectada', metric: `${fmt(m.len / 1000, 1)} km`, bounds: polyBounds(m.g), geom: m.g, geomType: 'line', col: m.col || '#74b9ff' })),
+          ...C.metro.map((m, i) => ({ id: `m-${i}`, name: m.n || `Línea Metro ${i + 1}`, sub: 'Red Metro Proyectada', metric: `${fmt(m.len / 1000, 1)} km`, bounds: polyBounds(m.g), geom: m.g, geomType: 'line', col: m.col || '#5eb8ff' })),
           ...C.cable.map((cb, i) => ({ id: `c-${i}`, name: cb.n || `Cable Aéreo ${i + 1}`, sub: 'Cable Aéreo POT 555', metric: `${fmt(lineKm(cb), 1)} km`, bounds: polyBounds(cb.g), geom: cb.g, geomType: 'line', col: '#fbbf24' }))
         ]
       },
       '04': {
-        code: '04', name: 'Gobernanza', icon: IC.nodes, layersTitle: 'Capas de gobernanza',
+        code: '04', name: 'Gobernanza', accent: '#a78bfa', icon: IC.nodes, layersTitle: 'Capas de gobernanza',
         subtitle: 'Manzanas del Cuidado existentes y proyectadas articuladas con 32 UPL.',
         defaultLayers: ['upl', 'cuidado', 'eep'],
         availableLayers: ['upl', 'cuidado', 'metro', 'eep', 'suelo'],
         kpis: [
-          { v: `${S.cuidado}`, l: 'Manzanas', c: '#ff8f7a' },
-          { v: `${S.cuidadoExist}`, l: 'Activas', c: '#38d9a9' },
-          { v: `${S.cuidado - S.cuidadoExist}`, l: 'Proyectadas', c: '#d5f57e' }
+          { v: `${S.cuidado}`, l: 'Manzanas', c: '#a78bfa' },
+          { v: `${S.cuidadoExist}`, l: 'Activas', c: '#2dd4bf' },
+          { v: `${S.cuidado - S.cuidadoExist}`, l: 'Proyectadas', c: '#5eb8ff' }
         ],
         bars: [
-          { l: 'Manzanas Existentes', v: `${S.cuidadoExist} nodos`, pct: (S.cuidadoExist / S.cuidado) * 100, col: '#38d9a9' },
-          { l: 'Proyectadas POT 555', v: `${S.cuidado - S.cuidadoExist} nodos`, pct: ((S.cuidado - S.cuidadoExist) / S.cuidado) * 100, col: '#d5f57e' },
-          { l: 'Cobertura UPL', v: `${S.upl} UPL`, pct: 95, col: '#f59e0b' }
+          { l: 'Manzanas Existentes', v: `${S.cuidadoExist} nodos`, pct: (S.cuidadoExist / S.cuidado) * 100, col: '#2dd4bf' },
+          { l: 'Proyectadas POT 555', v: `${S.cuidado - S.cuidadoExist} nodos`, pct: ((S.cuidado - S.cuidadoExist) / S.cuidado) * 100, col: '#a78bfa' },
+          { l: 'Cobertura UPL', v: `${S.upl} UPL`, pct: 95, col: '#5eb8ff' }
         ],
         priority: 'Priorizar Manzanas del Cuidado proyectadas en UPL periféricas con mayor brecha de accesibilidad.',
         rows: C.cuidado.map((c, i) => ({
           id: `k-${i}`, name: c.n || `Manzana ${i + 1}`,
           sub: `${c.e || 'Proyectada'} · ${c.l || 'Bogotá D.C.'}`,
           metric: c.e === 'Existente' ? 'Activa' : 'POT 555',
-          point: toLL([c.x, c.y]), col: '#ff8f7a'
+          point: toLL([c.x, c.y]), col: '#a78bfa'
         }))
       }
     };
@@ -369,6 +371,7 @@
 
   function renderInspector() {
     const s = SUBS[view];
+    document.documentElement.style.setProperty('--accent', s.accent || '#5eb8ff');
     root.querySelectorAll('[data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === view));
 
     document.getElementById('nx-insp-banner').innerHTML = `
@@ -448,19 +451,23 @@
     const ctas = { '01': 'Explorar cuencas', '02': 'Explorar usos del suelo', '03': 'Explorar movilidad', '04': 'Explorar gobernanza' };
 
     ov.innerHTML = `
-      <div class="nx-panel-inner glass-panel">
+      <div class="nx-panel-stage">
         <div class="nx-panel-hero">
           <div>
+            <span class="nx-eyebrow mono"><i class="nx-live-dot"></i>Observatorio Geoespacial · Bogotá D.C.</span>
             <h1>El territorio, <strong>conectado.</strong></h1>
-            <p>Cuatro subsistemas reales del POT Decreto 555 de 2021 sobre Bogotá. Selecciona una tarjeta para explorar.</p>
+            <p>Cuatro subsistemas reales del POT Decreto 555 de 2021 proyectados en vivo. Pasa el cursor para previsualizar capas.</p>
           </div>
-          <span class="nx-panel-hint mono">Panel de Subsistemas ↗</span>
+          <div class="nx-panel-bm glass-panel" role="group" aria-label="Mapa base">
+            <button type="button" class="${activeBasemap === 'sat' ? 'on' : ''}" data-bm="sat">Satélite</button>
+            <button type="button" class="${activeBasemap === 'dark' ? 'on' : ''}" data-bm="dark">Oscuro</button>
+          </div>
         </div>
         <div class="nx-grid-2x2">
           ${['01', '02', '03', '04'].map((c) => {
             const s = SUBS[c];
             return `
-              <button type="button" class="nx-pcard" data-open="${c}">
+              <button type="button" class="nx-pcard" data-open="${c}" style="--card-accent:${s.accent};">
                 <div class="nx-pcard-top">
                   <div class="nx-pcard-id">
                     <span class="nx-pcard-ic">${s.icon}</span>
@@ -470,13 +477,20 @@
                 </div>
                 <p class="nx-pcard-desc">${s.subtitle}</p>
                 <div class="nx-pcard-kpis">
-                  <div><b>${s.kpis[0].v}</b><span>${s.kpis[0].l}</span></div>
-                  <div><b style="color:var(--sky);">${s.kpis[1].v}</b><span>${s.kpis[1].l}</span></div>
+                  <div><b>${s.kpis[0].v}</b><span><i style="--dot:${s.kpis[0].c};"></i>${s.kpis[0].l}</span></div>
+                  <div><b class="kpi-hi">${s.kpis[1].v}</b><span><i style="--dot:${s.kpis[1].c};"></i>${s.kpis[1].l}</span></div>
                 </div>
-                <div class="nx-pcard-foot"><span>${ctas[c]}</span><span>↗</span></div>
+                <div class="nx-pcard-foot">
+                  <span>${ctas[c]}</span>
+                  <span class="nx-pcard-arrow" aria-hidden="true">↗</span>
+                </div>
               </button>
             `;
           }).join('')}
+        </div>
+        <div class="nx-panel-footbar glass-panel mono">
+          <span><strong>POT Decreto 555</strong> · 11 capas oficiales · 32 UPL · CarMAGBOG → WGS84</span>
+          <span>Selecciona un subsistema para abrir el visor GIS interactivo</span>
         </div>
       </div>
     `;
