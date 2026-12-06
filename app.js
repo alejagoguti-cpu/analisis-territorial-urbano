@@ -96,6 +96,7 @@
     ectx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const modeBtns = document.querySelectorAll('#epist-modes .mode-btn');
+    const txtPanels = document.querySelectorAll('#epist-txt [data-ep-panel]');
     const rigSlider = document.getElementById('epist-rig-slider');
     const rigOut = document.getElementById('epist-rig-out');
     const nodeCallout = document.getElementById('epist-node-callout');
@@ -106,61 +107,74 @@
     let epHover = null;
     let epTick = 0;
 
-    // 10 living socio-technical nodes with BOTH organic positions (real) & rigid grid positions (model)
-    const epNodes = [
-      { id: 'agua', label: 'Cuenca y Agua', sub: 'Biofísico', color: '#38bdf8', rx: 210, ry: 120, gx: 220, gy: 125, info: 'Cuenca y Agua: hidrología variable y rondas naturales que no obedecen líneas rectas.' },
-      { id: 'eco', label: 'Ecosistemas', sub: 'Biofísico', color: '#38bdf8', rx: 145, ry: 275, gx: 220, gy: 300, info: 'Ecosistemas: estructura ecológica y zonas de recarga que amortiguan crecientes.' },
-      { id: 'vias', label: 'Redes Viales', sub: 'Infraestructura', color: '#2dd4bf', rx: 455, ry: 105, gx: 465, gy: 125, info: 'Redes Viales: artefactos físicos diseñados para movilidad que condicionan el crecimiento.' },
-      { id: 'dren', label: 'Drenaje / SUDS', sub: 'Infraestructura', color: '#2dd4bf', rx: 410, ry: 295, gx: 465, gy: 300, info: 'Drenaje Urbano: infraestructura hidráulica (canalización rígida vs. SUDS adaptativos).' },
-      { id: 'hab', label: 'Habitantes (Dopfer)', sub: 'Actores', color: '#a78bfa', rx: 710, ry: 140, gx: 715, gy: 125, info: 'Homo sapiens oeconomicus (Dopfer): ciudadanos creadores y usuarios de reglas que se adaptan a su entorno.' },
-      { id: 'auto', label: 'Autoconstrucción', sub: 'Emergente', color: '#a78bfa', rx: 695, ry: 315, gx: 715, gy: 300, info: 'Autoconstrucción: respuesta adaptativa real cuando el suelo formal se encarece o paraliza.' },
-      { id: 'pot', label: 'Norma POT', sub: 'Reglas', color: '#f59e0b', rx: 955, ry: 115, gx: 960, gy: 125, info: 'Norma POT (Ackoff & Kroes): modelo regulatorio diseñado para orientar usos del suelo.' },
-      { id: 'cult', label: 'Cultura y Gobernanza', sub: 'Geels & Kemp', color: '#f59e0b', rx: 995, ry: 285, gx: 960, gy: 300, info: 'Innovación Multinivel (Geels & Kemp): co-evolución entre tecnología, prácticas sociales y regulación.' }
+    // 5 nodos EXCLUSIVOS del Sistema Real (red orgánica viva)
+    const realNodes = [
+      { id: 'agua', label: 'Cuenca y Agua', sub: 'Biofísico', color: '#38bdf8', rx: 210, ry: 155, info: 'Cuenca y Agua: hidrología variable y rondas naturales en evolución continua.' },
+      { id: 'eco', label: 'Ecosistemas', sub: 'Biofísico', color: '#2dd4bf', rx: 370, ry: 310, info: 'Ecosistemas: estructura ecológica y recarga hídrica que amortiguan crecientes.' },
+      { id: 'hab', label: 'Habitantes (Dopfer)', sub: 'Reglas adaptativas', color: '#a78bfa', rx: 600, ry: 145, info: 'Homo sapiens oeconomicus (Dopfer): ciudadanos creadores y usuarios de reglas adaptativas.' },
+      { id: 'auto', label: 'Autoconstrucción', sub: 'Dinámica social', color: '#a78bfa', rx: 785, ry: 305, info: 'Autoconstrucción: respuesta real del sistema social para satisfacer vivienda y acceso.' },
+      { id: 'cult', label: 'Cultura y Prácticas', sub: 'Geels & Kemp', color: '#2dd4bf', rx: 970, ry: 165, info: 'Innovación Multinivel (Geels & Kemp): co-evolución entre tecnología, prácticas sociales y territorio.' }
+    ];
+    realNodes.forEach((n) => { n.x = n.rx; n.y = n.ry; n.phase = Math.random() * Math.PI * 2; });
+
+    // 5 nodos EXCLUSIVOS del Modelo Diseñado (retícula simbólica ortogonal)
+    const modelNodes = [
+      { id: 'hec', label: 'HEC-RAS / SWMM', sub: 'Modelo Hidráulico', color: '#38bdf8', gx: 220, gy: 135, pair: 'agua', alert: 'RONDA RÍGIDA VS. BARRIOS', info: 'Simulación hidráulica 1D/2D diseñada para delimitar manchas de inundación y rondas.' },
+      { id: 'geo', label: 'Estabilidad / CA', sub: 'Modelo Geotécnico', color: '#38bdf8', gx: 405, gy: 295, pair: 'eco', alert: 'BRECHA ESCALA 1:2.000', info: 'Modelos de susceptibilidad y autómatas celulares para calificar amenaza.' },
+      { id: 'pot', label: 'Zonificación POT', sub: 'Ackoff & Kroes', color: '#38bdf8', gx: 590, gy: 135, pair: 'hab', alert: 'INCUMPLIMIENTO NORMATIVO', info: 'Estatuto de usos del suelo: construcción simbólica diseñada para orientar el territorio.' },
+      { id: 'od', label: 'Matriz Origen-Destino', sub: 'Modelo Tráfico', color: '#38bdf8', gx: 775, gy: 295, pair: 'auto', alert: 'CONGESTIÓN NO PREVISTA', info: 'Modelo formal de flujo vehicular que simplifica movilidad activa y transporte informal.' },
+      { id: 'dec', label: 'Decreto Reglamentario', sub: 'Artefacto Legal', color: '#38bdf8', gx: 960, gy: 135, pair: 'cult', alert: 'RECHAZO SOCIAL', info: 'Regla formal prescrita desde arriba (top-down) para condicionar el comportamiento urbano.' }
     ];
 
-    // Current interpolated positions
-    epNodes.forEach((n) => { n.x = n.rx; n.y = n.ry; n.phase = Math.random() * Math.PI * 2; });
+    const realLinks = [['agua', 'eco'], ['agua', 'hab'], ['eco', 'hab'], ['eco', 'auto'], ['hab', 'auto'], ['hab', 'cult'], ['auto', 'cult']];
+    const modelLinks = [['hec', 'geo'], ['hec', 'pot'], ['geo', 'pot'], ['geo', 'od'], ['pot', 'od'], ['pot', 'dec'], ['od', 'dec']];
 
-    const epLinks = [
-      ['agua', 'eco'], ['agua', 'dren'], ['eco', 'dren'], ['vias', 'hab'], ['vias', 'pot'],
-      ['dren', 'auto'], ['hab', 'auto'], ['hab', 'cult'], ['pot', 'cult'], ['pot', 'vias'],
-      ['agua', 'hab'], ['auto', 'eco'], ['cult', 'auto']
-    ];
-
-    const mismatchAlerts = [
-      { node: 'auto', text: 'OCUPACIÓN INFORMAL EN RONDA' },
-      { node: 'vias', text: 'CONGESTIÓN NO PREVISTA' },
-      { node: 'pot', text: 'INCUMPLIMIENTO NORMATIVO' }
-    ];
-
-    const epSignals = epLinks.map(([a, b]) => ({ a, b, t: Math.random(), speed: 0.005 + Math.random() * 0.004 }));
+    const realSignals = realLinks.map(([a, b]) => ({ a, b, t: Math.random(), speed: 0.005 + Math.random() * 0.004 }));
+    const modelSignals = modelLinks.map(([a, b]) => ({ a, b, t: Math.random(), speed: 0.006 + Math.random() * 0.003 }));
 
     function setEpMode(mode) {
       epMode = mode;
+      epSelected = null;
+      epHover = null;
       modeBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+      txtPanels.forEach((p) => { p.hidden = p.dataset.epPanel !== mode; });
       if (mode === 'real') {
-        modeBadge.textContent = 'SISTEMA REAL · RED ADAPTATIVA EN CO-EVOLUCIÓN';
+        modeBadge.textContent = 'SISTEMA REAL · RED ADAPTATIVA (GEELS · KEMP · DOPFER)';
         modeBadge.style.color = '#2dd4bf';
+        nodeCallout.textContent = 'Vista exclusiva del Sistema Real: pasa o haz clic sobre un nodo vivo para inspeccionarlo.';
       } else if (mode === 'model') {
-        modeBadge.textContent = 'MODELO DISEÑADO · RETÍCULA SIMBÓLICA DETERMINISTA';
+        modeBadge.textContent = 'MODELO DISEÑADO · ARTEFACTOS SIMBÓLICOS (ACKOFF · KROES)';
         modeBadge.style.color = '#38bdf8';
+        nodeCallout.textContent = 'Vista exclusiva del Modelo Diseñado: artefactos técnicos y normativos en retícula rígida.';
       } else {
-        modeBadge.textContent = 'DESACOPLE (MISMATCH) · BRECHA MODELO VS. REALIDAD';
+        modeBadge.textContent = 'DESACOPLE (MISMATCH) · BRECHA MODELO VS. SISTEMA REAL';
         modeBadge.style.color = '#ff5a36';
+        nodeCallout.textContent = 'Desacople activo: mueve la RIGIDEZ para ver cómo se separan el modelo y la realidad.';
       }
     }
 
     modeBtns.forEach((b) => b.addEventListener('click', () => setEpMode(b.dataset.mode)));
     rigSlider.addEventListener('input', () => {
       rigOut.textContent = `${rigSlider.value}%`;
-      if (Number(rigSlider.value) > 70 && epMode === 'real') setEpMode('mismatch');
+      if (epMode !== 'mismatch') setEpMode('mismatch');
     });
+
+    function visibleNodes() {
+      if (epMode === 'real') return realNodes.map((n) => ({ ...n, px: n.x, py: n.y }));
+      if (epMode === 'model') return modelNodes.map((n) => ({ ...n, px: n.gx, py: n.gy }));
+      const rig = Number(rigSlider.value) / 100;
+      const shiftY = 24 + rig * 46;
+      return [
+        ...realNodes.map((n) => ({ ...n, px: n.x, py: n.y + shiftY * 0.45 })),
+        ...modelNodes.map((n) => ({ ...n, px: n.gx, py: n.gy - shiftY * 0.45 }))
+      ];
+    }
 
     function hitEpNode(e) {
       const r = epCanvas.getBoundingClientRect();
       const mx = (e.clientX - r.left) * (EW / r.width);
       const my = (e.clientY - r.top) * (EH / r.height);
-      return epNodes.find((n) => Math.hypot(n.x - mx, n.y - my) < 34) || null;
+      return visibleNodes().find((n) => Math.hypot(n.px - mx, n.py - my) < 34) || null;
     }
 
     epCanvas.addEventListener('mousemove', (e) => {
@@ -177,160 +191,118 @@
     function drawEpNetwork() {
       epTick += 0.018;
       const rig = Number(rigSlider.value) / 100;
+      const activeId = epSelected || epHover;
       ectx.clearRect(0, 0, EW, EH);
 
-      // Subtle architectural grid
       ectx.strokeStyle = 'rgba(255,255,255,0.035)';
       ectx.lineWidth = 1;
       for (let x = 0; x < EW; x += 48) { ectx.beginPath(); ectx.moveTo(x, 0); ectx.lineTo(x, EH); ectx.stroke(); }
       for (let y = 0; y < EH; y += 48) { ectx.beginPath(); ectx.moveTo(0, y); ectx.lineTo(EW, y); ectx.stroke(); }
 
-      // Update node positions smoothly based on mode
-      epNodes.forEach((n) => {
-        const wobbleX = Math.sin(epTick + n.phase) * 14;
-        const wobbleY = Math.cos(epTick * 0.85 + n.phase) * 12;
-        const targetX = epMode === 'model' ? n.gx : n.rx + wobbleX;
-        const targetY = epMode === 'model' ? n.gy : n.ry + wobbleY;
-        n.x += (targetX - n.x) * 0.08;
-        n.y += (targetY - n.y) * 0.08;
+      realNodes.forEach((n) => {
+        n.x = n.rx + Math.sin(epTick + n.phase) * 14;
+        n.y = n.ry + Math.cos(epTick * 0.85 + n.phase) * 12;
       });
 
-      // In MISMATCH mode, draw ghost rigid blueprint grid + red tension vectors!
-      if (epMode === 'mismatch') {
-        const offset = 28 + rig * 52;
-        // Rigid model ghost boxes & orthogonal links
-        ectx.save();
-        ectx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
-        ectx.setLineDash([4, 4]);
-        ectx.lineWidth = 1;
-        ectx.strokeRect(220, 125 - offset * 0.35, 740, 175);
-        ectx.beginPath();
-        ectx.moveTo(465, 125 - offset * 0.35); ectx.lineTo(465, 300 - offset * 0.35);
-        ectx.moveTo(715, 125 - offset * 0.35); ectx.lineTo(715, 300 - offset * 0.35);
-        ectx.stroke();
-        ectx.setLineDash([]);
-
-        // Coral tension lines connecting rigid model node (ghost) to living real node!
-        epNodes.forEach((n) => {
-          const mx = n.gx;
-          const my = n.gy - offset * 0.35;
-          ectx.beginPath();
-          ectx.moveTo(mx, my);
-          ectx.lineTo(n.x, n.y);
-          ectx.strokeStyle = `rgba(255, 90, 54, ${0.35 + rig * 0.55})`;
-          ectx.lineWidth = 1.6;
-          ectx.stroke();
-
-          // Ghost rigid anchor
-          ectx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
-          ectx.strokeRect(mx - 6, my - 6, 12, 12);
+      if (epMode === 'real') {
+        realLinks.forEach(([aId, bId]) => {
+          const a = realNodes.find((n) => n.id === aId), b = realNodes.find((n) => n.id === bId);
+          const hi = !activeId || activeId === aId || activeId === bId;
+          const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2 - 22;
+          ectx.save();
+          ectx.beginPath(); ectx.moveTo(a.x, a.y); ectx.quadraticCurveTo(cx, cy, b.x, b.y);
+          ectx.strokeStyle = a.color; ectx.globalAlpha = hi ? 0.55 : 0.12; ectx.lineWidth = hi ? 1.6 : 1; ectx.stroke();
+          ectx.restore();
         });
-        ectx.restore();
+        realSignals.forEach((s) => {
+          s.t = (s.t + s.speed) % 1;
+          const a = realNodes.find((n) => n.id === s.a), b = realNodes.find((n) => n.id === s.b);
+          const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2 - 22, t = s.t;
+          const px = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * cx + t * t * b.x;
+          const py = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * cy + t * t * b.y;
+          ectx.beginPath(); ectx.arc(px, py, 3, 0, Math.PI * 2); ectx.fillStyle = a.color; ectx.fill();
+        });
+        realNodes.forEach((n) => {
+          const hi = !activeId || activeId === n.id;
+          ectx.save();
+          ectx.globalAlpha = hi ? 0.14 : 0.04;
+          ectx.beginPath(); ectx.arc(n.x, n.y, activeId === n.id ? 28 : 20, 0, Math.PI * 2); ectx.fillStyle = n.color; ectx.fill();
+          ectx.globalAlpha = hi ? 1 : 0.3;
+          ectx.fillStyle = '#080c2a'; ectx.strokeStyle = n.color; ectx.lineWidth = activeId === n.id ? 2.5 : 1.6;
+          ectx.beginPath(); ectx.arc(n.x, n.y, 12, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
+          ectx.fillStyle = n.color; ectx.beginPath(); ectx.arc(n.x, n.y, 4, 0, Math.PI * 2); ectx.fill();
+          ectx.fillStyle = '#f5f7fa'; ectx.font = '600 12.5px Manrope, sans-serif'; ectx.textAlign = 'center';
+          ectx.fillText(n.label, n.x, n.y + 30);
+          ectx.fillStyle = 'rgba(255,255,255,0.48)'; ectx.font = '500 9.5px "JetBrains Mono", monospace';
+          ectx.fillText(n.sub.toUpperCase(), n.x, n.y + 44);
+          ectx.restore();
+        });
       }
 
-      // Draw network edges
-      const activeId = epSelected || epHover;
-      epLinks.forEach(([aId, bId]) => {
-        const a = epNodes.find((n) => n.id === aId);
-        const b = epNodes.find((n) => n.id === bId);
-        const hi = !activeId || activeId === aId || activeId === bId;
-        ectx.save();
-        ectx.beginPath();
-        ectx.moveTo(a.x, a.y);
-        if (epMode === 'model') {
-          ectx.lineTo(b.x, a.y);
-          ectx.lineTo(b.x, b.y);
-        } else {
-          const cx = (a.x + b.x) / 2;
-          const cy = (a.y + b.y) / 2 - 18;
-          ectx.quadraticCurveTo(cx, cy, b.x, b.y);
-        }
-        ectx.strokeStyle = epMode === 'model' ? '#38bdf8' : epMode === 'mismatch' ? 'rgba(255,255,255,0.22)' : a.color;
-        ectx.globalAlpha = hi ? 0.5 : 0.1;
-        ectx.lineWidth = hi ? 1.5 : 1;
-        ectx.stroke();
-        ectx.restore();
-      });
-
-      // Flowing signal pulses along links
-      epSignals.forEach((s) => {
-        s.t = (s.t + s.speed) % 1;
-        const a = epNodes.find((n) => n.id === s.a);
-        const b = epNodes.find((n) => n.id === s.b);
-        const t = s.t;
-        let px, py;
-        if (epMode === 'model') {
-          px = t < 0.5 ? a.x + (b.x - a.x) * (t * 2) : b.x;
-          py = t < 0.5 ? a.y : a.y + (b.y - a.y) * ((t - 0.5) * 2);
-        } else {
-          const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2 - 18;
-          px = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * cx + t * t * b.x;
-          py = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * cy + t * t * b.y;
-        }
-        ectx.beginPath();
-        ectx.arc(px, py, 2.8, 0, Math.PI * 2);
-        ectx.fillStyle = epMode === 'mismatch' ? '#ff5a36' : a.color;
-        ectx.fill();
-      });
-
-      // Draw nodes
-      epNodes.forEach((n) => {
-        const hi = !activeId || activeId === n.id;
-        ectx.save();
-        ectx.globalAlpha = hi ? 1 : 0.3;
-        // Outer halo
-        ectx.beginPath();
-        ectx.arc(n.x, n.y, activeId === n.id ? 26 : 19, 0, Math.PI * 2);
-        ectx.fillStyle = n.color;
-        ectx.globalAlpha = hi ? 0.12 : 0.04;
-        ectx.fill();
-
-        // Core shape (circle in real, square in model!)
-        ectx.globalAlpha = hi ? 1 : 0.35;
-        ectx.fillStyle = '#080c2a';
-        ectx.strokeStyle = epMode === 'model' ? '#38bdf8' : n.color;
-        ectx.lineWidth = activeId === n.id ? 2.4 : 1.5;
-        if (epMode === 'model') {
-          ectx.fillRect(n.x - 11, n.y - 11, 22, 22);
-          ectx.strokeRect(n.x - 11, n.y - 11, 22, 22);
-        } else {
-          ectx.beginPath(); ectx.arc(n.x, n.y, 11, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
-        }
-        ectx.fillStyle = epMode === 'model' ? '#38bdf8' : n.color;
-        ectx.beginPath(); ectx.arc(n.x, n.y, 3.8, 0, Math.PI * 2); ectx.fill();
-
-        // Label
-        ectx.fillStyle = '#f5f7fa';
-        ectx.font = '600 12px Manrope, sans-serif';
-        ectx.textAlign = 'center';
-        ectx.fillText(n.label, n.x, n.y + 28);
-        ectx.fillStyle = 'rgba(255,255,255,0.45)';
-        ectx.font = '500 9.5px "JetBrains Mono", monospace';
-        ectx.fillText(n.sub.toUpperCase(), n.x, n.y + 42);
-        ectx.restore();
-      });
-
-      // Mismatch emergent failure callout pills
-      if (epMode === 'mismatch') {
-        mismatchAlerts.forEach((al) => {
-          const n = epNodes.find((x) => x.id === al.node);
-          const bx = n.x - 86, by = n.y - 44;
+      if (epMode === 'model') {
+        modelLinks.forEach(([aId, bId]) => {
+          const a = modelNodes.find((n) => n.id === aId), b = modelNodes.find((n) => n.id === bId);
+          const hi = !activeId || activeId === aId || activeId === bId;
           ectx.save();
-          ectx.fillStyle = 'rgba(255, 90, 54, 0.16)';
-          ectx.strokeStyle = '#ff5a36';
-          ectx.lineWidth = 1;
-          ectx.fillRect(bx, by, 172, 20);
-          ectx.strokeRect(bx, by, 172, 20);
-          ectx.fillStyle = '#ff8a75';
-          ectx.font = '600 9.5px "JetBrains Mono", monospace';
-          ectx.textAlign = 'center';
-          ectx.fillText(al.text, n.x, by + 13);
+          ectx.beginPath(); ectx.moveTo(a.gx, a.gy); ectx.lineTo(b.gx, a.gy); ectx.lineTo(b.gx, b.gy);
+          ectx.strokeStyle = '#38bdf8'; ectx.globalAlpha = hi ? 0.55 : 0.12; ectx.lineWidth = hi ? 1.5 : 1; ectx.stroke();
+          ectx.restore();
+        });
+        modelSignals.forEach((s) => {
+          s.t = (s.t + s.speed) % 1;
+          const a = modelNodes.find((n) => n.id === s.a), b = modelNodes.find((n) => n.id === s.b), t = s.t;
+          const px = t < 0.5 ? a.gx + (b.gx - a.gx) * (t * 2) : b.gx;
+          const py = t < 0.5 ? a.gy : a.gy + (b.gy - a.gy) * ((t - 0.5) * 2);
+          ectx.beginPath(); ectx.arc(px, py, 2.8, 0, Math.PI * 2); ectx.fillStyle = '#38bdf8'; ectx.fill();
+        });
+        modelNodes.forEach((n) => {
+          const hi = !activeId || activeId === n.id;
+          ectx.save();
+          ectx.globalAlpha = hi ? 1 : 0.3;
+          ectx.fillStyle = '#080c2a'; ectx.strokeStyle = '#38bdf8'; ectx.lineWidth = activeId === n.id ? 2.4 : 1.5;
+          ectx.fillRect(n.gx - 12, n.gy - 12, 24, 24); ectx.strokeRect(n.gx - 12, n.gy - 12, 24, 24);
+          ectx.fillStyle = '#38bdf8'; ectx.fillRect(n.gx - 3.5, n.gy - 3.5, 7, 7);
+          ectx.fillStyle = '#f5f7fa'; ectx.font = '600 12.5px Manrope, sans-serif'; ectx.textAlign = 'center';
+          ectx.fillText(n.label, n.gx, n.gy + 30);
+          ectx.fillStyle = 'rgba(56,189,248,0.68)'; ectx.font = '500 9.5px "JetBrains Mono", monospace';
+          ectx.fillText(n.sub.toUpperCase(), n.gx, n.gy + 44);
+          ectx.restore();
+        });
+      }
+
+      if (epMode === 'mismatch') {
+        const shiftY = 24 + rig * 46;
+        modelNodes.forEach((m) => {
+          const r = realNodes.find((x) => x.id === m.pair);
+          const my = m.gy - shiftY * 0.45;
+          const ry = r.y + shiftY * 0.45;
+          ectx.save();
+          ectx.beginPath(); ectx.moveTo(m.gx, my); ectx.lineTo(r.x, ry);
+          ectx.strokeStyle = `rgba(255, 90, 54, ${0.35 + rig * 0.6})`;
+          ectx.lineWidth = 1.8; ectx.setLineDash([4, 4]); ectx.stroke(); ectx.setLineDash([]);
+
+          ectx.fillStyle = '#080c2a'; ectx.strokeStyle = '#38bdf8'; ectx.lineWidth = 1.5;
+          ectx.fillRect(m.gx - 9, my - 9, 18, 18); ectx.strokeRect(m.gx - 9, my - 9, 18, 18);
+          ectx.fillStyle = '#38bdf8'; ectx.font = '600 10px "JetBrains Mono", monospace'; ectx.textAlign = 'center';
+          ectx.fillText(m.label, m.gx, my - 15);
+
+          ectx.fillStyle = '#080c2a'; ectx.strokeStyle = r.color; ectx.lineWidth = 1.5;
+          ectx.beginPath(); ectx.arc(r.x, ry, 9, 0, Math.PI * 2); ectx.fill(); ectx.stroke();
+          ectx.fillStyle = '#f5f7fa'; ectx.font = '600 10.5px Manrope, sans-serif';
+          ectx.fillText(r.label, r.x, ry + 22);
+
+          const midX = (m.gx + r.x) / 2, midY = (my + ry) / 2;
+          ectx.fillStyle = 'rgba(255, 90, 54, 0.16)'; ectx.strokeStyle = '#ff5a36'; ectx.lineWidth = 1;
+          ectx.fillRect(midX - 78, midY - 10, 156, 20); ectx.strokeRect(midX - 78, midY - 10, 156, 20);
+          ectx.fillStyle = '#ff8a75'; ectx.font = '600 9px "JetBrains Mono", monospace';
+          ectx.fillText(m.alert, midX, midY + 3);
           ectx.restore();
         });
       }
 
       requestAnimationFrame(drawEpNetwork);
     }
+    setEpMode('real');
     drawEpNetwork();
   }
 
