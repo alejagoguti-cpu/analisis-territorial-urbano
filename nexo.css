@@ -6,8 +6,8 @@
 
 :root {
   --bg: #081014;
-  --glass: rgba(13, 25, 32, 0.62);
-  --glass-strong: rgba(12, 23, 30, 0.76);
+  --glass: rgba(13, 25, 34, 0.84);
+  --glass-strong: rgba(12, 23, 32, 0.9);
   --glass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.52);
@@ -79,8 +79,8 @@ body.bm-dark .leaflet-tile-pane {
 /* Superficie de vidrio reutilizable */
 .glass-panel {
   background: var(--glass);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(60%);
+  -webkit-backdrop-filter: blur(22px) saturate(60%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-hi), var(--glass-shadow);
 }
