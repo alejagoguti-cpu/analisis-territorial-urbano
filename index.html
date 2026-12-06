@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Análisis Territorial y Modelación Sistémica Urbana para Regiones</title>
+  <meta name="description" content="Plataforma interactiva de análisis territorial, marco normativo POMCA-POT en Colombia, redes causales (CLD), simulador de trade-off (Kroes/Ackoff) y simulación compleja ABM.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Sistemas Urbanos · MOT</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#epistemologia">1. Epistemología</a>
+        <a href="#normativa">2. Normativa</a>
+        <a href="#fases">3. 4 Fases & Actores</a>
+        <a href="#matriz">4. Matriz</a>
+        <a href="#cld">5. Red CLD</a>
+        <a href="#sim-centralizado">6.1 Trade-off</a>
+        <a href="#sim-complejo">6.2 ABM & Redes</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Cambiar tema claro u oscuro">
+        <span id="theme-icon">☀</span> <span id="theme-label">Claro</span>
+      </button>
+    </div>
+  </header>
+
+  <section id="inicio" class="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <div class="badge">Ingeniería de Sistemas Urbanos · Colombia</div>
+      <h1>Análisis Territorial y Modelación Sistémica Urbana para Regiones</h1>
+      <p class="lead">
+        Del enfoque mecanicista a la ciudad como sistema sociotécnico complejo y adaptativo. Explora la cascada normativa POMCA–POT, diagnostica desacoples territoriales (<em>mismatch</em>), interactúa con redes causales animadas y experimenta con simuladores centralizados y basados en agentes.
+      </p>
+      <div class="hero-actions">
+        <a href="#sim-complejo" class="btn btn-primary">Abrir Simulador ABM & Redes</a>
+        <a href="#sim-centralizado" class="btn btn-secondary">Simulador Trade-off (Kroes / Ackoff)</a>
+        <a href="docs/guia-analisis-territorial.md" class="btn btn-secondary">Leer Guía Completa (.md)</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">4 Subsistemas</div>
+          <div class="kpi-label">Hídrico, Suelo/Riesgo, Movilidad y Gobernanza</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">1:25k → 1:2k</div>
+          <div class="kpi-label">Transición de escalas POMCA · POT · Detalle</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">CLD + ABM</div>
+          <div class="kpi-label">Dinámica de sistemas, redes y agentes autónomos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">37.909 Aportes</div>
+          <div class="kpi-label">Referente Bogotá POT — Decreto 555 de 2021</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- SECCIÓN 1: EPISTEMOLOGÍA -->
+    <section id="epistemologia" class="module">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 1 · Fundamentos Epistemológicos</span>
+          <h2>El Sistema Urbano como Construcción Sociotécnica</h2>
+          <p>Distinción ontológica entre el sistema real adaptativo y los modelos diseñados para su intervención, y el origen del desacople (<em>mismatch</em>).</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Sistema Real (Sociotécnico)</h3>
+          <p>Entidad biológica, física, social e institucional en co-evolución constante (<strong>Frank Geels & René Kemp</strong>). Los habitantes operan como creadores y usuarios de reglas adaptativas —<em>Homo sapiens oeconomicus</em> (<strong>Kurt Dopfer</strong>)— para satisfacer necesidades fundamentales.</p>
+          <div class="pill-list">
+            <span class="pill accent">Adaptativo</span>
+            <span class="pill">No lineal</span>
+            <span class="pill">Emergente</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Modelo Diseñado (Artefacto)</h3>
+          <p>Abstracción formal, simulación hidráulica (HEC-RAS, SWMM) o estatuto regulatorio (POT, Decreto) creado con un propósito específico (<strong>Russell Ackoff & Peter Kroes</strong>). No es la realidad, sino un instrumento simbólico para orientarla.</p>
+          <div class="pill-list">
+            <span class="pill accent">Intencional</span>
+            <span class="pill">Simplificado</span>
+            <span class="pill">Normativo</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Patología del Desacople (<em>Mismatch</em>)</h3>
+          <p>Ocurre cuando modelos deterministas y rígidos chocan con la complejidad social e hidrológica real, produciendo respuestas emergentes no deseadas: asentamientos informales en amenaza alta, congestión crónica o degradación de rondas.</p>
+          <div class="pill-list">
+            <span class="pill danger">Informalidad</span>
+            <span class="pill warn">Brecha de escala</span>
+            <span class="pill danger">Incumplimiento</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="card infographic-card">
+        <div class="infographic-img-wrap" id="open-lightbox" title="Haz clic para ampliar la infografía">
+          <img src="assets/pot-bogota-decreto-555-2021.jpg" alt="Infografía del Plan de Ordenamiento Territorial de Bogotá Decreto 555 de 2021 - Modelo de Ocupación Territorial">
+        </div>
+        <div>
+          <span class="section-tag">Caso Referente · POT Bogotá (Decreto 555 de 2021)</span>
+          <h3>Modelo de Ocupación Territorial (MOT) Multiescalar</h3>
+          <p>Explora cómo el MOT articula los subsistemas urbanos mediante 6 retos estratégicos, 11 políticas de largo plazo y participación democrática:</p>
+          <div class="hotspot-list" id="bogota-hotspots">
+            <button type="button" class="hotspot-btn active" data-info="Articula la estructura ecológica regional con el nivel distrital y las Unidades de Planeamiento Local (UPL), resolviendo la coherencia entre cuenca y barrio.">
+              <strong>1. Integración Regional, Distrital y Local</strong>
+              <span>Escala ecológica regional → Distrital → UPL</span>
+            </button>
+            <button type="button" class="hotspot-btn" data-info="5 líneas de metro, 2 trenes regionales, cables aéreos y corredores peatonales: reconfigura la topología de red para reducir dependencia vehicular y emisiones.">
+              <strong>2. Red de Movilidad Descarbonizada y Activa</strong>
+              <span>Metro, trenes regionales, cables y peatonalización</span>
+            </button>
+            <button type="button" class="hotspot-btn" data-info="Territorializa equipamientos sociales equitativos (Manzanas del Cuidado) para reducir la carga del trabajo de cuidado no remunerado y mejorar accesibilidad local.">
+              <strong>3. Territorialización del Sistema del Cuidado</strong>
+              <span>Infraestructura social equitativa y proximidad</span>
+            </button>
+            <button type="button" class="hotspot-btn" data-info="Sustentado en 37.909 aportes ciudadanos y cabildos abiertos, busca mitigar el desacople (mismatch) normativo involucrando a los actores desde el diseño.">
+              <strong>4. Base Democrática y 6 Retos Estratégicos</strong>
+              <span>Resiliencia ambiental, hábitat sostenible y gobernanza</span>
+            </button>
+          </div>
+          <p id="hotspot-detail" style="margin-top:0.85rem; padding:0.75rem; background:var(--surface-2); border-radius:8px; border-left:3px solid var(--accent); color:var(--text);">
+            Articula la estructura ecológica regional con el nivel distrital y las Unidades de Planeamiento Local (UPL), resolviendo la coherencia entre cuenca y barrio.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: MARCO NORMATIVO -->
+    <section id="normativa" class="module">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 2 · Marco Normativo en Colombia</span>
+          <h2>Jerarquía Normativa y Transición de Escalas</h2>
+          <p>Haz clic en cada nivel de la cascada normativa para inspeccionar su alcance legal y usa la calculadora municipal para determinar el instrumento aplicable.</p>
+        </div>
+      </div>
+
+      <div class="cascade-steps" id="cascade-steps">
+        <div class="cascade-node active" data-level="0">
+          <span class="scale-badge">Nivel 1 · Escala 1:25.000</span>
+          <h3>POMCA (Regional y Ambiental)</h3>
+          <p><strong>Decreto 1076 de 2015 · Ley 388/97 Art. 10</strong><br>Formulado por las CAR. Determinante ambiental de superior jerarquía y obligatorio cumplimiento municipal.</p>
+        </div>
+        <div class="cascade-node" data-level="1">
+          <span class="scale-badge">Nivel 2 · Escala Municipal</span>
+          <h3>POT / PBOT / EOT</h3>
+          <p><strong>Ley 388 de 1997 · Decretos 1077/15 y 1232/20</strong><br>Reglamenta clasificación del suelo (urbano, expansión, rural, protección) y Estructura Ecológica Principal.</p>
+        </div>
+        <div class="cascade-node" data-level="2">
+          <span class="scale-badge">Nivel 3 · Escala 1:5.000 / 1:2.000</span>
+          <h3>Estudios Detallados de Riesgo</h3>
+          <p><strong>Decreto 1077 de 2015 (comp. Decreto 1807/14)</strong><br>Cuantifica amenaza y vulnerabilidad para declarar riesgo mitigable o no mitigable y habilitar licencias.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" id="cascade-detail-card">
+          <h3 id="cascade-title">Componentes Vinculantes del POMCA</h3>
+          <p id="cascade-desc">La zonificación ambiental del POMCA no define directamente usos prediales urbanos, sino que impone determinantes obligatorias al POT municipal en tres frentes:</p>
+          <ul id="cascade-bullets" style="margin:0; padding-left:1.2rem; color:var(--muted); font-size:0.9rem;">
+            <li><strong>Zonificación Ambiental:</strong> Conservación y protección frente a áreas de uso múltiple (1:25.000).</li>
+            <li><strong>Componente Programático:</strong> Proyectos estratégicos de restauración y saneamiento hídrico.</li>
+            <li><strong>Gestión del Riesgo:</strong> Delimitación regional de amenaza alta por inundación, remoción en masa y avenidas torrenciales.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Calculadora de Instrumento Municipal y Escala</h3>
+          <div class="control-group" style="border-bottom:none; margin-bottom:0.5rem;">
+            <div class="control-label">
+              <label for="pop-slider">Población del municipio objetivo</label>
+              <output id="pop-out">85.000 hab.</output>
+            </div>
+            <input type="range" id="pop-slider" min="5000" max="500000" step="5000" value="85000">
+          </div>
+          <div class="scale-visual">
+            <div>
+              <div class="m-label" style="font-size:0.74rem; color:var(--muted); text-transform:uppercase;">Instrumento Requerido</div>
+              <div id="inst-badge" style="font-size:1.55rem; font-weight:800; color:var(--accent);">PBOT</div>
+            </div>
+            <div style="flex:1; min-width:200px;">
+              <strong id="inst-name" style="display:block; font-size:0.92rem;">Plan Básico de Ordenamiento Territorial</strong>
+              <span id="inst-desc" style="font-size:0.82rem; color:var(--muted);">Aplica a municipios entre 30.001 y 100.000 habitantes (Ley 388 de 1997). Requiere armonización con POMCA 1:25.000 y estudios 1:2.000 en suelos con condición de riesgo.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: 4 FASES & ACTORES -->
+    <section id="fases" class="module">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 3 · Proyecto Práctico de Ejecución Remota</span>
+          <h2>Metodología en 4 Fases y Mapeo de Actores</h2>
+          <p>Marca tu avance por fase (se guarda en tu navegador) y explora la matriz interactiva de Poder–Interés (Voinov & Bousquet) para identificar puntos de palanca.</p>
+        </div>
+        <div class="pill accent" id="progress-pill">Progreso: 0%</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="tabs-bar" id="phase-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-phase="0" role="tab" aria-selected="true">Fase 1: Delimitación</button>
+            <button type="button" class="tab-btn" data-phase="1" role="tab" aria-selected="false">Fase 2: 4 Subsistemas</button>
+            <button type="button" class="tab-btn" data-phase="2" role="tab" aria-selected="false">Fase 3: Desacoples</button>
+            <button type="button" class="tab-btn" data-phase="3" role="tab" aria-selected="false">Fase 4: Modelación</button>
+          </div>
+          <h3 id="phase-title">Fase 1: Delimitación del Territorio y Recopilación</h3>
+          <p id="phase-desc">Caracterización técnica y legal del municipio con información oficial regional y local.</p>
+          <ul class="checklist" id="phase-checklist"></ul>
+        </div>
+
+        <div class="card">
+          <h3>Matriz Poder–Interés de Actores Territoriales</h3>
+          <p>Haz clic sobre cualquier actor en el plano para inspeccionar su rol, conflicto típico y punto de palanca (<em>leverage point</em>).</p>
+          <div class="viz-container">
+            <svg id="stakeholder-svg" class="sim-svg" viewBox="0 0 520 330" role="img" aria-label="Matriz Poder Interés de Actores Territoriales"></svg>
+          </div>
+          <div id="stakeholder-info" style="margin-top:0.85rem; padding:0.75rem; background:var(--surface-2); border-radius:8px; font-size:0.86rem;">
+            <strong>Selecciona un actor en el gráfico</strong> para ver su estrategia de gobernanza participativa.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: MATRIZ DE INTEGRACIÓN -->
+    <section id="matriz" class="module">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 4 · Matriz Analítica</span>
+          <h2>Matriz de Integración: Subsistemas, Modelos e Instrumentos</h2>
+          <p>Filtra, busca, ordena por columna, agrega hallazgos de tu propio municipio y exporta la tabla en CSV.</p>
+        </div>
+      </div>
+
+      <div class="table-controls">
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <input type="search" id="matrix-search" class="input-control" placeholder="Buscar modelo, norma o desacople..." aria-label="Buscar en la matriz">
+          <select id="matrix-filter" class="input-control" aria-label="Filtrar por subsistema">
+            <option value="all">Todos los subsistemas</option>
+            <option value="Físico-Hídrico">Físico-Hídrico</option>
+            <option value="Uso del Suelo y Riesgo">Uso del Suelo y Riesgo</option>
+            <option value="Movilidad e Infraestructura">Movilidad e Infraestructura</option>
+            <option value="Gobernanza y Social">Gobernanza y Social</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" id="add-row-toggle" class="btn btn-secondary btn-sm">+ Agregar hallazgo municipal</button>
+          <button type="button" id="export-csv-btn" class="btn btn-secondary btn-sm">Exportar CSV</button>
+        </div>
+      </div>
+
+      <form id="add-row-form" class="card" style="display:none; margin-bottom:1rem;">
+        <h3>Nuevo registro territorial</h3>
+        <div class="grid-3" style="margin-bottom:0.8rem;">
+          <select id="new-sub" class="input-control" required>
+            <option value="Físico-Hídrico">Físico-Hídrico</option>
+            <option value="Uso del Suelo y Riesgo">Uso del Suelo y Riesgo</option>
+            <option value="Movilidad e Infraestructura">Movilidad e Infraestructura</option>
+            <option value="Gobernanza y Social">Gobernanza y Social</option>
+          </select>
+          <input id="new-model" class="input-control" placeholder="Modelo aplicado (ej. HEC-RAS)" required>
+          <input id="new-law" class="input-control" placeholder="Instrumento legal (ej. POT 2021)" required>
+          <input id="new-scale" class="input-control" placeholder="Fuente / Escala (ej. CAR 1:25.000)" required>
+          <input id="new-mismatch" class="input-control" placeholder="Desacople detectado (Mismatch)" required>
+          <select id="new-sev" class="input-control">
+            <option value="Alta">Severidad: Alta</option>
+            <option value="Crítica">Severidad: Crítica</option>
+            <option value="Media">Severidad: Media</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Guardar en matriz</button>
+      </form>
+
+      <div tabindex="0" role="region" aria-labelledby="matrix-caption" class="table-wrapper">
+        <table class="data-table" id="integration-table">
+          <caption id="matrix-caption">Haz clic en cualquier encabezado para ordenar o en una fila para ver la recomendación sistémica.</caption>
+          <thead>
+            <tr>
+              <th data-sort="sub">Subsistema Urbano ↕</th>
+              <th data-sort="model">Modelo Diseñado Aplicado ↕</th>
+              <th data-sort="law">Instrumento Legal / Normativo ↕</th>
+              <th data-sort="scale">Fuente de Datos / Escala ↕</th>
+              <th data-sort="mismatch">Desacople Sistémico (Mismatch) ↕</th>
+              <th data-sort="sev">Severidad ↕</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+        </table>
+      </div>
+      <div id="matrix-row-detail" class="card" style="margin-top:0.9rem; display:none;"></div>
+    </section>
+
+    <!-- SECCIÓN 5: RED CAUSAL (CLD) -->
+    <section id="cld" class="module">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 5 · Dinámica de Sistemas</span>
+          <h2>Red Causal Interactiva (Diagrama de Bucle Causal — CLD)</h2>
+          <p>Visualiza el ciclo de impermeabilización y riesgo hídrico urbano. Haz clic en un nodo para trazar sus efectos, alterna el modo de intervención y dispara un pulso causal animado.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="cld-mode-btn">Cambiar a Enfoque Sistémico (SUDS · Bucle B)</button>
+          <button type="button" class="btn btn-primary btn-sm" id="cld-pulse-btn">Disparar Pulso de Perturbación</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="viz-container">
+          <canvas id="cld-canvas" class="sim-canvas" width="1180" height="470"></canvas>
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span>Polaridad (+) Misma dirección</span>
+            <span class="legend-item"><span class="swatch" style="background:#f87171;"></span>Polaridad (−) Dirección inversa</span>
+            <span class="legend-item"><span class="swatch" style="background:#fbbf24;"></span>Bucle Reforzador (R)</span>
+            <span class="legend-item"><span class="swatch" style="background:#2dd4bf;"></span>Bucle Balanceador (B)</span>
+            <span class="legend-item" id="cld-status-text" style="margin-left:auto; color:var(--text); font-weight:600;">Modo actual: Mecanicista (Canalización Rígida — Transferencia Aguas Abajo)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6.1: SIMULADOR CENTRALIZADO (KROES & ACKOFF) -->
+    <section id="sim-centralizado" class="module">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 6.1 · Modelos Centralizados</span>
+          <h2>Simulador de <em>Trade-off</em> (Kroes) y Desacople por Conflicto (Ackoff)</h2>
+          <p>Ajusta las decisiones centralizadas de un POT a 12 años y observa cómo se desplaza la frontera técnica de Kroes y el índice de desacople sistémico de Ackoff.</p>
+        </div>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm preset-61" data-preset="mecanicista">Mecanicista Rígido</button>
+          <button type="button" class="btn btn-secondary btn-sm preset-61" data-preset="bloqueo">Bloqueo sin 1:2.000</button>
+          <button type="button" class="btn btn-primary btn-sm preset-61" data-preset="sistemico">Equilibrio Sistémico</button>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <aside class="card">
+          <h3>Palancas del Modelo Diseñado</h3>
+          <div class="control-group">
+            <div class="control-label"><label for="s61-dens">Densificación / Impermeabilización ($u_1$)</label><output id="o61-dens">65%</output></div>
+            <input type="range" id="s61-dens" min="15" max="95" value="65">
+            <div class="control-hint">A mayor impermeabilización, mayor rentabilidad de suelo pero mayor escorrentía pico.</div>
+          </div>
+          <div class="control-group">
+            <div class="control-label"><label for="s61-green">Infraestructura Verde / SUDS ($u_2$)</label><output id="o61-green">30%</output></div>
+            <input type="range" id="s61-green" min="0" max="100" value="30">
+            <div class="control-hint">0% = canalización rígida (transfiere creciente); 100% = retención e infiltración en origen.</div>
+          </div>
+          <div class="control-group">
+            <div class="control-label"><label for="s61-studies">Financiación Estudios 1:2.000 ($u_3$)</label><output id="o61-studies">35%</output></div>
+            <input type="range" id="s61-studies" min="0" max="100" value="35">
+            <div class="control-hint">Resuelve la transición POMCA 1:25k → POT 1:2k (Decreto 1077/15) y evita parálisis legal.</div>
+          </div>
+          <div class="control-group">
+            <div class="control-label"><label for="s61-gov">Gobernanza Participativa ($u_4$)</label><output id="o61-gov">25%</output></div>
+            <input type="range" id="s61-gov" min="0" max="100" value="25">
+            <div class="control-hint">Co-diseño con comunidades y Consejos de Cuenca; reduce rechazo e incumplimiento normativo.</div>
+          </div>
+          <div id="s61-diagnosis" style="padding:0.8rem; border-radius:8px; background:var(--surface-2); font-size:0.83rem; border-left:3px solid var(--warn);"></div>
+        </aside>
+
+        <div>
+          <div class="metrics-bar">
+            <div class="metric-box"><div class="m-label">Eficiencia Constructiva</div><div class="m-val" id="m61-eff" style="color:var(--accent-2);">0</div></div>
+            <div class="metric-box"><div class="m-label">Resiliencia Hídrica</div><div class="m-val" id="m61-res" style="color:var(--accent);">0</div></div>
+            <div class="metric-box"><div class="m-label">Desacople Ackoff</div><div class="m-val" id="m61-mis" style="color:var(--danger);">0%</div></div>
+            <div class="metric-box"><div class="m-label">Presión Informal</div><div class="m-val" id="m61-inf" style="color:var(--warn);">0%</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="padding:1rem;">
+              <h3 style="font-size:0.98rem;">Frontera de <em>Trade-off</em> (Peter Kroes)</h3>
+              <div class="viz-container"><canvas id="tradeoff-canvas" class="sim-canvas" width="460" height="320"></canvas></div>
+            </div>
+            <div class="card" style="padding:1rem;">
+              <h3 style="font-size:0.98rem;">Trayectoria Dinámica del POT (12 Años)</h3>
+              <div class="viz-container"><canvas id="trajectory-canvas" class="sim-canvas" width="460" height="320"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6.2: SIMULACIÓN COMPLEJA (ABM, AUTÓMATAS CELULARES Y REDES) -->
+    <section id="sim-complejo" class="module">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Sección 6.2 · Simulación Compleja Adaptativa</span>
+          <h2>Simulador Espacial ABM, Autómatas Celulares y Redes Urbanas</h2>
+          <p>Agentes autónomos (<em>Homo sapiens oeconomicus</em>) toman decisiones localizadas sobre una cuenca con ronda hídrica, zona de amenaza POMCA y red de movilidad/cuidado.</p>
+        </div>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="abm-play">⏸ Pausar</button>
+          <button type="button" class="btn btn-danger btn-sm" id="abm-storm">🌧 Disparar Lluvia Extrema</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="abm-reset">↺ Reiniciar Cuenca</button>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <aside class="card">
+          <h3>Régimen de Planificación</h3>
+          <div class="tabs-bar" style="margin-bottom:0.9rem;">
+            <button type="button" class="tab-btn active" id="abm-mode-rigido">Mecanicista Rígido</button>
+            <button type="button" class="tab-btn" id="abm-mode-sistemico">Sistémico (MOT)</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label"><label for="abm-growth">Presión Demográfica</label><output id="o-abm-growth">60%</output></div>
+            <input type="range" id="abm-growth" min="15" max="100" value="60">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><label for="abm-studies">Estudios 1:2.000 & Suelo Legal</label><output id="o-abm-studies">25%</output></div>
+            <input type="range" id="abm-studies" min="0" max="100" value="25">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><label for="abm-care">Nodos de Red (Movilidad y Cuidado)</label><output id="o-abm-care">4</output></div>
+            <input type="range" id="abm-care" min="2" max="8" value="4">
+          </div>
+          <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; cursor:pointer; margin-top:0.5rem;">
+            <input type="checkbox" id="abm-show-net" checked> Mostrar Red de Movilidad y Cuidado
+          </label>
+          <p style="margin-top:0.9rem; font-size:0.8rem; color:var(--muted);">
+            <strong>Tip interactivo:</strong> Haz clic sobre cualquier celda del mapa para añadir <em>Infraestructura Verde / Parque Inundable</em> y mitigar la escorrentía local.
+          </p>
+        </aside>
+
+        <div>
+          <div class="metrics-bar">
+            <div class="metric-box"><div class="m-label">Urbano Formal</div><div class="m-val" id="abm-m-formal" style="color:var(--accent-2);">0</div></div>
+            <div class="metric-box"><div class="m-label">Informal en Amenaza</div><div class="m-val" id="abm-m-informal" style="color:var(--danger);">0</div></div>
+            <div class="metric-box"><div class="m-label">Pico Aguas Abajo</div><div class="m-val" id="abm-m-runoff" style="color:var(--warn);">0%</div></div>
+            <div class="metric-box"><div class="m-label">Accesibilidad Red</div><div class="m-val" id="abm-m-access" style="color:var(--accent);">0%</div></div>
+          </div>
+
+          <div class="viz-container">
+            <canvas id="abm-canvas" class="sim-canvas" width="840" height="470" style="cursor:crosshair;"></canvas>
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background:#0ea5e9;"></span>Cauce / Ronda Hídrica</span>
+              <span class="legend-item"><span class="swatch" style="background:rgba(245,158,11,0.45);"></span>Amenaza Alta POMCA</span>
+              <span class="legend-item"><span class="swatch" style="background:#38bdf8;"></span>Urbano Formal</span>
+              <span class="legend-item"><span class="swatch" style="background:#f87171;"></span>Informal Emergente</span>
+              <span class="legend-item"><span class="swatch" style="background:#10b981;"></span>Infraestructura Verde (SUDS)</span>
+              <span class="legend-item"><span class="swatch" style="background:#a78bfa; border-radius:50%;"></span>Nodos Movilidad/Cuidado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="img-lightbox" class="lightbox">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+      <strong style="font-size:0.9rem;">POT de Bogotá (Decreto 555 de 2021) — Modelo de Ocupación Territorial</strong>
+      <button type="button" id="close-lightbox" class="btn btn-secondary btn-sm">Cerrar ✕</button>
+    </div>
+    <img src="assets/pot-bogota-decreto-555-2021.jpg" alt="Infografía ampliada POT Bogotá Decreto 555 de 2021">
+  </dialog>
+
+  <footer>
+    <p><strong>Análisis Territorial y Modelación Sistémica Urbana para Regiones</strong> · Repositorio educativo abierto · Basado en Geels & Kemp, Dopfer, Ackoff, Kroes, Voinov & Bousquet y el marco normativo colombiano (Ley 388/97, Decretos 1076/15, 1077/15, 1232/20 y 555/21).</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="simulators.js"></script>
+</body>
+</html>
