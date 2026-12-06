@@ -379,3 +379,46 @@ table.data-table tbody th { background: transparent; }
   .inline-slider input[type="range"] { width: min(135px, 40vw); }
   #hero { overflow: hidden; }
 }
+
+/* ── Árbol MOT (POT Bogotá) ── */
+.mot-title { font-size: clamp(20px, 2vw, 28px); font-weight: 500; letter-spacing: -0.02em; margin: 0; color: #fff; }
+.mot-tree-box { padding: 18px 10px 6px; overflow-x: auto; }
+#mot-tree { min-width: 860px; }
+.mot-svg { display: block; width: 100%; height: auto; font-family: var(--font); }
+.mot-svg text { pointer-events: none; }
+.mt-root { fill: none; stroke-width: 1.1; opacity: .35; }
+.mt-spark { filter: drop-shadow(0 0 4px currentColor); opacity: .9; }
+.mt-bubble { animation: mt-float 4s ease-in-out infinite; transform-box: fill-box; }
+@keyframes mt-float { 50% { transform: translateY(-5px); } }
+.mt-trunk-line { stroke-width: 2.2; opacity: .75; filter: drop-shadow(0 0 4px rgba(110,150,255,.6)); }
+.mt-branch { fill: none; stroke-width: 2; opacity: .5; stroke-dasharray: 3 7; animation: mt-dash 1.4s linear infinite; transition: opacity .3s, stroke-width .3s; }
+.mt-flow { fill: none; stroke-width: 1.3; opacity: .16; transition: opacity .3s, stroke-width .3s; }
+@keyframes mt-dash { to { stroke-dashoffset: -20; } }
+.mt-rowline { stroke: rgba(150,175,255,.28); stroke-width: 1.4; }
+.mt-node { cursor: pointer; outline: none; }
+.mt-halo { opacity: 0; transition: opacity .3s; filter: blur(8px); }
+.mt-disc { fill: #0d1446; stroke-width: 1.6; transition: transform .3s; transform-box: fill-box; transform-origin: center; }
+.mt-ic { fill: none; stroke: #e6ecff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mt-nl { fill: #dfe6ff; font-size: 13px; font-weight: 600; }
+.mt-pill-n { fill: #fff; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.mt-pill-s { fill: #c7d4ff; font-size: 12px; font-weight: 500; }
+.mt-h { fill: #fff; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.mt-hs { font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.mt-lv-n { fill: #fff; font-size: 14px; font-weight: 700; }
+.mt-lv-s { fill: rgba(200,210,255,.6); font-size: 11.5px; }
+.mt-in { fill: rgba(220,228,255,.78); font-size: 11.5px; font-weight: 500; }
+.mt-big { fill: #fff; font-size: 34px; font-weight: 700; letter-spacing: -.03em; }
+.mt-dash { stroke: rgba(95,224,176,.45); stroke-dasharray: 2 4; }
+.mt-can, .mt-can-title, .mt-node { transition: opacity .35s; }
+.mt-can { cursor: pointer; }
+.mt-can .mt-plate { transition: filter .3s; }
+.mt-can:hover .mt-plate, .mt-can.on .mt-plate { filter: drop-shadow(0 0 14px rgba(110,160,255,.55)); }
+.mt-node:hover .mt-halo, .mt-node.on .mt-halo, .mt-node:focus-visible .mt-halo { opacity: .45; }
+.mt-node:hover .mt-disc, .mt-node.on .mt-disc { transform: scale(1.1); }
+/* foco: atenúa lo no relacionado */
+.mot-svg.is-focus .mt-can:not(.on), .mot-svg.is-focus .mt-can-title:not(.on), .mot-svg.is-focus .mt-node:not(.on) { opacity: .22; }
+.mot-svg.is-focus .mt-branch:not(.on) { opacity: .08; }
+.mot-svg.is-focus .mt-branch.on { opacity: 1; stroke-width: 2.6; }
+.mot-svg.is-focus .mt-flow.on { opacity: .95; stroke-width: 2.4; stroke-dasharray: 3 7; animation: mt-dash 1s linear infinite; filter: drop-shadow(0 0 4px currentColor); }
+@media (prefers-reduced-motion: reduce) { .mt-branch, .mt-bubble, .mot-svg .mt-flow.on { animation: none; } }
+.mt-in { paint-order: stroke; stroke: rgba(8, 12, 44, .9); stroke-width: 3px; stroke-linejoin: round; }

@@ -232,20 +232,19 @@
         <div class="sec-top" style="margin-bottom:14px;">
           <div>
             <p class="eyebrow" style="margin-bottom:6px;">Caso Real en Vivo · POT Bogotá (Decreto 555 / 2021)</p>
-            <h3 style="font-size:22px; font-weight:300; margin:0; color:#fff;">Centro de Comando · <strong style="color:var(--teal); font-weight:600;">Modelo de Ocupación Territorial (MOT)</strong></h3>
+            <h3 class="mot-title">Visión y estrategia del <strong>Modelo de Ocupación Territorial</strong></h3>
           </div>
           <div class="btn-row">
-            <button type="button" class="btn btn-sm" id="mot-reset-filter">Todos los flujos</button>
-            <button type="button" class="btn btn-sm" id="open-lightbox">Ver lámina original ↗</button>
+            <button type="button" class="btn btn-sm" id="mot-reset-filter">Ver todo</button>
           </div>
         </div>
 
-        <div class="stage-box">
-          <canvas id="mot-command-canvas" class="crisp-canvas" width="1220" height="470" style="cursor:pointer;"></canvas>
+        <div class="stage-box mot-tree-box">
+          <div id="mot-tree" role="img" aria-label="Árbol del POT de Bogotá: 37.909 aportes ciudadanos alimentan 6 retos y 11 políticas que se ramifican en integración multiescalar, movilidad descarbonizada y sistema del cuidado"></div>
         </div>
         <div class="hud-bar">
-          <span id="mot-callout" style="color:#fff;">Pasa o haz clic sobre cualquier fuente (izquierda) o pilar estratégico (derecha) para aislar su flujo en el MOT.</span>
-          <span class="mono" style="color:var(--teal);">DECRETO 555 / 2021 · FLUJO EN TIEMPO REAL</span>
+          <span id="mot-callout" style="color:#fff;">Pasa el cursor o toca un reto, una política o una de las tres copas para seguir su recorrido en el modelo.</span>
+          <span class="mono" style="color:var(--teal);">DECRETO 555 DE 2021</span>
         </div>
 
         <div class="mot-spark-grid">
@@ -622,5 +621,6 @@
   <script src="app.js"></script>
   <script src="simulators.js"></script>
   <script src="redesign.js"></script>
+  <script src="mot-tree.js"></script>
 </body>
 </html>
