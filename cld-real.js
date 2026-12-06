@@ -136,7 +136,7 @@
       // polaridad
       const [qx, qy] = qpt(c, 0.5);
       ctx.fillStyle = '#0b1035'; ctx.beginPath(); ctx.arc(qx, qy, 9, 0, 7); ctx.fill(); ctx.strokeStyle = s === '−' ? '#e66767' : '#8fb4ff'; ctx.lineWidth = 1.2; ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.font = '700 12px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, qx, qy + 0.5);
+      ctx.fillStyle = '#fff'; ctx.font = '700 12px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, qx, qy + 0.5);
       ctx.globalAlpha = 1;
     });
     // pulsos
@@ -173,8 +173,8 @@
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(q.bx, q.by, BW, BH, 10) : ctx.rect(q.bx, q.by, BW, BH); ctx.fill(); ctx.stroke();
       ctx.fillStyle = n.col; ctx.fillRect(q.bx, q.by + 8, 3, BH - 16);
       ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      ctx.fillStyle = '#fff'; ctx.font = '700 12.5px "IBM Plex Sans", sans-serif'; ctx.fillText(n.t, q.bx + 14, q.by + 18);
-      ctx.fillStyle = 'rgba(205,215,255,.8)'; ctx.font = '500 11px "IBM Plex Sans", sans-serif';
+      ctx.fillStyle = '#fff'; ctx.font = '700 12.5px "Plus Jakarta Sans", sans-serif'; ctx.fillText(n.t, q.bx + 14, q.by + 18);
+      ctx.fillStyle = 'rgba(205,215,255,.8)'; ctx.font = '500 11px "Plus Jakarta Sans", sans-serif';
       let v = n.v; while (ctx.measureText(v).width > BW - 24 && v.length > 8) v = v.slice(0, -2); if (v !== n.v) v = v.slice(0, -1) + '…';
       ctx.fillText(v, q.bx + 14, q.by + 33);
       n._box = [q.bx, q.by, BW, BH, x, y];
