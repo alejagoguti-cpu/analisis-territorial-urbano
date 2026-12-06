@@ -516,12 +516,12 @@
       ]
     },
     {
-      title: 'Fase 4: Modelación Sistémica Integrada',
+      title: 'Fase 4: Modelación Sistémica Integrada y Propuesta de Solución',
       desc: 'Síntesis causal y diseño participativo de puntos de palanca territoriales.',
       items: [
-        'Construir Diagrama de Bucle Causal (CLD) identificando bucles R y B.',
-        'Categorizar actores clave en la Matriz Poder–Interés (Voinov & Bousquet).',
-        'Validar escenarios con los simuladores de la Sección 6.1 (Trade-off) y 6.2 (ABM).'
+        'Construir Diagramas de Bucle Causal (CLD) siguiendo a Daniel Kim, Jan Adamowski e Irène Pluchinotta, identificando bucles reforzadores (R) y balanceadores (B).',
+        'Mapeo de Actores (Modelling with Stakeholders de Alexey Voinov y François Bousquet): matriz Poder–Interés y puntos de palanca (leverage points).',
+        'Validar escenarios con los simuladores de la Sección 6.1 (Trade-off de Kroes / Desacople de Ackoff) y 6.2 (Simulación compleja ABM y Redes).'
       ]
     }
   ];
