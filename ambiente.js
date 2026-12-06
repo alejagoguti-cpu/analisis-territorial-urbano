@@ -34,9 +34,9 @@
         const x = p.x + ox * par * 10, y = ((p.y - sy * par * 0.15) % (H + 20) + H + 20) % (H + 20) - 10 + oy * par * 10;
         const a = (0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t / 900 + p.ph))) * (0.35 + p.z * 0.65);
         const r = 0.6 + p.z * 1.4;
-        ctx.fillStyle = `rgba(150, 200, 255, ${a})`;
+        ctx.fillStyle = `rgba(212, 242, 120, ${a * 0.8})`;
         ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.fill();
-        if (p.z > 0.85) { ctx.fillStyle = `rgba(80, 160, 255, ${a * 0.25})`; ctx.beginPath(); ctx.arc(x, y, r * 4, 0, 6.29); ctx.fill(); }
+        if (p.z > 0.85) { ctx.fillStyle = `rgba(190, 235, 90, ${a * 0.2})`; ctx.beginPath(); ctx.arc(x, y, r * 4, 0, 6.29); ctx.fill(); }
       }
     }
     requestAnimationFrame(tick);

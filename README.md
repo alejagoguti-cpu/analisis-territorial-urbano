@@ -3,7 +3,6 @@
 ### Construcción responsable y sostenible
 
 [![GitHub Pages](https://img.shields.io/badge/Demo_Interactiva-GitHub_Pages-2dd4bf?style=for-the-badge)](https://alejagoguti-cpu.github.io/analisis-territorial-urbano/)
-[![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-38bdf8?style=for-the-badge)](LICENSE)
 
 Plataforma web interactiva y guía metodológica para el **Análisis Territorial y la Modelación Sistémica Urbana en Colombia**, enfocada en la articulación entre el sistema sociotécnico real, la cascada normativa (**POMCA → POT/PBOT/EOT → Estudios Detallados 1:2.000**), el diagnóstico de desacoples (*mismatch*) y la simulación dinámica y compleja.
 
@@ -41,10 +40,6 @@ analisis-territorial-urbano/
 │   └── pot-bogota-decreto-555-2021.jpg # Infografía MOT — POT Bogotá (Decreto 555 de 2021)
 ├── docs/
 │   └── guia-analisis-territorial.md    # Guía metodológica completa (Secciones 1 a 6 desarrolladas)
-├── LICENSE
 └── README.md
 ```
 
-## Licencia
-
-Distribuido bajo licencia [MIT](LICENSE) para uso académico, docente y de investigación territorial.
