@@ -48,7 +48,7 @@
   let map = null, basemaps = {}, layerGroups = {}, highlightGroup = null, SUBS = null;
   let activeBasemap = 'sat';
   const initHash = location.hash.replace('#', '');
-  let view = ['01', '02', '03', '04'].includes(initHash) ? initHash : '03';
+  let view = ['01', '02', '03', '04'].includes(initHash) ? initHash : 'panel';
   let activeLayers = [];
   let selectedId = null;
   let searchQ = '';
@@ -59,11 +59,12 @@
 
       <header class="nx-top glass-panel">
         <div class="nx-top-left">
-          <button type="button" class="nx-logo" data-nav="03">${IC.logo}<span>NEXO</span></button>
+          <button type="button" class="nx-logo" data-nav="panel">${IC.logo}<span>NEXO</span></button>
           <span class="nx-vsep"></span>
           <span class="nx-loc">Observatorio Urbano · Bogotá POT 555</span>
         </div>
         <nav class="nx-top-nav" aria-label="Subsistemas">
+          <button type="button" data-nav="panel">Panel</button>
           <button type="button" data-nav="01">01 Hídrico</button>
           <button type="button" data-nav="02">02 Suelo</button>
           <button type="button" data-nav="03">03 Movilidad</button>
@@ -78,12 +79,14 @@
       </header>
 
       <aside class="nx-rail glass-panel" aria-label="Accesos rápidos">
-        <a href="index.html#plataforma" class="nx-rbtn" title="Volver a la landing">${IC.home}</a>
+        <button type="button" class="nx-rbtn" data-nav="panel" title="Panel de subsistemas">${IC.home}</button>
         <button type="button" class="nx-rbtn" data-nav="01" title="01 Físico-Hídrico">${IC.water}</button>
         <button type="button" class="nx-rbtn" data-nav="02" title="02 Uso del Suelo">${IC.layers}</button>
         <button type="button" class="nx-rbtn" data-nav="03" title="03 Movilidad">${IC.train}</button>
         <button type="button" class="nx-rbtn" data-nav="04" title="04 Gobernanza">${IC.nodes}</button>
       </aside>
+
+      <section class="nx-panel-overlay" id="nx-panel-overlay" aria-label="Panel de cuatro subsistemas"></section>
 
       <div class="nx-layers-float glass-panel" id="nx-layers-float">
         <button type="button" class="nx-lf-head" id="nx-lf-toggle">
@@ -438,14 +441,73 @@
     });
   }
 
+  function renderPanelGrid() {
+    const ov = document.getElementById('nx-panel-overlay');
+    if (!ov || !SUBS) return;
+    const badges = { '01': 'Seguimiento · POMCA', '02': 'Planificación · POT', '03': 'Red Multimodal', '04': 'Sistema del Cuidado' };
+    const ctas = { '01': 'Explorar cuencas', '02': 'Explorar usos del suelo', '03': 'Explorar movilidad', '04': 'Explorar gobernanza' };
+
+    ov.innerHTML = `
+      <div class="nx-panel-inner glass-panel">
+        <div class="nx-panel-hero">
+          <div>
+            <h1>El territorio, <strong>conectado.</strong></h1>
+            <p>Cuatro subsistemas reales del POT Decreto 555 de 2021 sobre Bogotá. Selecciona una tarjeta para explorar.</p>
+          </div>
+          <span class="nx-panel-hint mono">Panel de Subsistemas ↗</span>
+        </div>
+        <div class="nx-grid-2x2">
+          ${['01', '02', '03', '04'].map((c) => {
+            const s = SUBS[c];
+            return `
+              <button type="button" class="nx-pcard" data-open="${c}">
+                <div class="nx-pcard-top">
+                  <div class="nx-pcard-id">
+                    <span class="nx-pcard-ic">${s.icon}</span>
+                    <div><span class="nx-pcard-code mono">${s.code}</span><h3>${s.name}</h3></div>
+                  </div>
+                  <span class="nx-pcard-badge">${badges[c]}</span>
+                </div>
+                <p class="nx-pcard-desc">${s.subtitle}</p>
+                <div class="nx-pcard-kpis">
+                  <div><b>${s.kpis[0].v}</b><span>${s.kpis[0].l}</span></div>
+                  <div><b style="color:var(--sky);">${s.kpis[1].v}</b><span>${s.kpis[1].l}</span></div>
+                </div>
+                <div class="nx-pcard-foot"><span>${ctas[c]}</span><span>↗</span></div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    ov.querySelectorAll('[data-open]').forEach((card) => {
+      card.addEventListener('mouseenter', () => {
+        activeLayers = [...SUBS[card.dataset.open].defaultLayers];
+        applyLayersToMap();
+      });
+      card.addEventListener('click', () => setView(card.dataset.open));
+    });
+  }
+
   function setView(next) {
-    if (!SUBS[next]) return;
+    if (next !== 'panel' && !SUBS[next]) return;
     view = next;
     selectedId = null;
     searchQ = '';
     highlightRow(null);
+    document.body.classList.toggle('is-panel', view === 'panel');
+    root.querySelectorAll('[data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === view));
+    history.replaceState(null, '', view === 'panel' ? '#panel' : `#${view}`);
+
+    if (view === 'panel') {
+      activeLayers = ['suelo', 'upl', 'eep'];
+      applyLayersToMap();
+      map?.flyTo([4.648, -74.085], 11.4, { duration: 0.7 });
+      return;
+    }
+
     activeLayers = [...SUBS[view].defaultLayers];
-    history.replaceState(null, '', `#${view}`);
     applyLayersToMap();
     syncLayersUI();
     renderInspector();
@@ -478,9 +540,7 @@
   load().then((d) => {
     SUBS = buildSubs(d);
     buildLeafletLayers(d);
-    activeLayers = [...SUBS[view].defaultLayers];
-    applyLayersToMap();
-    syncLayersUI();
-    renderInspector();
+    renderPanelGrid();
+    setView(view);
   });
 })();
