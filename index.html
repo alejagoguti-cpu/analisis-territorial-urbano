@@ -85,6 +85,10 @@
         <p class="subline" style="margin:10px auto 0;">Pasa el cursor sobre cualquier carta para elevarla o haz clic para saltar directo a su módulo interactivo.</p>
       </div>
 
+      <div class="duo">
+        <p class="lead">La ingeniería civil tradicional ha abordado el desarrollo urbano desde una perspectiva <b>mecanicista y fragmentada</b>, concibiendo la infraestructura como artefactos físicos independientes que resuelven problemas operativos puntuales.</p>
+        <p class="lead">Las dinámicas contemporáneas muestran que las ciudades son <b>sistemas sociotécnicos complejos y adaptativos</b>: interactúan estructuras biofísicas, redes de infraestructura, actores sociales intencionados y reglas normativas que gobiernan el comportamiento individual y colectivo.</p>
+      </div>
       <div class="card-fan" id="layer-deck">
         <a href="#normativa" class="iso-card" data-card="0" style="--c:#38bdf8; --rot:-11deg; --ty:24px; --z:1;">
           <div class="iso-card-top"><span>01</span><span>CUENCA</span></div>
@@ -207,7 +211,16 @@
         <button type="button" class="btn btn-sm" data-open-doc="doc-sec-1">Fundamento Doctoral ↗</button>
       </div>
 
-      <div class="mode-bar">
+      <div class="lay">
+<aside class="txt">
+  <p class="txt-kicker">La ciudad como sistema sociotécnico</p>
+  <div class="txt-item"><h4>El sistema real</h4><p>Entidad biológica, física, social e institucional en constante evolución. Para <b>Geels y Kemp</b>, tecnología, ciencia, regulaciones, prácticas y redes culturales se co-estructuran. Para <b>Dopfer</b> (<i>Homo sapiens oeconomicus</i>), los habitantes crean y usan reglas, y adaptan sus patrones de acción.</p></div>
+  <div class="txt-item"><h4>El modelo diseñado</h4><p>Toda abstracción, modelo matemático o instrumento regulatorio construido para diagnosticar, predecir o intervenir. Como argumentan <b>Ackoff y Kroes</b>, los modelos no son la realidad: un modelo hidráulico 2D, un POT o un decreto son construcciones con un propósito.</p></div>
+  <div class="txt-item"><h4>El desacople (mismatch)</h4><p>La patología central de la planificación en Colombia: modelos rígidos impuestos sobre un sistema complejo generan patrones emergentes no deseados, como asentamientos en zonas de amenaza, congestión o degradación de rondas hídricas.</p></div>
+  <p class="txt-foot">Cambia el modo sobre el diagrama y mueve la rigidez para ver el desacople.</p>
+</aside>
+<div class="vis">
+<div class="mode-bar">
         <div class="mode-pills" id="epist-modes">
           <button type="button" class="mode-btn active" data-mode="real" style="--c:#2dd4bf;"><i></i>Sistema Real (Geels · Dopfer)</button>
           <button type="button" class="mode-btn" data-mode="model" style="--c:#38bdf8;"><i></i>Modelo Diseñado (Ackoff · Kroes)</button>
@@ -227,6 +240,8 @@
         <span id="epist-node-callout" style="color:#fff;">Pasa o haz clic en cualquier nodo para inspeccionar su función en la red sociotécnica.</span>
         <span id="epist-mode-badge" style="color:var(--teal);">SISTEMA REAL · CO-EVOLUCIÓN</span>
       </div>
+</div>
+</div>
 
       <div class="mot-command-wrap">
         <div class="sec-top" style="margin-bottom:14px;">
@@ -239,6 +254,10 @@
           </div>
         </div>
 
+        <div class="duo">
+          <p class="lead">El POT de Bogotá (<b>Decreto 555 de 2021</b>) es un caso real de modelo diseñado: se formuló con <b>37.909 aportes ciudadanos</b> en cabildos abiertos y se organiza en 6 retos estratégicos y 11 políticas de largo plazo.</p>
+          <p class="lead">Léelo como un árbol: la participación es la raíz, los retos y políticas son el tronco, y el territorio se ordena en tres copas: <b>integración multiescalar</b>, <b>movilidad descarbonizada</b> y <b>sistema del cuidado</b>.</p>
+        </div>
         <div class="stage-box mot-tree-box">
           <div id="mot-tree" role="img" aria-label="Árbol del POT de Bogotá: 37.909 aportes ciudadanos alimentan 6 retos y 11 políticas que se ramifican en integración multiescalar, movilidad descarbonizada y sistema del cuidado"></div>
         </div>
@@ -247,6 +266,11 @@
           <span class="mono" style="color:var(--teal);">DECRETO 555 DE 2021</span>
         </div>
 
+        <div class="trio">
+          <div class="trio-item" style="--c:#5fe0b0"><h4>Integración multiescalar</h4><p>Articula la escala regional (estructura ecológica y agua), la distrital (sistemas estructurantes) y la local, con 33 Unidades de Planeamiento Local.</p></div>
+          <div class="trio-item" style="--c:#6ea8ff"><h4>Movilidad descarbonizada</h4><p>Red estructurante de metro, trenes regionales, cables aéreos y corredores peatonales que conecta vivienda, empleo y servicios.</p></div>
+          <div class="trio-item" style="--c:#ff8f7a"><h4>Sistema del cuidado</h4><p>Manzanas del cuidado con servicios sociales cercanos que reducen la carga de trabajo de cuidado no remunerado.</p></div>
+        </div>
         <div class="mot-spark-grid">
           <div class="mot-spark-item">
             <small>Participación Ciudadana</small>
@@ -282,7 +306,9 @@
         <button type="button" class="btn btn-sm" data-open-doc="doc-sec-2">Decretos 1076 / 1077 / 1232 ↗</button>
       </div>
 
-      <div class="mode-bar">
+      <div class="lay rev">
+<div class="vis">
+<div class="mode-bar">
         <div class="inline-slider">
           <label for="scale-slider">ZOOM ESCALA</label>
           <input type="range" id="scale-slider" min="0" max="100" value="12" style="width:180px;">
@@ -309,6 +335,15 @@
         <span id="lens-readout" style="color:#fff;">ESCALA 1:25.000 · POMCA (CAR)</span>
       </div>
       <p id="scale-desc" class="subline" style="font-size:13.5px; margin-top:4px;"></p>
+</div>
+<aside class="txt">
+  <p class="txt-kicker">Cascada normativa en Colombia</p>
+  <div class="txt-item"><h4>1 · Regional y ambiental</h4><p><b>POMCA</b> (Decreto 1076 de 2015; Ley 388 de 1997, art. 10), elaborado por la CAR a escala <b>1:25.000</b>. Es determinante de superior jerarquía: zonificación ambiental, componente programático y gestión del riesgo.</p></div>
+  <div class="txt-item"><h4>2 · Municipal</h4><p><b>POT</b> (más de 100.000 hab.), <b>PBOT</b> (30.001 a 100.000) o <b>EOT</b> (menos de 30.000), según la Ley 388 de 1997 y los Decretos 1077 de 2015 y 1232 de 2020. Clasifica el suelo y define la Estructura Ecológica Principal.</p></div>
+  <div class="txt-item"><h4>3 · Operativo y detallado</h4><p>Estudios de riesgo a <b>1:5.000 o 1:2.000</b> (Decreto 1077 de 2015, compilatorio del 1807 de 2014) para calificar el riesgo como mitigable o no mitigable y habilitar licencias u obras.</p></div>
+  <p class="txt-foot">Arrastra el zoom de escala y la población municipal para ver qué instrumento aplica.</p>
+</aside>
+</div>
     </section>
 
     <!-- 04 PIPELINE DE 4 FASES & RADAR DE ACTORES (CERO CAJAS) -->
@@ -358,6 +393,10 @@
         </div>
       </div>
 
+      <div class="duo">
+        <p class="lead">Para sistematizar los hallazgos del trabajo de campo, cada estudiante diligencia esta matriz adaptada a su municipio: qué <b>modelo diseñado</b> se aplica a cada subsistema, con qué <b>instrumento legal</b> y desde qué <b>fuente y escala</b> de datos.</p>
+        <p class="lead">La última columna es la clave del análisis: el <b>desacople sistémico</b> detectado entre lo que el modelo supone y lo que el territorio real hace. Puedes agregar hallazgos propios y exportarlos a CSV.</p>
+      </div>
       <div class="toolbar">
         <div style="display:flex; gap:14px; flex-wrap:wrap;">
           <input type="search" id="matrix-search" class="field" placeholder="Buscar modelo, norma o desacople..." aria-label="Buscar">
@@ -421,7 +460,17 @@
         </div>
       </div>
 
-      <div class="stage-box">
+      <div class="lay">
+<aside class="txt">
+  <p class="txt-kicker">Diagramas de bucle causal</p>
+  <div class="txt-item"><h4>Variables</h4><p>Magnitudes que pueden aumentar o disminuir: superficie impermeable, volumen de escorrentía, capacidad hidráulica del cauce, inversión municipal en mitigación.</p></div>
+  <div class="txt-item"><h4>Polaridades</h4><p>Una flecha <b>(+)</b> indica que ambas variables se mueven en la misma dirección. Una flecha <b>(−)</b> indica una relación inversa.</p></div>
+  <div class="txt-item"><h4>Bucles</h4><p><b>Reforzador (R)</b>: número par de relaciones negativas; amplifica hasta el crecimiento o el colapso. <b>Balanceador (B)</b>: número impar; se autorregula y busca equilibrio.</p></div>
+  <div class="txt-item"><h4>El ciclo de impermeabilización</h4><p>Más suelo urbano → más impermeabilización → mayor caudal pico → se supera el cauce → más inundaciones. Canalizar acelera el agua y transfiere el pico aguas abajo, a los municipios vecinos de la misma cuenca.</p></div>
+  
+</aside>
+<div class="vis">
+<div class="stage-box">
         <canvas id="cld-canvas" class="crisp-canvas" width="1180" height="460" style="cursor:pointer;"></canvas>
       </div>
       <div class="hud-bar">
@@ -433,6 +482,8 @@
         </div>
         <span id="cld-status-text" style="color:#fff;">MODO: MECANICISTA (TRANSFERENCIA AGUAS ABAJO)</span>
       </div>
+</div>
+</div>
     </section>
 
     <!-- 06.1 SIMULADOR CENTRALIZADO (HUD LIMPIO SIN CAJAS) -->
@@ -464,10 +515,21 @@
         <div id="s61-diagnosis" style="flex:1; min-width:260px; font-size:12.5px; color:var(--text-2); border-left:2px solid var(--amber); padding-left:14px; align-self:center;"></div>
       </div>
 
-      <div class="grid-2">
+      <div class="lay rev">
+<div class="vis">
+<div class="grid-2">
         <div class="stage-box"><canvas id="tradeoff-canvas" class="crisp-canvas" width="460" height="310"></canvas></div>
         <div class="stage-box"><canvas id="trajectory-canvas" class="crisp-canvas" width="460" height="310"></canvas></div>
       </div>
+</div>
+<aside class="txt">
+  <p class="txt-kicker">Modelos centralizados</p>
+  <div class="txt-item"><h4>Trade-off (Kroes)</h4><p>Todo diseño de ingeniería negocia objetivos en conflicto: maximizar la eficiencia del suelo reduce la resiliencia hídrica. La frontera de Pareto muestra el mejor equilibrio posible para cada combinación de políticas.</p></div>
+  <div class="txt-item"><h4>Desacople por conflicto (Ackoff)</h4><p>Cuando el plan optimiza una sola parte del sistema, el conjunto empeora. El indicador de desacople mide la distancia entre lo que el POT prevé y lo que el territorio hace.</p></div>
+  <div class="txt-item"><h4>Cómo usarlo</h4><p>Mueve las cuatro palancas de política (impermeabilización, SUDS, estudios 1:2.000 y gobernanza) y observa la trayectoria del sistema a 12 años.</p></div>
+  
+</aside>
+</div>
     </section>
 
     <!-- 06.2 SIMULADOR COMPLEJO ABM & REDES A PANTALLA ANCHA -->
@@ -500,7 +562,16 @@
         <div><span>Accesibilidad Red</span><b id="abm-m-access" style="color:var(--teal);">0%</b></div>
       </div>
 
-      <div class="stage-box">
+      <div class="lay">
+<aside class="txt">
+  <p class="txt-kicker">Simulación compleja</p>
+  <div class="txt-item"><h4>Agentes</h4><p>Cada hogar es un agente que decide dónde ubicarse según presión demográfica y acceso. Sin estudios 1:2.000 el suelo legal se bloquea y la ocupación informal avanza sobre la amenaza.</p></div>
+  <div class="txt-item"><h4>Cuenca</h4><p>La lluvia extrema escurre por el cauce. El enfoque mecanicista canaliza y empuja el pico aguas abajo; el sistémico lo retiene con infraestructura verde.</p></div>
+  <div class="txt-item"><h4>Redes</h4><p>Los nodos de la red de movilidad y cuidado definen la accesibilidad: donde aparecen servicios, aparece ciudad formal.</p></div>
+  <p class="txt-foot">Haz clic sobre el mapa para sembrar un parque inundable (SUDS).</p>
+</aside>
+<div class="vis">
+<div class="stage-box">
         <canvas id="abm-canvas" class="crisp-canvas" width="840" height="460" style="cursor:crosshair;"></canvas>
       </div>
       <div class="hud-bar">
@@ -514,6 +585,8 @@
         </div>
         <span>CLIC SOBRE EL MAPA = SEMBRAR PARQUE INUNDABLE (SUDS)</span>
       </div>
+</div>
+</div>
     </section>
   </main>
 
