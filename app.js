@@ -111,8 +111,8 @@
     const realNodes = [
       { id: 'agua', label: 'Cuenca y Agua', sub: 'Biofísico', color: '#38bdf8', rx: 210, ry: 155, info: 'Cuenca y Agua: hidrología variable y rondas naturales en evolución continua.' },
       { id: 'eco', label: 'Ecosistemas', sub: 'Biofísico', color: '#2dd4bf', rx: 370, ry: 310, info: 'Ecosistemas: estructura ecológica y recarga hídrica que amortiguan crecientes.' },
-      { id: 'hab', label: 'Habitantes (Dopfer)', sub: 'Reglas adaptativas', color: '#a78bfa', rx: 600, ry: 145, info: 'Homo sapiens oeconomicus (Dopfer): ciudadanos creadores y usuarios de reglas adaptativas.' },
-      { id: 'auto', label: 'Autoconstrucción', sub: 'Dinámica social', color: '#a78bfa', rx: 785, ry: 305, info: 'Autoconstrucción: respuesta real del sistema social para satisfacer vivienda y acceso.' },
+      { id: 'hab', label: 'Habitantes (Dopfer)', sub: 'Reglas adaptativas', color: '#60a5fa', rx: 600, ry: 145, info: 'Homo sapiens oeconomicus (Dopfer): ciudadanos creadores y usuarios de reglas adaptativas.' },
+      { id: 'auto', label: 'Autoconstrucción', sub: 'Dinámica social', color: '#60a5fa', rx: 785, ry: 305, info: 'Autoconstrucción: respuesta real del sistema social para satisfacer vivienda y acceso.' },
       { id: 'cult', label: 'Cultura y Prácticas', sub: 'Geels & Kemp', color: '#2dd4bf', rx: 970, ry: 165, info: 'Innovación Multinivel (Geels & Kemp): co-evolución entre tecnología, prácticas sociales y territorio.' }
     ];
     realNodes.forEach((n) => { n.x = n.rx; n.y = n.ry; n.phase = Math.random() * Math.PI * 2; });
@@ -330,7 +330,7 @@
       { id: 'pomca', label: 'POMCA CUENCA', sub: 'Determinante 1:25k', y: 118, col: '#2dd4bf', to: ['multi'], desc: 'Estructura ecológica regional y determinantes hídricas de cuenca incorporadas al modelo.' },
       { id: 'resil', label: 'RESILIENCIA', sub: 'Reto ambiental', y: 172, col: '#34d399', to: ['multi', 'mov'], desc: 'Adaptación climática, reverdecimiento urbano y protección de rondas hídricas.' },
       { id: 'habitat', label: 'HÁBITAT', sub: 'Suelo sostenible', y: 226, col: '#60a5fa', to: ['multi', 'cuidado'], desc: 'Vivienda digna, densificación equilibrada y mejoramiento integral de barrios.' },
-      { id: 'genero', label: 'EQUIDAD GÉNERO', sub: 'Política cuidado', y: 280, col: '#a78bfa', to: ['cuidado'], desc: 'Reducción de la sobrecarga de trabajo de cuidado no remunerado mediante proximidad.' },
+      { id: 'genero', label: 'EQUIDAD GÉNERO', sub: 'Política cuidado', y: 280, col: '#60a5fa', to: ['cuidado'], desc: 'Reducción de la sobrecarga de trabajo de cuidado no remunerado mediante proximidad.' },
       { id: 'econ', label: 'REACTIVACIÓN', sub: 'Reto económico', y: 334, col: '#f59e0b', to: ['mov', 'multi'], desc: 'Productividad regional conectada mediante corredores férreos y logísticos.' },
       { id: 'gob', label: 'GOBERNANZA', sub: 'Región + UPL', y: 388, col: '#ff5a36', to: ['multi', 'cuidado'], desc: 'Articulación institucional entre región metropolitana, distrito y 33 Unidades de Planeamiento Local.' }
     ];
@@ -641,7 +641,7 @@
     { name: 'Alcaldía / POT', x: 86, y: 69, color: '#38bdf8', role: 'Alto Poder · Articulador', detail: 'Adopta el POT y licencia. Palanca: presupuesto prioritario para SUDS y estudios detallados.' },
     { name: 'Constructores', x: 74, y: 54, color: '#f59e0b', role: 'Alto Poder · Interés Medio', detail: 'Impulsan oferta formal. Palanca: cargas urbanísticas vinculadas a drenaje sostenible.' },
     { name: 'Comunidades', x: 24, y: 88, color: '#ff5a36', role: 'Bajo Poder · Máximo Interés', detail: 'Sufren inundaciones y exclusión. Palanca: cabildos abiertos y reasentamiento concertado.' },
-    { name: 'Consejo de Cuenca', x: 42, y: 74, color: '#a78bfa', role: 'Poder Moderado · Alto Interés', detail: 'Vigilancia socioambiental. Palanca: mediación participativa (Voinov & Bousquet).' },
+    { name: 'Consejo de Cuenca', x: 42, y: 74, color: '#60a5fa', role: 'Poder Moderado · Alto Interés', detail: 'Vigilancia socioambiental. Palanca: mediación participativa (Voinov & Bousquet).' },
     { name: 'Academia', x: 35, y: 40, color: '#94a3b8', role: 'Soporte Técnico', detail: 'Aporta modelación hidráulica, CLD y simulaciones ABM independientes.' }
   ];
 

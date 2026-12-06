@@ -100,7 +100,7 @@
 
   // ── RAÍCES: 37.909 aportes ──
   el('ellipse', { cx: CX, cy: H, rx: 360, ry: 150, fill: 'url(#mt-root)' }, gRoots);
-  const rootCols = ['#5fe0b0', '#6ea8ff', '#9b8cff', '#ff8f7a', '#ffb547', '#7cc4ff'];
+  const rootCols = ['#5fe0b0', '#6ea8ff', '#6cc4ff', '#ff8f7a', '#ffb547', '#7cc4ff'];
   for (let i = 0; i < 26; i++) {
     const t = i / 25;
     const x0 = CX - 340 + t * 680 + Math.sin(i * 1.7) * 14;
@@ -124,7 +124,7 @@
   });
 
   // ── TRONCO ──
-  const trunkCols = ['#5fe0b0', '#5fe0b0', '#6ea8ff', '#6ea8ff', '#9b8cff', '#6ea8ff', '#ff8f7a', '#ff8f7a'];
+  const trunkCols = ['#5fe0b0', '#5fe0b0', '#6ea8ff', '#6ea8ff', '#6cc4ff', '#6ea8ff', '#ff8f7a', '#ff8f7a'];
   const trunkTop = 420;
   trunkCols.forEach((col, i) => {
     const x = CX - 21 + i * 6;

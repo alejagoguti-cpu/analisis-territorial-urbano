@@ -41,7 +41,7 @@
       u.cx = x; u.cy = y; u.area = ringArea(r);
     });
     // metro: colores por línea
-    const MC = ['#ffb547', '#ff6b5a', '#6ea8ff', '#9b8cff', '#5fe0b0', '#ff8fd0', '#7cc4ff'];
+    const MC = ['#ffb547', '#ff6b5a', '#3d8bff', '#5fe0b0', '#ffe066', '#7fe7ff', '#ff9e6b'];
     C.metro.forEach((m, i) => { m.col = /Línea metro 1/.test(m.n) ? '#ffb547' : MC[(i + 1) % MC.length]; m.len = m.g.reduce((a, l) => a + lineLen(l), 0); });
   }
 

@@ -67,7 +67,7 @@
       esc: { p: at(0.42), t: 'Caudal pico de escorrentía', v: `Río Tunjuelito: ${fmt(L / 1000, 1)} km de cauce en el encuadre`, col: '#d95926' },
       cap: { p: at(0.62), t: 'Superación de capacidad del cauce', v: `Amenaza a ≤ 600 m del Tunjuelito: ${fmt(amzNear(C.rios.filter((r) => /Tunjuel/.test(r.n)).flatMap((r) => r.g)))} ha`, col: '#d95926' },
       inu: { p: big.c, t: 'Inundaciones locales', v: `Mancha de amenaza cat. 3: ${fmt(big.a / 1e4, 1)} ha (POT)`, col: '#e66767' },
-      inv: { p: at(0.8), t: 'Inversión en canalización rígida', v: 'Rectifica y reviste el cauce', col: '#9085e9', alt: { p: hum.c, t: 'Infraestructura verde (SUDS)', v: `${hum.h.n}: ${fmt(hum.a / 1e4, 1)} ha`, col: '#199e70' } },
+      inv: { p: at(0.8), t: 'Inversión en canalización rígida', v: 'Rectifica y reviste el cauce', col: '#5aa9ff', alt: { p: hum.c, t: 'Infraestructura verde (SUDS)', v: `${hum.h.n}: ${fmt(hum.a / 1e4, 1)} ha`, col: '#199e70' } },
       vel: { p: at(0.93), t: 'Velocidad de tránsito del flujo', v: `Entrega al río Bogotá`, col: '#c98500' },
       aba: { p: aguasAbajo, t: 'Inundaciones aguas abajo', v: `Amenaza a ≤ 600 m del río Bogotá: ${fmt(amzNear(C.rios.find((r) => r.n === 'Río Bogotá').g))} ha`, col: '#e66767' },
     };
