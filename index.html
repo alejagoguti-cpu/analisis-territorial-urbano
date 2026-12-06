@@ -32,7 +32,6 @@
       <a href="#plataforma">Plataforma</a>
     </nav>
     <div class="top-right">
-      <button type="button" class="nav-ghost" data-open-doc="doc-sec-1">Documento Doctoral</button>
       <a href="#sim-complejo" class="nav-cta">Simular ↗</a>
     </div>
     <div id="scroll-line"></div>
@@ -50,7 +49,6 @@
       <div class="btn-row">
         <a href="#capas" class="btn btn-white">Explorar las 6 Capas ↓</a>
         <a href="#sim-complejo" class="btn">Simulador ABM</a>
-        <button type="button" class="btn" data-open-doc="doc-sec-1">Leer Documento Doctoral</button>
       </div>
       <div class="hero-metrics">
         <div class="hm-item"><b>06</b><span>Capas acopladas</span></div>
@@ -231,7 +229,6 @@
           <p class="eyebrow">01 · Fundamentos Epistemológicos</p>
           <h2>Red viva vs. <strong>modelo diseñado</strong></h2>
         </div>
-        <button type="button" class="btn btn-sm" data-open-doc="doc-sec-1">Fundamento Doctoral ↗</button>
       </div>
 
       <div class="lay">
@@ -255,6 +252,12 @@
           <input type="range" id="epist-rig-slider" min="0" max="100" value="65">
           <output id="epist-rig-out">65%</output>
         </div>
+        <div class="red-metricas" id="red-metricas" aria-live="polite">
+          <span><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M11 7l-5 9M13 7l5 9M7 18h10"/></svg><b id="rm-n">9</b><small>nodos</small></span>
+          <span><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg><b id="rm-m">14</b><small>vínculos</small></span>
+          <span><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><b id="rm-d">0,39</b><small>densidad</small></span>
+          <span id="rm-cbox"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><b id="rm-c">1</b><small>componente</small></span>
+        </div>
       </div>
 
       <div class="stage-box">
@@ -265,10 +268,10 @@
         <span id="epist-mode-badge" style="color:var(--teal);">SISTEMA REAL · CO-EVOLUCIÓN</span>
       </div>
       <div class="red-conv" aria-label="Convenciones de la red">
-        <h4>Convenciones de la red</h4>
-        <div><h5>Tamaño · grado + intermediación</h5><span class="cv"><i class="n n3"></i>Alta (≥ 4)</span><span class="cv"><i class="n n2"></i>Media (2–3)</span><span class="cv"><i class="n n1"></i>Baja (1)</span></div>
+        <h4>Convenciones<br>de la red</h4>
+        <div><h5>Tamaño · grado +<br>intermediación</h5><span class="cv"><i class="n n3"></i>Alta (≥ 4)</span><span class="cv"><i class="n n2"></i>Media (2–3)</span><span class="cv"><i class="n n1"></i>Baja (1)</span></div>
         <div><h5>Tipo de conexión</h5><span class="cv"><i class="ln lp"></i>Vínculo principal</span><span class="cv"><i class="ln ls"></i>Vínculo secundario</span><span class="cv"><i class="ln lv"></i>Vínculo potencial</span><span class="cv"><i class="ln lx"></i>Desacople</span></div>
-        <div><h5>Categoría del sistema</h5><span class="cv"><i class="d" style="background:#d4f25c"></i>Socio-territorial</span><span class="cv"><i class="d" style="background:#5fd4b0"></i>Ecológico</span><span class="cv"><i class="d" style="background:#dfe8e2"></i>Infraestructura</span><span class="cv"><i class="d" style="background:#9aa7a0"></i>Institucional</span></div>
+        <div><h5>Categoría del sistema</h5><span class="cv"><i class="d" style="background:#d4f25c"></i>Socio-territorial</span><span class="cv"><i class="d" style="background:#5fd4b0"></i>Ecológico</span><span class="cv"><i class="d" style="background:#cfe9e4"></i>Infraestructura</span><span class="cv"><i class="d" style="background:#9aa7a0"></i>Institucional</span></div>
         <div><h5>Contexto real</h5><span class="cv"><i class="ar eep"></i>Estructura Ecológica Principal</span><span class="cv"><i class="ar lim"></i>Límite de suelo urbano</span><span class="cv"><i class="ar sat"></i>Imagen satelital de Bogotá</span></div>
       </div>
 </div>
@@ -334,7 +337,6 @@
           <p class="eyebrow">02 · Marco Normativo en Colombia</p>
           <h2>Lente cartográfico <strong>1:25.000 → 1:2.000</strong></h2>
         </div>
-        <button type="button" class="btn btn-sm" data-open-doc="doc-sec-2">Decretos 1076 / 1077 / 1232 ↗</button>
       </div>
 
       <div class="lay rev">
@@ -385,7 +387,6 @@
           <p class="eyebrow">03 · Proyecto 4 Fases & Gobernanza</p>
           <h2>Pipeline territorial y <strong>mapa de actores</strong></h2>
         </div>
-        <button type="button" class="btn btn-sm" data-open-doc="doc-sec-3">Metodología 4 Fases ↗</button>
       </div>
 
       <div class="pipeline-row" id="phase-tabs">
@@ -488,7 +489,6 @@
         <div class="btn-row">
           <button type="button" class="btn btn-sm" id="cld-mode-btn">Cambiar a enfoque SUDS</button>
           <button type="button" class="btn btn-white btn-sm" id="cld-pulse-btn">Propagar Pulso</button>
-          <button type="button" class="btn btn-sm" data-open-doc="doc-sec-5">Sintaxis 5.1 / 5.2 ↗</button>
         </div>
       </div>
 
@@ -689,49 +689,7 @@
       </div>
     </section>
   </main>
-
-  <!-- VISOR DOCTORAL DESLIZABLE (100% DEL TEXTO ACADÉMICO SIN ENSUCIAR LA UI) -->
-  <dialog id="doctoral-reader" class="reader">
-    <div class="reader-head">
-      <span class="mono" style="font-size:11px; letter-spacing:0.12em; color:var(--cyan);">DOCUMENTO DOCTORAL COMPLETO · SECCIONES 1–6</span>
-      <button type="button" id="close-reader" class="btn btn-sm">CERRAR ✕</button>
-    </div>
-    <div class="reader-body">
-      <h3 id="doc-sec-1">1. El Sistema Urbano como Construcción Sociotécnica: Fundamentos Epistemológicos</h3>
-      <p>La ingeniería civil tradicional ha abordado históricamente el desarrollo urbano desde una perspectiva mecanicista y fragmentada, concibiendo la infraestructura como un conjunto de artefactos físicos independientes diseñados para resolver problemas operativos puntuales. Sin embargo, las dinámicas urbanas contemporáneas demuestran que las ciudades son <strong>sistemas sociotécnicos complejos y adaptativos</strong>. En estos sistemas interactúan elementos de naturaleza heterogénea: estructuras biofísicas, redes físicas de infraestructura, actores sociales intencionados y conjuntos de reglas normativas que gobiernan el comportamiento individual y colectivo.</p>
-      <p><strong>El Sistema Real (La Ciudad como Sistema Sociotécnico):</strong> Constituye la entidad biológica, física, social e institucional en constante evolución. Siguiendo el enfoque del paradigma de innovación multinivel expuesto por <strong>Frank Geels y René Kemp</strong>, la ciudad opera como un entramado donde la tecnología, la ciencia, las regulaciones, las prácticas de los usuarios y las redes culturales se co-estructuran mutuamente. A nivel micro, como plantea <strong>Kurt Dopfer</strong> a través de la ontología evolutiva del <em>Homo sapiens oeconomicus</em>, los individuos son creadores y usuarios de reglas que adaptan sus patrones de acción para satisfacer necesidades humanas fundamentales dentro de su entorno material e inmaterial.</p>
-      <p><strong>El Modelo Diseñado (Artefactos de Representación e Intervención):</strong> Corresponde a toda abstracción formal, representación matemática, esquema conceptual o instrumento regulatorio construido deliberadamente para diagnosticar, predecir o intervenir el sistema. Como argumentan <strong>Russell Ackoff y Peter Kroes</strong> en el ámbito de la filosofía del diseño en ingeniería, los modelos no son la realidad misma, sino construcciones simbólicas diseñadas con un propósito específico (simulación hidráulica 2D, estatuto de zonificación POT o Decreto Reglamentario).</p>
-      <p>La patología central que enfrenta la planificación urbana en Colombia surge del <strong>desacople o disparidad (<em>mismatch</em>)</strong> entre la simplicidad de los modelos diseñados y la complejidad del sistema real: asentamientos informales en zonas de alta amenaza, congestión vehicular recurrente o degradación de rondas hídricas.</p>
-
-      <h3 id="doc-sec-2">2. Marco Normativo e Instrumentos de Planificación Local en Colombia</h3>
-      <h4>2.1. Estructura Jerárquica del Ordenamiento Territorial</h4>
-      <ul>
-        <li><strong>Nivel Regional y Ambiental (Determinantes de Superior Jerarquía):</strong> POMCA reglamentados por el Decreto 1076 de 2015 y la Ley 388 de 1997 (Artículo 10), elaborados por las CAR a escala 1:25.000.</li>
-        <li><strong>Nivel Municipal (POT / PBOT / EOT):</strong> Ley 388 de 1997 y Decretos 1077 de 2015 y 1232 de 2020 (clasificación del suelo y Estructura Ecológica Principal).</li>
-        <li><strong>Nivel Operativo y Detallado (Estudios Específicos de Riesgo):</strong> Escala 1:5.000 o 1:2.000 conforme al Decreto 1077 de 2015 (compilatorio del Decreto 1807 de 2014) para determinar mitigabilidad del riesgo y habilitar licencias u obras.</li>
-      </ul>
-      <h4>2.2. El POMCA (Decreto 1076/2015, origen Decreto 1640/2012)</h4>
-      <p>Determinante ambiental de superior jerarquía (Art. 10 Ley 388/97). Vincula inmediatamente al municipio en: <strong>Zonificación Ambiental (1:25.000)</strong>, <strong>Componente Programático</strong> y <strong>Componente de Gestión del Riesgo</strong>. Como aclara el <strong>Ministerio de Ambiente y Desarrollo Sostenible</strong>, la zonificación ambiental del POMCA no reglamenta usos prediales urbanos directamente, sino que fija las determinantes obligatorias para el POT.</p>
-      <h4>2.3. POT / PBOT / EOT y 2.4. Transición de Escalas</h4>
-      <p><strong>POT</strong> (&gt;100.000 hab.), <strong>PBOT</strong> (30.001–100.000 hab.), <strong>EOT</strong> (&lt;30.000 hab.). Las zonas de alta amenaza del POMCA (1:25.000) se incorporan como uso condicionado en el POT y exigen estudios detallados 1:5.000 o 1:2.000 (Decreto 1077/15 — 1807/14) para definir riesgo mitigable o no mitigable.</p>
-
-      <h3 id="doc-sec-3">3. Proyecto Práctico: 4 Fases de Ejecución Remota</h3>
-      <ul>
-        <li><strong>Fase 1 (Delimitación y Recopilación):</strong> Selección de municipio, cuenca y CAR (Paso 1.1), POT/PBOT/EOT vigente (1.2), POMCA 1:25.000 (1.3) y estudios sectoriales/Planes Maestros (1.4).</li>
-        <li><strong>Fase 2 (4 Subsistemas Urbanos):</strong> Físico-Ecológico e Hídrico, Físico-Construido y Suelo, Movilidad e Infraestructura, Social/Institucional/Gobernanza.</li>
-        <li><strong>Fase 3 (Mapeo de Modelos y Desacoples):</strong> Evaluación hídrica (HEC-RAS/SWMM vs. 1:25k), movilidad (O-D vs. trazados empíricos) y suelo/riesgo (brecha de financiación 1:2.000).</li>
-        <li><strong>Fase 4 (Modelación Sistémica Integrada):</strong> CLD según <strong>Daniel Kim, Jan Adamowski e Irène Pluchinotta</strong> y Mapeo de Actores (<em>Modelling with Stakeholders</em>) según <strong>Alexey Voinov y François Bousquet</strong> con puntos de palanca (<em>leverage points</em>).</li>
-      </ul>
-
-      <h3 id="doc-sec-5">5. Metodología de Diagramas de Bucle Causal (CLD)</h3>
-      <p><strong>5.1. Reglas de Sintaxis:</strong> Variables cuantificables que aumentan o disminuyen; polaridades <strong>(+)</strong> relación directa y <strong>(−)</strong> relación inversa; <strong>Bucle Reforzador (R)</strong> con número par de relaciones negativas; <strong>Bucle Balanceador (B)</strong> con número impar de relaciones negativas.</p>
-      <p><strong>5.2. Ciclo de Impermeabilización y Riesgo Hídrico:</strong> El crecimiento urbano incrementa la impermeabilización, eleva el caudal pico, supera la capacidad del cauce y aumenta inundaciones. La respuesta mecanicista (canalización física) acelera el tránsito del agua y transfiere el pico de creciente aguas abajo a municipios colindantes.</p>
-
-      <h3 id="doc-sec-6">6. Propuestas de Modelos para Simulación</h3>
-      <p><strong>6.1. Modelos Centralizados:</strong> Simulador del Principio de <em>Trade-off</em> (<strong>Peter Kroes</strong>) y Desacople por Conflicto (<strong>Russell Ackoff</strong>) sobre horizonte POT de 12 años.</p>
-      <p><strong>6.2. Simulación Compleja:</strong> Autómatas Celulares, Modelos Basados en Agentes (ABM) y Redes Urbanas de Movilidad y Cuidado.</p>
-    </div>
-  </dialog>
+  
 
   <dialog id="img-lightbox" class="lightbox">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:12px;">
@@ -779,7 +737,6 @@
         <div class="footer-col">
           <h4>Recursos</h4>
           <ul>
-            <li><a href="#" data-open-doc="doc-sec-1">Visor Documento Doctoral</a></li>
             <li><a href="docs/guia-analisis-territorial.md">Guía Completa (.md)</a></li>
             <li><a href="https://github.com/alejagoguti-cpu/analisis-territorial-urbano" target="_blank" rel="noopener">Repositorio GitHub ↗</a></li>
           </ul>

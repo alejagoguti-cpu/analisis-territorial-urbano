@@ -11,6 +11,11 @@
   cv.id = 'red-bogota'; cv.setAttribute('aria-label', 'Red sociotécnica sobre el mapa satelital de Bogotá');
   box.appendChild(cv);
   box.classList.add('red-box');
+  { const conv = document.querySelector('.red-conv'); const lay = conv && conv.closest('.lay'); if (lay) lay.after(conv); }
+  const ctl = document.createElement('div'); ctl.className = 'red-zoom';
+  ctl.innerHTML = '<button type="button" data-z="1.25" aria-label="Acercar">+</button><button type="button" data-z="0.8" aria-label="Alejar">−</button><button type="button" data-z="0" aria-label="Encuadre inicial" title="Encuadre inicial">⌖</button>';
+  box.appendChild(ctl);
+  ctl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const z = +b.dataset.z; zoomF = z ? Math.max(0.7, Math.min(2.4, zoomF * z)) : 1; setup(); });
   let W = 1180, H = 560; const dpr = Math.min(devicePixelRatio || 1, 2);
   const ctx = cv.getContext('2d');
   const $ = (id) => document.getElementById(id);
@@ -19,7 +24,7 @@
   const C = { lon: -74.122, lat: 4.628 }, Z = 13, TS = 256;
   const wx = (lon) => (lon + 180) / 360 * 2 ** Z * TS;
   const wy = (lat) => { const r = lat * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** Z * TS; };
-  let SCALE = 0.76, ox = 0, oy = 0;
+  let SCALE = 0.76, ox = 0, oy = 0, zoomF = 1;
   const px = (lon, lat) => [(wx(lon) - ox) * SCALE, (wy(lat) - oy) * SCALE];
   // CarMAGBOG (datos/bogota.json) → lon/lat (aproximación lineal, error de pocos metros)
   const lat0 = 4.680486111, lon0 = -74.14659167, kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110574;
@@ -30,10 +35,10 @@
   let sat = document.createElement('canvas'), sc = sat.getContext('2d');
   function setup() {
     const bw = box.clientWidth || 1180;
-    const bh = Math.max(320, Math.min(innerHeight - 480, bw * 0.6));
+    const bh = Math.max(300, Math.min(innerHeight - 500, bw * 0.6));
     W = bw; H = bh; cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
     // que quepan los nodos: ~16 km × 13 km
-    SCALE = Math.min(W / 700, H / 720) * 0.76;
+    SCALE = Math.min(W / 700, H / 720) * 0.76 * zoomF;
     ox = wx(C.lon) - W / 2 / SCALE; oy = wy(C.lat) - H / 2 / SCALE;
     sat = document.createElement('canvas'); sat.width = W * dpr; sat.height = H * dpr; sc = sat.getContext('2d'); sc.scale(dpr, dpr);
     sc.fillStyle = '#0b161c'; sc.fillRect(0, 0, W, H);
@@ -206,13 +211,17 @@
       ctx.fillStyle = '#f2f6f3'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(lab, lx + 11, ly + 13);
       n.r = r; ctx.globalAlpha = 1;
     });
-    // métricas de la red (calculadas)
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    const mt = [`${M.n} nodos`, `${M.m} vínculos`, `densidad ${M.dens.toFixed(2).replace('.', ',')}`, `${M.comps} componente${M.comps === 1 ? '' : 's'}`];
-    ctx.font = '600 11.5px Montserrat, sans-serif'; const mw = mt.reduce((a, q) => a + ctx.measureText(q).width + 24, 12);
-    ctx.fillStyle = 'rgba(13, 24, 31,.85)'; ctx.strokeStyle = M.comps > 1 ? '#ff6b5a' : 'rgba(212,242,92,.4)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(14, 14, mw, 30, 15) : ctx.rect(14, 14, mw, 30); ctx.fill(); ctx.stroke();
-    let mx2 = 26; mt.forEach((q, i) => { ctx.fillStyle = i === 3 && M.comps > 1 ? '#ff9a8c' : '#e8f0ea'; ctx.fillText(q, mx2, 34); mx2 += ctx.measureText(q).width + 24; });
+    // métricas en la barra superior (calculadas)
+    const fmt = (v) => String(v);
+    const setT = (id, v) => { const e = document.getElementById(id); if (e && e.textContent !== v) e.textContent = v; };
+    setT('rm-n', fmt(M.n)); setT('rm-m', fmt(M.m)); setT('rm-d', M.dens.toFixed(2).replace('.', ',')); setT('rm-c', fmt(M.comps));
+    const cb = document.getElementById('rm-cbox'); if (cb) { cb.classList.toggle('alerta', M.comps > 1); cb.querySelector('small').textContent = M.comps === 1 ? 'componente' : 'componentes'; }
+    // escala gráfica real (Web Mercator)
+    const mpp = 156543.03392 * Math.cos(C.lat * Math.PI / 180) / 2 ** Z / SCALE;
+    const target = 120 * mpp; const pw = Math.pow(10, Math.floor(Math.log10(target))); const step = [1, 2, 2.5, 5, 10].map((q) => q * pw).find((q) => q >= target * 0.6);
+    const bw = step / mpp, sx = 22, sy = H - 26;
+    ctx.fillStyle = '#e8f0ea'; ctx.font = '600 11px Montserrat, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillRect(sx, sy, bw, 2); [0, 0.5, 1].forEach((f) => { ctx.fillRect(sx + bw * f - 1, sy - 6, 2, 8); ctx.fillText(f === 0 ? '0' : (step * f >= 1000 ? (step * f / 1000).toLocaleString('es-CO') + (f === 1 ? ' km' : '') : step * f + (f === 1 ? ' m' : '')), sx + bw * f, sy - 10); });
     // norte
     ctx.fillStyle = '#f2f6f3'; ctx.beginPath(); ctx.moveTo(W - 34, 22); ctx.lineTo(W - 26, 42); ctx.lineTo(W - 34, 37); ctx.lineTo(W - 42, 42); ctx.closePath(); ctx.fill();
     ctx.font = '700 12px Montserrat, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('N', W - 34, 56);

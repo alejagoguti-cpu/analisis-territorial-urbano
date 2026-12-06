@@ -119,3 +119,32 @@ h2 { font-size: var(--f-h2) !important; line-height: 1.1 !important; letter-spac
 .red-conv { padding: 1.2vh 18px !important; }
 .red-conv .cv { margin: 2px 0 !important; }
 .hero-map .hm-stat { position: absolute !important; }
+
+/* barra de métricas de la red */
+#epistemologia .mode-bar { align-items: center !important; }
+.red-metricas { display: flex; margin-left: auto; border: 1px solid rgba(230, 240, 232, .16); border-radius: 16px; background: rgba(12, 22, 30, .82); }
+.red-metricas span { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 8px 18px; border-left: 1px solid rgba(230, 240, 232, .12); }
+.red-metricas span:first-child { border-left: 0; }
+.red-metricas svg { grid-row: span 2; width: 24px; height: 24px; fill: none; stroke: #d4f25c; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.red-metricas b { font: 600 18px Montserrat, sans-serif; color: #fff; line-height: 1; }
+.red-metricas small { font: 500 11px Montserrat, sans-serif; color: rgba(220, 235, 225, .7); }
+.red-metricas span.alerta svg { stroke: #ff6b5a; } .red-metricas span.alerta b { color: #ff9a8c; }
+.red-zoom { position: absolute; top: 14px; left: 14px; z-index: 3; display: grid; gap: 6px; }
+.red-zoom button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(230, 240, 232, .3); background: rgba(12, 22, 30, .85); color: #fff; font: 600 17px Montserrat, sans-serif; cursor: pointer; }
+.red-zoom button:hover { border-color: #d4f25c; color: #d4f25c; }
+.red-box { position: relative; }
+/* convenciones como la referencia */
+.red-conv { grid-template-columns: minmax(150px, .8fr) repeat(4, minmax(0, 1fr)) !important; padding: 2vh 28px !important; border-radius: 22px !important; background: rgba(12, 22, 30, .88) !important; align-items: start; }
+.red-conv > * { padding: 0 24px !important; border-left: 1px solid rgba(230, 240, 232, .14) !important; }
+.red-conv > h4 { position: relative; border-left: 0 !important; padding: 0 !important; align-self: center !important; font: 600 clamp(17px, 2.4vh, 22px) Montserrat, sans-serif !important; line-height: 1.2 !important; max-width: none !important; padding-bottom: 14px !important; }
+.red-conv > h4::after { content: ''; position: absolute; left: 0; bottom: 0; width: 38px; height: 3px; border-radius: 3px; background: #d4f25c; }
+.red-conv h5 { font: 600 13.5px Montserrat, sans-serif !important; margin: 0 0 10px !important; line-height: 1.25; }
+.red-conv .cv { font: 500 13px Montserrat, sans-serif !important; gap: 12px !important; margin: 5px 0 !important; color: #e8f0ea !important; }
+.red-conv .n3 { width: 26px !important; height: 26px !important; } .red-conv .n2 { width: 20px !important; height: 20px !important; } .red-conv .n1 { width: 13px !important; height: 13px !important; }
+.red-conv .ln { width: 38px !important; }
+.red-conv .d { width: 15px !important; height: 15px !important; }
+.red-conv .ar { width: 34px !important; height: 18px !important; border-radius: 3px !important; }
+.red-conv .lim { border-width: 2px !important; }
+#epistemologia > .red-conv { margin-top: 1.6vh; }
+#epistemologia .sec-top { margin-bottom: 1vh !important; }
+#epistemologia .hud-bar { display: none; }
