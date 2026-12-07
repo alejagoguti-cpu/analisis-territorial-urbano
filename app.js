@@ -200,8 +200,8 @@
       for (let y = 0; y < EH; y += 48) { ectx.beginPath(); ectx.moveTo(0, y); ectx.lineTo(EW, y); ectx.stroke(); }
 
       realNodes.forEach((n) => {
-        n.x = n.rx + Math.sin(epTick + n.phase) * 14;
-        n.y = n.ry + Math.cos(epTick * 0.85 + n.phase) * 12;
+        n.x = n.rx + Math.sin(epTick * 0.5 + n.phase) * 3;
+        n.y = n.ry + Math.cos(epTick * 0.42 + n.phase) * 2.5;
       });
 
       if (epMode === 'real') {

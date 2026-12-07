@@ -133,7 +133,11 @@
     return { deg, bt, comps, m, n, dens: n > 1 ? 2 * m / (n * (n - 1)) : 0, aisl: ids.filter((i) => deg[i] === 0) };
   }
   // simulación de fuerzas: ancla geográfica + repulsión con etiquetas + resortes de vínculo
+  let heat = 1, firma = '';
+  const reheat = (h = 1) => { heat = Math.max(heat, h); };
   function simulate(E, M) {
+    const f0 = E.length + '|' + hidden.size; if (f0 !== firma) { firma = f0; reheat(1); }
+    if (heat < 0.004 && !drag) return;
     const vis = NODES.filter((n) => !hidden.has(n.id));
     const cx = vis.reduce((a, n) => a + n.p[0], 0) / vis.length, cy = vis.reduce((a, n) => a + n.p[1], 0) / vis.length;
     vis.forEach((n) => {
@@ -144,7 +148,7 @@
     });
     for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) {
       const a = vis[i], b = vis[j]; let dx = b.p[0] - a.p[0], dy = b.p[1] - a.p[1]; let L = Math.hypot(dx, dy) || 0.01;
-      const need = (a.rr || 24) + (b.rr || 24) + 34 + ((a.id === 'hab' || b.id === 'hab') && dy > 0 === (a.id === 'hab') ? 26 : 0) + (Math.abs(dy) < 30 ? ((a.lw || 90) + (b.lw || 90)) * 0.45 : 0);
+      const need = (a.rr || 24) + (b.rr || 24) + 34 + ((a.id === 'hab' || b.id === 'hab') && dy > 0 === (a.id === 'hab') ? 26 : 0) + ((a.lw || 90) + (b.lw || 90)) * 0.45 * Math.max(0, 1 - Math.abs(dy) / 46);
       if (L < need) { const f = (need - L) / L * 0.09; dx *= f; dy *= f; a.v[0] -= dx; a.v[1] -= dy; b.v[0] += dx; b.v[1] += dy; }
     }
     E.forEach(([a, b, k]) => {
@@ -155,9 +159,12 @@
     });
     vis.forEach((n) => {
       if (n === drag) { n.v = [0, 0]; return; }
-      n.v[0] *= 0.82; n.v[1] *= 0.82; n.p[0] += n.v[0]; n.p[1] += n.v[1];
+      n.v[0] *= 0.78; n.v[1] *= 0.78;
+      const lim = 14 * heat + 0.4; n.v[0] = Math.max(-lim, Math.min(lim, n.v[0])); n.v[1] = Math.max(-lim, Math.min(lim, n.v[1]));
+      n.p[0] += n.v[0] * heat; n.p[1] += n.v[1] * heat;
       const m = (n.rr || 24) + 8; n.p[0] = Math.max(m, Math.min(W - m - (n.lw || 90), n.p[0])); n.p[1] = Math.max(m + 10, Math.min(H - m - 22, n.p[1]));
     });
+    heat *= drag ? 1 : 0.992;
   }
   let drag = null, lastM = null;
   function draw(now) {
@@ -240,14 +247,14 @@
   });
   cv.addEventListener('dblclick', (e) => {
     const n = hit(e); if (!n) return; const before = lastM; hidden.add(n.id); sel = null;
-    NODES.forEach((q) => { q.v[0] += (Math.random() - 0.5) * 6; q.v[1] += (Math.random() - 0.5) * 6; });
+    reheat(1);
     const after = metrics(edges());
     if (info) info.textContent = `Sin «${n.t}»: ${after.m} vínculos (antes ${before ? before.m : '—'}), ${after.comps} componente${after.comps === 1 ? '' : 's'}${after.aisl.length ? ', aislados: ' + after.aisl.map((i) => NODES.find((q) => q.id === i).t).join(', ') : ''}. Usa «Restablecer red» para volver.`;
   });
   const toCanvas = (e) => { const rc = cv.getBoundingClientRect(); return [(e.clientX - rc.left) * W / rc.width, (e.clientY - rc.top) * H / rc.height]; };
-  cv.addEventListener('pointerdown', (e) => { const n = hit(e); if (n) { drag = n; cv.setPointerCapture(e.pointerId); } });
+  cv.addEventListener('pointerdown', (e) => { const n = hit(e); if (n) { drag = n; reheat(0.6); cv.setPointerCapture(e.pointerId); } });
   cv.addEventListener('pointermove', (e) => { if (drag) { const [x, y] = toCanvas(e); drag.p = [x, y]; } });
-  cv.addEventListener('pointerup', () => { drag = null; });
+  cv.addEventListener('pointerup', () => { if (drag) reheat(0.5); drag = null; });
   document.querySelectorAll('#epist-modes [data-mode]').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode; sel = null; }));
-  $('red-reset')?.addEventListener('click', () => { hidden.clear(); sel = null; NODES.forEach((n) => { n.v = [0, 0]; }); });
+  $('red-reset')?.addEventListener('click', () => { hidden.clear(); sel = null; NODES.forEach((n) => { n.v = [0, 0]; }); reheat(1); });
 })();

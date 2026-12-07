@@ -534,3 +534,6 @@ h2 { font-size: var(--f-h2) !important; line-height: 1.1 !important; letter-spac
 .mx-mapa .mm-head b { color: #d4f25c; font-weight: 600; }
 #integration-table tbody tr { cursor: pointer; }
 .mx-box.abierto { min-height: calc(100vh - 120px); }
+/* placas apiladas con aire entre vértices */
+.fs-p { top: calc(var(--i) * 34%) !important; height: 31% !important; }
+.fs-pl { left: 13% !important; }
