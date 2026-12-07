@@ -630,6 +630,45 @@
 </div>
     </section>
 
+    <!-- 06.1b LABORATORIO · PENSAMIENTO SISTÉMICO Y COHERENCIA DE POLÍTICAS -->
+    <section class="scene" id="lab-tradeoff" data-scene="lab-tradeoff">
+      <div class="sec-top">
+        <div>
+          <p class="eyebrow">06.1 · Laboratorio · Tensión ingeniería–territorio</p>
+          <h2>Pensamiento sistémico y <strong>coherencia de políticas</strong></h2>
+        </div>
+        <div class="btn-row lt-pre">
+          <button type="button" class="btn btn-sm" data-pre="control">Control total</button>
+          <button type="button" class="btn btn-sm" data-pre="escasez">Escasez con datos</button>
+          <button type="button" class="btn btn-sm" data-pre="mediacion">Mediación democrática</button>
+          <button type="button" class="btn btn-white btn-sm" data-pre="base">Restablecer</button>
+        </div>
+      </div>
+      <div class="lt">
+        <aside class="lt-izq">
+          <h3>Simulador del principio de trade-off (Kroes) y desacople por conflicto (Ackoff)</h3>
+          <p class="lt-lead">Ajusta las palancas de gestión urbana: la rigidez normativa suprime la autoorganización local, y el exceso de información en escenarios de escasez o divergencia de valores agrava el conflicto en lugar de resolverlo.</p>
+          <div class="lt-sl"><label for="lt-c"><span>Especificación y control normativo <i>Kroes</i></span><output id="lv-c">55%</output></label><input type="range" id="lt-c" min="0" max="100" value="55"></div>
+          <div class="lt-sl"><label for="lt-cf"><span>Divergencia de valores / escasez <i>Ackoff</i></span><output id="lv-cf">60%</output></label><input type="range" id="lt-cf" min="0" max="100" value="60"></div>
+          <div class="lt-sl"><label for="lt-inf"><span>Flujo técnico de datos sin mediación <i>Meier</i></span><output id="lv-inf">65%</output></label><input type="range" id="lt-inf" min="0" max="100" value="65"></div>
+          <div class="lt-diag" id="lt-diag"><span>Diagnóstico del sistema real</span><b></b><p></p></div>
+        </aside>
+        <div class="lt-centro">
+          <figure class="lt-ch"><figcaption><b>Trade-off (Kroes)</b> · control frente a autoorganización y fragilidad</figcaption><svg id="lt-chA" viewBox="0 0 520 250"></svg>
+            <div class="lt-leg"><span><i class="c1"></i>Capacidad de autoorganización</span><span><i class="c2"></i>Fragilidad por hiperespecificación</span><span><i class="c3"></i>Nivel actual de conflicto</span></div></figure>
+          <figure class="lt-ch"><figcaption><b>Desacople por conflicto (Ackoff · Meier)</b> · datos sin mediación frente a sobrecarga y conflicto</figcaption><svg id="lt-chB" viewBox="0 0 520 250"></svg>
+            <div class="lt-leg"><span><i class="c4"></i>Sobrecarga informacional</span><span><i class="c3"></i>Agravamiento del conflicto (divergencia actual)</span></div></figure>
+        </div>
+        <aside class="lt-der">
+          <div class="lt-m"><div class="lt-ring so" id="lr-so"><b>45%</b></div><div><span>Autoorganización</span><code>S = max(5, 100 − 0,88·C)</code><em id="le-so"></em></div></div>
+          <div class="lt-m"><div class="lt-ring ov" id="lr-ov"><b>38%</b></div><div><span>Sobrecarga (Meier)</span><code>O = 0,45·I si I ≤ 45; si no, 20 + 1,45·(I − 45)</code><em id="le-ov"></em></div></div>
+          <div class="lt-m"><div class="lt-ring es" id="lr-es"><b>52%</b></div><div><span>Agravamiento del conflicto</span><code>E = 0,55·V + 0,45·(I·V / 100)</code><em id="le-es"></em></div></div>
+          <p class="lt-nota">Modelo conceptual, no calibrado con datos de Bogotá. C: control normativo · V: divergencia de valores o escasez · I: flujo de datos sin mediación. Kroes (2009), Ackoff y Gharajedaghi, Meier (1962).</p>
+        </aside>
+      </div>
+    </section>
+
+
     <!-- 06.2 SIMULADOR COMPLEJO ABM & REDES A PANTALLA ANCHA -->
     <section class="scene" id="sim-complejo" data-scene="sim-complejo">
       <div class="sec-top">
@@ -787,6 +826,8 @@
   <script src="actores.js"></script>
   <script src="fases.js"></script>
   <script src="normativo.js"></script>
+  <script src="tradeoff-lab.js"></script>
+  <script src="matriz-mapa.js"></script>
   <script src="transiciones.js"></script>
   <script src="ambiente.js"></script>
   <script type="module" src="hero3d.js"></script>
