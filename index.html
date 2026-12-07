@@ -529,14 +529,14 @@
 <div class="stage-box">
         <canvas id="cld-canvas" class="crisp-canvas" style="cursor:pointer; width:100%; display:block;" aria-label="Diagrama causal anclado a la cuenca real del río Tunjuelo"></canvas>
       </div>
-      <div class="hud-bar">
-        <div style="display:flex; gap:16px; flex-wrap:wrap;">
-          <span class="leg"><span class="dot" style="background:#ddf797;"></span>(+) misma dirección</span>
-          <span class="leg"><span class="dot" style="background:#e66767;"></span>(−) relación inversa (línea discontinua)</span>
-          <span class="leg">‖ retardo</span>
-          <span class="leg">R reforzador · B balanceador (calculados)</span>
-        </div>
-        <span id="cld-status-text" style="color:#fff;">ENFOQUE MECANICISTA · CANALIZACIÓN</span>
+      <div class="cld-conv">
+        <h4>Convenciones<br>del CLD</h4>
+        <span><i class="bd p">+</i><span class="tx">Relación directa<small>(misma dirección)</small></span></span>
+        <span><i class="bd n">−</i><span class="tx">Relación inversa<small>(dirección opuesta)</small></span></span>
+        <span><i class="lp r">R</i><span class="tx">Bucle reforzador<small>(amplifica el cambio)</small></span></span>
+        <span><i class="lp b">B</i><span class="tx">Bucle balanceador<small>(estabiliza el sistema)</small></span></span>
+        <span><i class="dl">‖</i><span class="tx">Retardo<small>(efecto diferido)</small></span></span>
+        <span id="cld-status-text" class="cc-st">ENFOQUE MECANICISTA · SECCIÓN 5.2</span>
       </div>
       <div class="cld-loops" id="cld-loops" aria-live="polite"></div>
 </div>

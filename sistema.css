@@ -295,3 +295,46 @@ h2 { font-size: var(--f-h2) !important; line-height: 1.1 !important; letter-spac
 .mot-tree-box .mt-bubble { display: none; }
 .mot-spark-item .ms-n { display: block; font: 500 12px Montserrat, sans-serif; color: rgba(220, 235, 225, .65); }
 .mot-spark-item strong { font-size: clamp(16px, 2.4vh, 20px) !important; }
+
+/* CLD · estética de referencia (cajas con ícono, insignias de polaridad) */
+.cld-box { background: rgba(10, 20, 27, .86) !important; }
+.cv-box { fill: rgba(14, 28, 34, .95); stroke-width: 1.6; transition: fill .25s, stroke .25s, filter .25s; }
+.cv-var.t-cad .cv-box { stroke: rgba(212, 242, 92, .75); } .cv-var.t-b .cv-box { stroke: rgba(95, 212, 176, .85); } .cv-var.t-ext .cv-box { stroke: rgba(255, 138, 122, .75); }
+.cv-ic { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cv-var.t-cad .cv-ic { stroke: #d4f25c; } .cv-var.t-b .cv-ic { stroke: #5fd4b0; } .cv-var.t-ext .cv-ic { stroke: #ff8a7a; }
+.cv-t { font-size: 14px !important; font-weight: 600 !important; fill: #eef3f0; }
+.cv-var { cursor: pointer; outline: none; transition: opacity .25s; }
+.cv-var:hover .cv-box, .cv-var.on .cv-box { fill: rgba(30, 50, 40, .98); filter: url(#cl-glow); }
+.cv-var.dim { opacity: .28; }
+.cv-e { fill: none; stroke-width: 2.4; stroke-linecap: round; transition: opacity .25s; }
+.cv-e.t-cad { stroke: #d4f25c; } .cv-e.t-b { stroke: #5fd4b0; } .cv-e.t-ext { stroke: #ff8a7a; }
+.cv-e.hot { stroke-width: 3.4; filter: url(#cl-glow); }
+.cv-e.dim, .cv-badge.dim, .cv-del.dim { opacity: .15; }
+.cv-badge circle { stroke-width: 0; }
+.cv-badge.t-cad circle { fill: #d4f25c; } .cv-badge.t-b circle { fill: #5fd4b0; } .cv-badge.t-ext circle { fill: #ff8a7a; }
+.cv-badge text { font: 800 18px Montserrat, sans-serif; fill: #0d181f; }
+.cv-badge.tarde { animation: cv-tarde .4s .8s both; }
+.cv-del { stroke-width: 2.4; } .cv-del.t-cad { stroke: #d4f25c; } .cv-del.t-b { stroke: #5fd4b0; } .cv-del.t-ext { stroke: #ff8a7a; }
+.cv-loop-arc { stroke-width: 3 !important; }
+.cv-loop.B .cv-loop-arc { stroke: #5fd4b0 !important; } .cv-loop.R .cv-loop-arc { stroke: #d4f25c !important; }
+.cv-loop-t { font-size: 22px !important; font-weight: 700 !important; }
+.cv-loop.B .cv-loop-t, .cv-loop.B .cv-loop-n, .cv-loop.B .cv-loop-s { fill: #5fd4b0; } .cv-loop.R .cv-loop-t, .cv-loop.R .cv-loop-n, .cv-loop.R .cv-loop-s { fill: #d4f25c; }
+.cv-loop-n { font-size: 16px !important; font-weight: 700 !important; }
+.cv-loop-s { font: 600 14px Montserrat, sans-serif; }
+.cv-loop-bg { display: none; }
+.cv-ext { font: 600 13px Montserrat, sans-serif; fill: rgba(255, 138, 122, .85); }
+.cld-conv { display: grid; grid-template-columns: minmax(130px, .8fr) repeat(5, minmax(0, 1fr)) auto; align-items: center; gap: 0; margin-top: 1.2vh; padding: 1.4vh 22px; border-radius: 18px; background: rgba(12, 22, 30, .86); border: 1px solid rgba(230, 240, 232, .14); }
+.cld-conv > * { padding: 0 16px; border-left: 1px solid rgba(230, 240, 232, .12); display: flex; align-items: center; gap: 12px; font: 500 13px Montserrat, sans-serif; color: #e8f0ea; line-height: 1.3; }
+.cld-conv > h4 { border-left: 0; padding-left: 0; margin: 0; font: 600 16px Montserrat, sans-serif; color: #fff; display: block; }
+.cld-conv small { color: rgba(220, 235, 225, .6); font-size: 11.5px; }
+.cld-conv i { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 800 17px Montserrat, sans-serif; font-style: normal; }
+.cld-conv .bd.p { background: #d4f25c; color: #0d181f; } .cld-conv .bd.n { background: #5fd4b0; color: #0d181f; }
+.cld-conv .lp { border: 2.5px solid; font-size: 14px; } .cld-conv .lp.r { color: #d4f25c; } .cld-conv .lp.b { color: #5fd4b0; }
+.cld-conv .dl { color: #d4f25c; font-size: 20px; }
+.cld-conv .cc-st { font: 600 10.5px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #d4f25c; }
+@media (max-width: 1100px) { .cld-conv { grid-template-columns: repeat(3, 1fr); row-gap: 12px; } }
+.cld-conv { grid-template-columns: minmax(120px, .7fr) repeat(5, minmax(0, 1fr)) !important; }
+.cld-conv .tx { display: grid; gap: 2px; }
+.cld-conv .tx small { display: block; }
+.cld-conv .cc-st { display: none; }
+.cv-t { font-size: 16px !important; }
