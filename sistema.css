@@ -408,3 +408,61 @@ h2 { font-size: var(--f-h2) !important; line-height: 1.1 !important; letter-spac
 .fl-fases button.on { color: #d4f25c; }
 .fl-fases button.on b { background: #d4f25c; color: #0d181f; border-color: #d4f25c; }
 @media (max-width: 1100px) { .fl-grid { grid-template-columns: 1fr; height: auto; } .fl-centro { grid-template-columns: 1fr; } .fl-mapa { height: 340px; } .fl-head { grid-template-columns: 1fr; } .fl-stack { height: 360px; } .fl-fases { flex-wrap: wrap; } .fl-fases i { display: none; } }
+
+/* Marco normativo · lámina */
+.nm { margin-top: 6px; }
+.nm .fl-grid { height: calc(100vh - 335px); min-height: 400px; }
+.nm .fl-head { grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1fr); }
+.nm .fl-head h3 { font-size: clamp(18px, 2.6vh, 26px) !important; }
+.nm .fl-head > div p { font-size: clamp(13px, 1.9vh, 18px); }
+.nm .fl-centro:has(.es-svg) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.ns-l { text-anchor: start !important; }
+.fl-mapa .nm-svg { position: absolute; inset: 0; display: none; place-items: center; padding: 50px 14px 14px; }
+.fl-mapa.es-svg canvas { display: none; }
+.fl-mapa.es-svg .nm-svg { display: grid; }
+.nm-svg svg { width: 100%; height: 100%; animation: cv-tarde .5s both; }
+.ns-h { font: 600 15px Montserrat, sans-serif; fill: #fff; }
+.ns-k { font: 700 16px Montserrat, sans-serif; fill: #0d181f; text-anchor: middle; }
+.ns-k.bog { fill: #d4f25c; font-size: 14px; }
+.ns-s { font: 500 12.5px Montserrat, sans-serif; fill: rgba(225, 236, 230, .75); text-anchor: middle; }
+.ns-b.b1 { fill: rgba(212, 242, 92, .45); } .ns-b.b2 { fill: rgba(212, 242, 92, .7); } .ns-b.b3 { fill: #d4f25c; }
+.ns-t { stroke: rgba(230, 240, 232, .5); }
+.ns-bog { stroke: #fff; stroke-width: 2; stroke-dasharray: 4 3; } .ns-bogc { fill: #d4f25c; stroke: #0d181f; stroke-width: 2; }
+.nd rect, .nd path { fill: rgba(95, 212, 176, .08); stroke: rgba(95, 212, 176, .6); stroke-width: 1.5; }
+.nd.q path { fill: rgba(212, 242, 92, .1); stroke: #d4f25c; }
+.nd.ok rect { fill: rgba(212, 242, 92, .1); stroke: #d4f25c; }
+.nd.no rect { fill: rgba(255, 107, 90, .08); stroke: rgba(255, 138, 122, .7); }
+.nd text { font: 600 14.5px Montserrat, sans-serif; fill: #fff; text-anchor: middle; }
+.nd text.s { font: 500 12.5px Montserrat, sans-serif; fill: rgba(225, 236, 230, .75); }
+.nd-l { fill: none; stroke: #d4f25c; stroke-width: 1.6; stroke-dasharray: 5 4; animation: nm-flu 1.2s linear infinite; }
+@keyframes nm-flu { to { stroke-dashoffset: -18; } }
+.nm-der { grid-template-rows: auto 1fr auto; }
+.nm-casc { display: grid; grid-template-rows: 1fr auto 1fr auto 1fr; min-height: 0; perspective: 800px; }
+.nc { position: relative; display: grid; grid-template-columns: 46% 1fr; align-items: center; gap: 8px; min-height: 0; cursor: pointer; opacity: .42; transition: opacity .35s; }
+.nc.on, .nc:hover { opacity: 1; }
+.nc-pl { height: 100%; max-height: 110px; aspect-ratio: 1; justify-self: center; transform: rotateX(56deg) rotateZ(-38deg); transition: transform .45s; }
+.nc.on .nc-pl { transform: rotateX(50deg) rotateZ(-34deg) scale(1.08); }
+.nc-pl img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 1.5px solid rgba(212, 242, 92, .4); box-shadow: 0 14px 30px -8px rgba(0, 0, 0, .8); display: block; background: #0b161c; }
+.nc.on .nc-pl img { border-color: #d4f25c; box-shadow: 0 0 0 3px rgba(212, 242, 92, .18), 0 14px 30px -8px rgba(0, 0, 0, .8); }
+.nc span { font: 500 11.5px Montserrat, sans-serif; color: rgba(225, 236, 230, .8); line-height: 1.35; padding-left: 10px; border-left: 1.5px solid rgba(212, 242, 92, .5); }
+.nc span b { display: block; color: #d4f25c; font-size: 12px; }
+.nc-ar { justify-self: start; margin-left: 50%; font: 600 10.5px Montserrat, sans-serif; font-style: normal; color: rgba(212, 242, 92, .7); letter-spacing: .04em; }
+.nm-ley { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(212, 242, 92, .25); background: rgba(212, 242, 92, .04); }
+.nm-ley > b { font: 600 13px Montserrat, sans-serif; color: #d4f25c; }
+.nm-ley ol { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; }
+.nm-ley li { display: flex; gap: 8px; font: 500 11px Montserrat, sans-serif; color: rgba(225, 236, 230, .4); line-height: 1.3; transition: color .3s; }
+.nm-ley li i { font-style: normal; flex: 0 0 32px; }
+.nm-ley li b { color: inherit; }
+.nm-ley li.on { color: #eef3f0; } .nm-ley li.on i, .nm-ley li.on b { color: #d4f25c; }
+
+.ns-r { text-anchor: start !important; }
+.ns-s.dim { fill: rgba(225, 236, 230, .5); }
+.nm-svg { padding: 52px 18px 14px !important; }
+.nc.on .nc-pl { transform: rotateX(50deg) rotateZ(-34deg) !important; }
+.nc-ar { margin-left: 4% !important; }
+.nc-pl { max-height: 96px; }
+
+.ns-e { text-anchor: end !important; }
+.nc-ar { display: none; }
+.nm-casc { grid-template-rows: 1fr 1fr 1fr; gap: 6px; }
+.nc-pl { max-height: 84px; }
