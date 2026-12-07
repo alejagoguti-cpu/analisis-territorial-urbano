@@ -27,21 +27,21 @@
   };
   // qué muestra cada elemento del árbol
   const CFG = (S) => ({
-    ms: { t: 'Integración multiescalar', d: 'Estructura ecológica regional, humedales, ríos y Unidades de Planeamiento Local.', l: ['suelo', 'eep', 'humedal', 'rios', 'upl'], g: [...LEG.agua, ...LEG.upl], s: [[`${fmt(S.eep)} km²`, 'EEP'], [S.humedales, 'humedales'], [S.upl, 'UPL']] },
-    mv: { t: 'Red de movilidad descarbonizada', d: 'Metro, RegioTram, cables y troncales de TransMilenio.', l: ['suelo', 'tm', 'ferrea', 'metro', 'cable'], g: LEG.mov, s: [[`${fmt(S.metroKm)} km`, 'metro POT'], [`${fmt(S.ferreaKm)} km`, 'red férrea'], [S.cableN, 'cables'], [`${fmt(S.tmKm)} km`, 'TransMilenio']] },
-    cu: { t: 'Sistema del cuidado', d: 'Manzanas del cuidado existentes y proyectadas sobre las UPL.', l: ['suelo', 'upl', 'cuidado'], g: [...LEG.cui, ...LEG.upl], s: [[S.cuidado, 'manzanas'], [S.cuidadoExist, 'existentes'], [S.cuidado - S.cuidadoExist, 'proyectadas']] },
-    p1: { t: 'Movilidad sostenible', d: 'La política se materializa en la red estructurante de transporte masivo.', ref: 'mv' },
-    p2: { t: 'Reverdecimiento', d: 'Estructura Ecológica Principal y humedales como soporte del territorio.', l: ['suelo', 'eep', 'humedal', 'rios'], g: LEG.agua, s: [[`${fmt(S.eep)} km²`, 'EEP'], [S.humedales, 'humedales'], [S.rios, 'ríos']] },
-    p3: { t: 'Hábitat', d: 'Clasificación del suelo: dónde está la ciudad y dónde puede crecer.', l: ['suelo', 'upl'], g: [...LEG.sue, ...LEG.upl], s: [[`${fmt(S.urbano * 100)} ha`, 'suelo urbano'], [`${fmt(S.expansion * 100)} ha`, 'expansión']] },
-    p4: { t: 'Equidad de género', d: 'Las manzanas del cuidado redistribuyen el trabajo de cuidado en el territorio.', ref: 'cu' },
-    p5: { t: 'Gestión local', d: 'Planeación desde las Unidades de Planeamiento Local.', l: ['suelo', 'upl'], g: LEG.upl, s: [[S.upl, 'UPL en el encuadre'], [33, 'UPL en el POT']] },
-    p6: { t: '11 políticas de largo plazo', d: 'Vista integrada de las capas estructurantes del modelo.', l: ['suelo', 'eep', 'rios', 'metro', 'cuidado'], g: [...LEG.agua.slice(0, 1), LEG.mov[0], LEG.cui[0]], s: [[11, 'políticas'], [6, 'retos']] },
-    r1: { t: 'Resiliencia ambiental', d: 'Amenaza por inundación por desbordamiento y estructura ecológica.', l: ['suelo', 'eep', 'rios', 'inund'], g: [...LEG.ries, LEG.agua[0]], s: [[`${fmt(S.inund, 1)} km²`, 'amenaza'], [`${fmt(S.eep)} km²`, 'EEP']], zoom: 'inund' },
-    r2: { t: 'Reactivación económica', d: 'Proximidad entre vivienda y empleo por la red de transporte masivo.', ref: 'mv' },
-    r3: { t: 'Sistemas de cuidado', d: 'Cobertura de las manzanas del cuidado.', ref: 'cu' },
-    r4: { t: 'Hábitat sostenible', d: 'Crecimiento compacto: suelo urbano frente a expansión y ruralidad.', l: ['suelo'], g: LEG.sue, s: [[`${fmt(S.urbano * 100)} ha`, 'urbano'], [`${fmt(S.expansion * 100)} ha`, 'expansión']] },
-    r5: { t: 'Gobernanza regional', d: 'Conexión con la región: RegioTram y río Bogotá.', l: ['suelo', 'ferrea', 'rios'], g: LEG.fer, s: [[`${fmt(S.ferreaKm)} km`, 'red férrea POT'], [S.rios, 'ríos']] },
-    r6: { t: 'Equidad social', d: 'Servicios de cuidado y transporte masivo frente a la ciudad.', l: ['suelo', 'cuidado', 'tm', 'upl'], g: [...LEG.cui, LEG.mov[4]], s: [[S.cuidado, 'manzanas'], [`${fmt(S.tmKm)} km`, 'TransMilenio']] },
+    ms: { t: '1:25.000 · Cuenca (POMCA)', d: 'Escala regional: la amenaza se lee como manchas continuas sobre los ríos y la estructura ecológica.', l: ['suelo', 'eep', 'rios', 'inund'], g: [...LEG.ries, LEG.agua[0]], s: [[`${fmt(S.inund, 1)} km²`, 'amenaza'], [`${fmt(S.eep)} km²`, 'EEP'], [S.rios, 'ríos']] },
+    mv: { t: 'POT municipal', d: 'Clasificación del suelo y Estructura Ecológica Principal adoptadas por el POT de Bogotá (Decreto 555 de 2021).', l: ['suelo', 'eep', 'upl'], g: [...LEG.sue, LEG.agua[0], ...LEG.upl], s: [[`${fmt(S.urbano * 100)} ha`, 'urbano'], [`${fmt(S.expansion * 100)} ha`, 'expansión'], [S.upl, 'UPL']] },
+    cu: { t: '1:5.000 – 1:2.000 · Estudio detallado', d: 'A esta escala el estudio califica el riesgo predio a predio: mitigable (obras) o no mitigable (suelo de protección). El POT solo trae la mancha.', l: ['suelo', 'rios', 'inund', 'eep'], g: LEG.ries, s: [['1:2.000', 'escala exigida'], ['predio', 'unidad de análisis']], zoom: 'detalle' },
+    p1: { t: 'POT · más de 100.000 hab.', d: 'Bogotá adopta POT: el instrumento más completo de la Ley 388 de 1997.', ref: 'mv' },
+    p2: { t: 'PBOT · 30.001 a 100.000 hab.', d: 'Plan Básico de Ordenamiento Territorial (mismo contenido, menor detalle).', ref: 'mv' },
+    p3: { t: 'EOT · menos de 30.000 hab.', d: 'Esquema de Ordenamiento Territorial para municipios pequeños.', ref: 'mv' },
+    p4: { t: 'Clasificación del suelo', d: 'Urbano, de expansión urbana y rural, medidos sobre la capa oficial del POT.', l: ['suelo'], g: LEG.sue, s: [[`${fmt(S.urbano * 100)} ha`, 'urbano'], [`${fmt(S.expansion * 100)} ha`, 'expansión']] },
+    p5: { t: 'Estructura Ecológica Principal', d: 'Definida por el POT como soporte ambiental del territorio.', l: ['suelo', 'eep', 'humedal', 'rios'], g: LEG.agua, s: [[`${fmt(S.eep)} km²`, 'EEP'], [S.humedales, 'humedales']] },
+    p6: { t: 'Condición de amenaza en el POT', d: 'Las zonas de amenaza alta del POMCA se incorporan al POT con uso condicionado.', l: ['suelo', 'rios', 'inund'], g: LEG.ries, s: [[`${fmt(S.inund, 1)} km²`, 'en condición de amenaza']], zoom: 'inund' },
+    r1: { t: 'Zonificación ambiental', d: 'Áreas de conservación y protección frente a uso múltiple (escala de cuenca).', l: ['suelo', 'eep', 'humedal', 'rios'], g: LEG.agua, s: [[`${fmt(S.eep)} km²`, 'EEP'], [S.humedales, 'humedales']] },
+    r2: { t: 'Componente programático', d: 'Restauración, conservación y saneamiento del recurso hídrico: la red de ríos de la cuenca.', l: ['suelo', 'rios', 'humedal'], g: [LEG.agua[2], LEG.agua[1]], s: [[S.rios, 'ríos con nombre'], [S.humedales, 'humedales']] },
+    r3: { t: 'Gestión del riesgo (POMCA)', d: 'Amenaza alta por inundación a nivel de cuenca.', ref: 'ms' },
+    r4: { t: 'Determinante de superior jerarquía', d: 'Ley 388 de 1997, art. 10: el POMCA condiciona el POT.', ref: 'mv' },
+    r5: { t: 'Autoridad ambiental: la CAR', d: 'La CAR planifica suelo, agua, flora y fauna en la unidad hidrográfica (Decreto 1076 de 2015).', ref: 'ms' },
+    r6: { t: 'No reglamenta usos prediales', d: 'El POMCA fija determinantes; el municipio reglamenta los usos en su POT (orientación de MinAmbiente).', ref: 'mv' },
   });
   let C = null;
   load().then((d) => { C = CFG(d.stats); C._d = d; });
@@ -58,7 +58,9 @@
     if (!map) map = new Mapa(cv, { layers: c.l });
     map.ready.then(() => {
       map.resize();
-      const d = C._d; const b = (C[id].zoom || (C[C[id].ref || ''] || {}).zoom) === 'inund' ? bbox(d.capas.inund, (f) => f.k === 3) : bbox(d.capas.suelo, (s) => s.k === 1);
+      const d = C._d; const z = C[id].zoom || (C[C[id].ref || ''] || {}).zoom;
+      let b = z === 'inund' ? bbox(d.capas.inund, (f) => f.k === 3) : bbox(d.capas.suelo, (s) => s.k === 1);
+      if (z === 'detalle') { const big = d.capas.inund.filter((f) => f.k === 3).map((f) => bbox([f])).sort((p, q) => q.w * q.h - p.w * p.h)[0]; b = { ...big, w: Math.max(big.w, big.h) * 1.1, h: Math.max(big.w, big.h) * 0.8 }; }
       const w = Math.max(b.w * 1.25, b.h * 1.2 * map.W / map.H);
       const v = { cx: b.cx + w * 0.08, cy: b.cy, w };
       map.cur = { ...v, w: v.w * 1.4 }; map.set(c.l, v);
@@ -67,5 +69,5 @@
   const cerrar = () => { ov.classList.remove('on'); ov.setAttribute('aria-hidden', 'true'); };
   ov.querySelector('.mm-x').addEventListener('click', cerrar);
   host.addEventListener('click', (e) => { const g = e.target.closest('[data-k]'); if (g) abrir(g.getAttribute('data-k')); }, true);
-  const call = document.getElementById('mot-callout'); if (call) call.textContent = 'Pasa el cursor para seguir un recorrido; haz clic en un reto, una política o una copa para abrir su plano real del POT.';
+  const call = document.getElementById('mot-callout'); if (call) call.textContent = 'Pasa el cursor sobre un instrumento para seguir su recorrido; haz clic para abrir su plano real.';
 })();

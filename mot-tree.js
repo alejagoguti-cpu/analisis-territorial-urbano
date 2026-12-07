@@ -8,15 +8,16 @@
   const NS = 'http://www.w3.org/2000/svg';
   const W = 1200, H = 880, CX = 600;
   const callout = document.getElementById('mot-callout');
-  const DEFAULT_MSG = 'Pasa el cursor o toca un reto, una política o una de las tres copas para seguir su recorrido en el modelo.';
+  const DEFAULT_MSG = 'Pasa el cursor sobre un instrumento para seguir su recorrido; haz clic para abrir su plano real.';
 
+  // Punto 2 del documento: marco normativo e instrumentos de planificación local
   const CAN = {
-    ms: { name: 'Integración multiescalar', sub: 'Regional · Distrital · Local', col: '#5fe0b0', x: 215, anchorY: 385,
-      desc: 'Conecta la estructura ecológica regional con el Distrito y las 33 Unidades de Planeamiento Local (UPL).' },
-    mv: { name: 'Red de movilidad descarbonizada', sub: 'Metro · trenes · cables · peatón', col: '#d3f479', x: CX, anchorY: 380,
-      desc: 'Red estructurante de 5 líneas de metro, 2 trenes regionales, cables aéreos y corredores peatonales.' },
-    cu: { name: 'Sistema del cuidado', sub: 'Manzanas del cuidado', col: '#ff8f7a', x: 985, anchorY: 380,
-      desc: 'Manzanas del cuidado: servicios sociales cercanos que reducen la carga de trabajo de cuidado no remunerado.' },
+    ms: { name: '1:25.000 · Cuenca (POMCA)', sub: 'Nivel regional y ambiental · CAR', col: '#5fd4b0', x: 215, anchorY: 385,
+      desc: 'La CAR evalúa la amenaza a escala regional (1:25.000): determinante de superior jerarquía.' },
+    mv: { name: 'POT municipal', sub: 'Clasificación del suelo · EEP', col: '#d3f479', x: CX, anchorY: 380,
+      desc: 'El municipio incorpora las zonas de amenaza alta como áreas en condición de amenaza o de riesgo, con uso condicionado.' },
+    cu: { name: '1:5.000 – 1:2.000 · Estudio detallado', sub: 'Riesgo mitigable / no mitigable', col: '#ff8f7a', x: 985, anchorY: 380,
+      desc: 'Para licenciar, estudios detallados califican el riesgo: suelo de protección u obras de mitigación (Decreto 1077 de 2015).' },
   };
 
   const IC = {
@@ -26,6 +27,9 @@
     gender: 'M12 13a4 4 0 1 0 0-.1M12 13v8M9 18h6M15 6l4-4M16 2h3v3',
     hall: 'M3 20h18M5 20v-9M9 20v-9M15 20v-9M19 20v-9M3 11l9-6 9 6z',
     plus: 'M12 5v14M5 12h14',
+    warn: 'M12 3l9 16H3zM12 10v4M12 17v.1',
+    doc: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
+    layers: 'M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5',
     tree: 'M12 21v-6M7 15a5 5 0 0 1 1-9 5 5 0 0 1 8 0 5 5 0 0 1 1 9z',
     chart: 'M4 20h16M6 16l4-4 3 3 6-7M15 8h4v4',
     heart: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
@@ -35,21 +39,22 @@
 
   const XS = [190, 320, 450, 750, 880, 1010];
   const POL_Y = 545, RET_Y = 680;
+  // fila superior: nivel municipal · fila inferior: nivel regional (POMCA)
   const POLICIES = [
-    { id: 'p1', k: 'Movilidad sostenible', ic: 'bike', to: ['mv'], d: 'Prioriza el transporte público, la bicicleta y el peatón sobre el vehículo particular.' },
-    { id: 'p2', k: 'Reverdecimiento', ic: 'leaf', to: ['ms'], d: 'Amplía la estructura ecológica principal y el arbolado urbano como soporte del territorio.' },
-    { id: 'p3', k: 'Hábitat', ic: 'house', to: ['ms', 'cu'], d: 'Vivienda digna con soportes urbanos, equipamientos y espacio público cercanos.' },
-    { id: 'p4', k: 'Equidad de género', ic: 'gender', to: ['cu'], d: 'Reconoce y redistribuye el trabajo de cuidado a través del ordenamiento territorial.' },
-    { id: 'p5', k: 'Gestión local', ic: 'hall', to: ['ms'], d: 'Planeación desde las Unidades de Planeamiento Local (UPL), más cerca de la gente.' },
-    { id: 'p6', k: '+6 políticas', ic: 'plus', to: ['ms', 'mv', 'cu'], d: 'En total el modelo se sostiene en 11 políticas de largo plazo.' },
+    { id: 'p1', k: 'POT', ic: 'hall', to: ['mv'], d: 'Plan de Ordenamiento Territorial: municipios con más de 100.000 habitantes.' },
+    { id: 'p2', k: 'PBOT', ic: 'hall', to: ['mv'], d: 'Plan Básico de Ordenamiento Territorial: entre 30.001 y 100.000 habitantes.' },
+    { id: 'p3', k: 'EOT', ic: 'hall', to: ['mv'], d: 'Esquema de Ordenamiento Territorial: menos de 30.000 habitantes.' },
+    { id: 'p4', k: 'Clasificación del suelo', ic: 'layers', to: ['mv'], d: 'Urbano, rural, de expansión urbana y de protección (Ley 388 de 1997; Decreto 1077 de 2015).' },
+    { id: 'p5', k: 'Estructura Ecológica Principal', ic: 'leaf', to: ['mv', 'ms'], d: 'El POT define la Estructura Ecológica Principal municipal.' },
+    { id: 'p6', k: 'Condición de amenaza', ic: 'warn', to: ['cu', 'mv'], d: 'Las zonas de amenaza alta del POMCA entran al POT como áreas de uso condicionado.' },
   ];
   const RETOS = [
-    { id: 'r1', k: 'Resiliencia ambiental', ic: 'tree', to: ['ms'], d: 'Adaptación al cambio climático y gestión del riesgo desde la estructura ecológica.' },
-    { id: 'r2', k: 'Reactivación económica', ic: 'chart', to: ['mv'], d: 'Proximidad entre vivienda, empleo y servicios conectados por transporte masivo.' },
-    { id: 'r3', k: 'Sistemas de cuidado', ic: 'heart', to: ['cu'], d: 'Servicios de cuidado accesibles para quienes cuidan y quienes son cuidados.' },
-    { id: 'r4', k: 'Hábitat sostenible', ic: 'house', to: ['ms'], d: 'Crecimiento compacto que protege los bordes y la ruralidad.' },
-    { id: 'r5', k: 'Gobernanza regional', ic: 'hands', to: ['ms'], d: 'Articulación con la región: agua, suelo, movilidad y seguridad alimentaria.' },
-    { id: 'r6', k: 'Equidad social', ic: 'scale', to: ['cu', 'mv'], d: 'Reduce brechas en el acceso a servicios, empleo y transporte entre localidades.' },
+    { id: 'r1', k: 'Zonificación ambiental', ic: 'tree', to: ['ms'], d: 'Áreas de conservación y protección frente a áreas de uso múltiple, a escala 1:25.000.' },
+    { id: 'r2', k: 'Componente programático', ic: 'chart', to: ['ms'], d: 'Proyectos de restauración, conservación y saneamiento del recurso hídrico.' },
+    { id: 'r3', k: 'Gestión del riesgo', ic: 'warn', to: ['ms', 'cu'], d: 'Zonas de amenaza alta por movimientos en masa, inundaciones y avenidas torrenciales.' },
+    { id: 'r4', k: 'Determinante superior', ic: 'scale', to: ['mv'], d: 'Ley 388 de 1997, art. 10: obligatorio al formular, revisar o actualizar el POT.' },
+    { id: 'r5', k: 'Autoridad: la CAR', ic: 'hands', to: ['ms'], d: 'La Corporación Autónoma Regional formula el POMCA (Decreto 1076 de 2015).' },
+    { id: 'r6', k: 'No reglamenta predios', ic: 'doc', to: ['mv'], d: 'Fija determinantes; el municipio reglamenta los usos del suelo en su POT.' },
   ];
   POLICIES.forEach((p, i) => { p.x = XS[i]; p.y = POL_Y; });
   RETOS.forEach((p, i) => { p.x = XS[i]; p.y = RET_Y; });
@@ -154,9 +159,9 @@
 
   // ── COPAS: lentes con mapa real de Bogotá ──
   const LENS = {
-    ms: { layers: ['suelo', 'eep', 'humedal', 'rios', 'upl'], leg: (S) => `EEP ${Math.round(S.eep)} km² · ${S.humedales} humedales · ${S.upl} UPL` },
-    mv: { layers: ['suelo', 'tm', 'ferrea', 'metro', 'cable'], leg: (S) => `Metro ${Math.round(S.metroKm)} km · férrea ${Math.round(S.ferreaKm)} km · ${S.cableN} cables · TM ${Math.round(S.tmKm)} km` },
-    cu: { layers: ['suelo', 'upl', 'cuidado'], leg: (S) => `${S.cuidado} manzanas · ${S.cuidadoExist} existentes · ${S.cuidado - S.cuidadoExist} proyectadas` },
+    ms: { layers: ['suelo', 'eep', 'rios', 'inund'], leg: (S) => `Amenaza ${S.inund.toFixed(1).replace('.', ',')} km² · ${S.rios} ríos · escala de cuenca`, zoom: 1.25 },
+    mv: { layers: ['suelo', 'eep', 'upl'], leg: (S) => `Urbano ${Math.round(S.urbano * 100).toLocaleString('es-CO')} ha · expansión ${Math.round(S.expansion * 100).toLocaleString('es-CO')} ha · ${S.upl} UPL` },
+    cu: { layers: ['suelo', 'rios', 'inund', 'eep'], leg: () => 'Amenaza cat. 1–3 en el Tunjuelo · predio a predio', detalle: true },
   };
   const LR = 138, LY = 212;
   Object.entries(LENS).forEach(([key, L]) => {
@@ -169,7 +174,7 @@
     const img = el('image', { x: cx - LR, y: LY - LR, width: LR * 2, height: LR * 2, 'clip-path': `url(#mt-clip-${key})`, preserveAspectRatio: 'xMidYMid slice' }, g);
     el('circle', { cx, cy: LY, r: LR, fill: 'none', stroke: c.col, 'stroke-opacity': .6, 'stroke-width': 1.4, class: 'mt-plate' }, g);
     const lg = txt('', { x: cx, y: LY + LR + 22, 'text-anchor': 'middle', class: 'mt-in' }, g);
-    if (window.renderLente) window.renderLente(L.layers, (d, bbox) => { const b = bbox(d.capas.suelo, (s) => s.k === 1); return { cx: b.cx, cy: b.cy, w: Math.max(b.w, b.h) * 1.02 }; }).then((url) => {
+    if (window.renderLente) window.renderLente(L.layers, (d, bbox) => { if (L.detalle) { const big = d.capas.inund.filter((f) => f.k === 3).map((f) => bbox([f])).sort((a, b) => b.w * b.h - a.w * a.h)[0]; return { cx: big.cx, cy: big.cy, w: Math.max(big.w, big.h) * 1.15 }; } const b = bbox(d.capas.suelo, (s) => s.k === 1); return { cx: b.cx, cy: b.cy, w: Math.max(b.w, b.h) * (L.zoom || 1.02) }; }).then((url) => {
       img.setAttribute('href', url);
       window.MapaBogota.load().then((d) => { lg.textContent = L.leg(d.stats); });
     });
@@ -204,17 +209,17 @@
     txt(label, { x: CX, y: y - 3, 'text-anchor': 'middle', class: 'mt-pill-n' }, pg);
     txt(sub, { x: CX, y: y + 17, 'text-anchor': 'middle', class: 'mt-pill-s' }, pg);
   };
-  row(POL_Y, '11 políticas', 'de largo plazo', POLICIES);
-  row(RET_Y, '6 retos', 'estratégicos', RETOS);
+  row(POL_Y, 'Nivel municipal', 'POT · PBOT · EOT', POLICIES);
+  row(RET_Y, 'Nivel regional', 'POMCA · CAR', RETOS);
 
   // ── base democrática ──
   const bl = el('g', { class: 'mt-base' }, gLabels);
-  txt('Base democrática', { x: 40, y: H - 74, class: 'mt-h', 'text-anchor': 'start' }, bl);
-  txt('Marco participativo de largo plazo', { x: 40, y: H - 52, class: 'mt-lv-s' }, bl);
-  txt('para lo urbano y lo rural de Bogotá.', { x: 40, y: H - 36, class: 'mt-lv-s' }, bl);
+  txt('Base normativa', { x: 40, y: H - 74, class: 'mt-h', 'text-anchor': 'start' }, bl);
+  txt('Ley 388 de 1997 (art. 10) · Decreto 1076 de 2015', { x: 40, y: H - 52, class: 'mt-lv-s' }, bl);
+  txt('Decretos 1077 de 2015, 1232 de 2020 y 1807 de 2014', { x: 40, y: H - 36, class: 'mt-lv-s' }, bl);
   const br = el('g', { class: 'mt-base' }, gLabels);
-  txt('37.909', { x: W - 40, y: H - 62, class: 'mt-big', 'text-anchor': 'end' }, br);
-  txt('aportes ciudadanos · cabildos abiertos', { x: W - 40, y: H - 38, class: 'mt-lv-s', 'text-anchor': 'end' }, br);
+  txt('3 niveles', { x: W - 40, y: H - 62, class: 'mt-big', 'text-anchor': 'end' }, br);
+  txt('jerarquía normativa · 1:25.000 → 1:2.000', { x: W - 40, y: H - 38, class: 'mt-lv-s', 'text-anchor': 'end' }, br);
 
   host.appendChild(svg);
 
