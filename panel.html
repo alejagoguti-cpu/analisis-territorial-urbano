@@ -3,81 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>Panel · Sistemas Urbanos</title>
-  <meta name="description" content="Panel de entrada: elige la interfaz de la plataforma de análisis territorial de Bogotá.">
-  <script>try { const v = JSON.parse(localStorage.getItem('su_acceso') || 'null'); if (!(v && v.exp > Date.now()) && !sessionStorage.getItem('su_acceso')) location.replace('acceso.html?next=panel.html'); } catch (e) { location.replace('acceso.html'); }</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="acceso.css">
+  <title>Sistemas Urbanos</title>
+  <meta http-equiv="refresh" content="0; url=index.html">
+  <script>location.replace('index.html' + location.hash);</script>
+  <style>body{margin:0;background:#0d181f;color:#e8f0ea;font:500 14px Montserrat,system-ui,sans-serif;display:grid;place-items:center;height:100vh}a{color:#d4f25c}</style>
 </head>
-<body>
-  <div id="hero">
-    <header class="top">
-      <a class="marca" href="panel.html"><i></i>Sistemas Urbanos</a>
-      <span class="der">Sesión activa · <button class="btn btn-o" id="salir" type="button" style="padding:8px 18px;font-size:13px">Salir</button></span>
-    </header>
-    <main class="panel">
-      <div class="panel-head">
-        <div>
-          <span class="cap">Panel de entrada</span>
-          <p class="proyecto">Desarrollo de infraestructura en <em class="l">sistemas socio&#8209;técnicos</em> urbanos.</p>
-          <span class="sub">Construcción responsable y sostenible</span>
-          <h1>¿A qué <em class="l">interfaz</em> quieres entrar?</h1>
-          <p>Todas las vistas trabajan sobre los planos oficiales del POT de Bogotá (Decreto 555 de 2021).</p>
-        </div>
-      </div>
-      <nav class="rejilla" aria-label="Interfaces de la plataforma">
-        <a class="it grande" href="index.html" style="--k:0"><span class="fondo" data-lente="plataforma"></span><span class="num">01</span><span class="ir">↗</span>
-          <h2>Plataforma de análisis territorial</h2>
-          <p>Recorrido completo: seis capas, epistemología, escalas, fases, matriz, red causal y simuladores.</p>
-        </a>
-        <div class="it grande" style="--k:1" tabindex="-1"><span class="fondo" data-lente="nexo"></span><span class="num">02</span>
-          <h2>NEXO · Observatorio urbano</h2>
-          <p>Mapa GIS a pantalla completa con capas oficiales, inspector y tablas exportables.</p>
-          <div class="subs">
-            <a href="nexo.html#01">01 · Hídrico</a><a href="nexo.html#02">02 · Suelo</a><a href="nexo.html#03">03 · Movilidad</a><a href="nexo.html#04">04 · Gobernanza</a><a href="nexo.html">Abrir NEXO ↗</a>
-          </div>
-        </div>
-        <a class="it" href="index.html#epistemologia" style="--k:2"><span class="fondo" data-lente="red"></span><span class="num">03</span><span class="ir">↗</span>
-          <h2>Red viva vs. modelo diseñado</h2><p>Red sociotécnica sobre Bogotá real.</p></a>
-        <a class="it" href="index.html#mot" style="--k:3"><span class="fondo" data-lente="mot"></span><span class="num">04</span><span class="ir">↗</span>
-          <h2>Árbol del POT (MOT)</h2><p>Aportes, retos, políticas y tres copas.</p></a>
-        <a class="it" href="index.html#normativa" style="--k:4"><span class="fondo" data-lente="riesgo"></span><span class="num">05</span><span class="ir">↗</span>
-          <h2>Lente cartográfico</h2><p>De 1:25.000 a 1:2.000 sobre la amenaza real.</p></a>
-        <a class="it" href="index.html#cld" style="--k:5"><span class="fondo" data-lente="cld"></span><span class="num">06</span><span class="ir">↗</span>
-          <h2>Diagrama causal (CLD)</h2><p>Bucles R/B anclados al Tunjuelo.</p></a>
-        <a class="it" href="index.html#sim-centralizado" style="--k:6"><span class="fondo" data-lente="suelo"></span><span class="num">07</span><span class="ir">↗</span>
-          <h2>Simulador 6.1 · Trade-off</h2><p>Pareto y desacople con áreas del POT.</p></a>
-        <a class="it" href="index.html#sim-complejo" style="--k:7"><span class="fondo" data-lente="abm"></span><span class="num">08</span><span class="ir">↗</span>
-          <h2>Simulador 6.2 · ABM</h2><p>Agentes sobre la cuenca real del Tunjuelo.</p></a>
-        <a class="it" href="index.html#matriz" style="--k:8"><span class="fondo" data-lente="upl"></span><span class="num">09</span><span class="ir">↗</span>
-          <h2>Matriz de integración</h2><p>Subsistemas, modelos y desacoples.</p></a>
-        <a class="it" href="index.html#fases" style="--k:9"><span class="fondo" data-lente="cuidado"></span><span class="num">10</span><span class="ir">↗</span>
-          <h2>Fases y actores</h2><p>Proyecto en cuatro fases y mapa de actores.</p></a>
-      </nav>
-    </main>
-  </div>
-  <script src="acceso.js"></script>
-  <script src="mapa.js"></script>
-  <script src="escenas-mapa.js"></script>
-  <script>
-    document.getElementById('salir').addEventListener('click', () => window.Acceso.salir());
-    // miniaturas con planos reales del POT
-    const L = {
-      plataforma: ['suelo', 'eep', 'humedal', 'rios', 'metro', 'cuidado'], nexo: ['suelo', 'eep', 'rios', 'upl'], red: ['suelo', 'eep', 'rios'],
-      mot: ['suelo', 'metro', 'ferrea', 'cable', 'tm'], riesgo: ['suelo', 'rios', 'inund'], cld: ['suelo', 'rios', 'inund', 'humedal'],
-      suelo: ['suelo', 'eep'], abm: ['suelo', 'rios', 'inund', 'cuidado'], upl: ['suelo', 'upl'], cuidado: ['suelo', 'upl', 'cuidado'],
-    };
-    const ciudad = (d, bbox) => { const b = bbox(d.capas.suelo, (s) => s.k === 1); return { cx: b.cx, cy: b.cy, w: Math.max(b.w, b.h) * 0.95 }; };
-    const tunjuelo = (d, bbox) => { const b = bbox(d.capas.inund, (f) => f.k === 3); return { cx: b.cx, cy: b.cy, w: Math.max(b.w, b.h) * 0.6 }; };
-    document.querySelectorAll('[data-lente]').forEach(async (el, i) => {
-      const k = el.dataset.lente;
-      const url = await window.renderLente(L[k], ['riesgo', 'cld', 'abm'].includes(k) ? tunjuelo : ciudad, el.closest('.grande') ? 640 : 360);
-      el.style.backgroundImage = `url(${url})`;
-    });
-  </script>
-  <script type="module" src="hero3d.js"></script>
-</body>
+<body><p>Abriendo la plataforma… <a href="index.html">entrar</a></p></body>
 </html>
